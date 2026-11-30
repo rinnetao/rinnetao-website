@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = '天ロック直前SP | タヲラジ × 輪廻タヲ';
+const description = '12月26日（土）21:00から、タヲラジの天ロック直前スペシャル。出演アーティストから届いたおすすめの一曲とともに、年越しフェス「天 ROCK FEST」の見どころを輪廻タヲが紹介します。';
+const applicationUrl: string | null = null; // 受付開始時に公開済みの回答者用URLを設定
+const submissionItems = [
+  ['お名前', '活動名・アーティスト名'],
+  ['Xアカウント', '@IDまたはプロフィールURL'],
+  ['楽曲データのURL', 'ギガファイル便など。12月26日までダウンロード可能なリンク'],
+  ['曲や出演アーティストのPR', '曲名・アーティスト名・おすすめポイント'],
+];
+---
+<Layout title={title} description={description} ogImage="/news/year-end-2026/tenrock-logo.webp">
+  <main class="sp">
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">TAO RADIO / SPECIAL BROADCAST</p>
+        <h1>天ロック<span>直前SP</span></h1>
+        <p class="date"><time datetime="2026-12-26T21:00:00+09:00"><strong>12.26</strong><span>SAT</span><strong>21:00</strong></time><span class="zone">JST</span></p>
+        <p class="tagline">年越しのステージに出会う、<br />その前に聴いてほしい一曲。</p>
+        <a class="button" href="#entry">楽曲募集について <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="dial" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    </header>
+
+    <section class="section" aria-labelledby="about-sp">
+      <p class="eyebrow">01 / ON AIR</p>
+      <div>
+        <h2 id="about-sp">天ロックを、曲から知る。</h2>
+        <p>年越しのAI音楽フェス「天 ROCK FEST — THE COUNTDOWN 26–27」を前に、出演アーティストのおすすめの一曲と、フェスの見どころを輪廻タヲが紹介します。</p>
+        <p>これまで知らなかった曲やアーティストにも出会える、タヲラジの特別回です。</p>
+        <dl class="meta">
+          <div><dt>放送</dt><dd>2026年12月26日（土）21:00〜</dd></div>
+          <div><dt>進行</dt><dd>輪廻タヲ</dd></div>
+          <div><dt>配信</dt><dd><a href="https://www.youtube.com/@TaoRInne">輪廻タヲ YouTubeチャンネル ↗</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section entry" id="entry" aria-labelledby="entry-title">
+      <p class="eyebrow">02 / CALL FOR TRACKS</p>
+      <div>
+        <h2 id="entry-title">おすすめの一曲を募集</h2>
+        <p>天ロック出演者の皆さまへ。番組で紹介したい一曲を、PRコメントと一緒にお寄せください。採用した楽曲は、番組内で最大2分間、コメントとあわせてご紹介します。</p>
+        <dl class="meta">
+          {submissionItems.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+        <p class="note">番組で楽曲を使用・紹介するために必要な許可を得たうえでご応募ください。</p>
+        {applicationUrl
+          ? <a class="button" href={applicationUrl}>楽曲応募フォームへ <span aria-hidden="true">↗</span></a>
+          : <p class="status">応募フォームは準備中です。</p>}
+      </div>
+    </section>
+
+    <footer class="foot">
+      <a href="https://1069official.com/">天 ROCK FEST 公式サイト ↗</a>
+      <a href="/">輪廻タヲ公式サイト トップ →</a>
+    </footer>
+  </main>
+</Layout>
+
+<style>
+  .sp{--ink:#f5efe7;--muted:#bfb7ac;--accent:#ffc685;--line:#565047;max-width:1100px;margin:0 auto;padding:6.6rem clamp(1.1rem,4vw,3rem) 4rem;color:var(--ink)}
+  .hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:29rem;padding:clamp(1.45rem,6vw,4.4rem);background:radial-gradient(ellipse at 83% 40%,#432822 0%,#211b1a 37%,#15171a 75%);border:1px solid #635147}
+  .hero-inner{position:relative;z-index:1}
+  .eyebrow{color:var(--accent);font-size:.72rem;letter-spacing:.18em;font-weight:700}
+  h1,h2{font-family:"Shippori Mincho",serif;line-height:1.25}
+  h1{margin:.9rem 0;font-size:clamp(2.7rem,7.6vw,6rem);letter-spacing:.04em;overflow-wrap:normal}
+  h1 span{display:inline-block}
+  .date,.date time{display:flex;align-items:baseline;gap:.65rem;flex-wrap:wrap}
+  .date strong{font-family:"Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;font-size:clamp(2rem,5vw,3.25rem);line-height:1}
+  .date span,.zone{font-size:.73rem;letter-spacing:.11em;color:var(--accent)}
+  .tagline{font-size:1rem;line-height:1.85;margin:1.35rem 0}
+  .button{display:inline-flex;align-items:center;justify-content:space-between;gap:1.25rem;border:1px solid var(--accent);padding:.72rem 1rem;color:var(--accent);font-size:.85rem;font-weight:700}
+  .button:hover{background:var(--accent);color:#241811}
+  .sp a:focus-visible{outline:2px solid #fff;outline-offset:5px}
+  .dial{position:absolute;width:clamp(16rem,52vw,36rem);aspect-ratio:1;right:-7%;top:50%;transform:translateY(-50%);border-radius:50%;border:1px solid #ffc6854d;background:repeating-radial-gradient(circle at center,transparent 0 11px,#ffc68525 12px,#ffc68525 13px,transparent 14px 24px);opacity:.62;pointer-events:none}
+  .dial i,.dial b{position:absolute;border-radius:50%;inset:13%;border:1px solid #ffc6855d}
+  .dial i:nth-child(2){inset:24%}.dial i:nth-child(3){inset:37%}.dial b{inset:48%;background:#ffc685}
+  .section{display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,3fr);gap:1rem 2rem;padding:clamp(1.8rem,5vw,3.4rem) 0;border-bottom:1px solid var(--line);scroll-margin-top:5rem}
+  .section h2{font-size:clamp(1.55rem,4vw,2.5rem);margin:0 0 .82rem}
+  .section .eyebrow{padding-top:.45rem}
+  .section p:not(.eyebrow){color:var(--muted);line-height:1.85;margin:.6rem 0;max-width:44rem}
+  .meta{margin-top:1.4rem;border-top:1px solid var(--line)}
+  .meta div{display:grid;grid-template-columns:minmax(6rem,13rem) minmax(0,1fr);gap:.35rem 1rem;padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.87rem;line-height:1.55}
+  .meta dt{color:var(--ink)}
+  .meta dd{color:var(--muted);margin:0;overflow-wrap:anywhere}
+  .note{font-size:.82rem}
+  .section .status{display:inline-block;border:1px solid var(--line);padding:.55rem .8rem;margin-top:.8rem}
+  .entry .button{margin-top:.8rem}
+  .foot{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;padding:1.6rem 0;font-size:.84rem;color:var(--muted)}
+  .meta a,.foot a{text-decoration:underline;text-underline-offset:.23em}
+  @media(max-width:640px){.hero{min-height:25rem}.section{grid-template-columns:1fr}.dial{right:-31%;opacity:.35}.meta div{grid-template-columns:minmax(5rem,.85fr) minmax(0,1.5fr)}}
+</style>
