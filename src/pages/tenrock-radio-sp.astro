@@ -52,7 +52,7 @@ const applicationUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfVrks29-SvgoB6
       <dl>
         <div><dt>応募対象</dt><dd>天 ROCK FESTの出演アーティスト</dd></div>
         <div><dt>応募曲数</dt><dd>応募は1組1曲までです。</dd></div>
-        <div><dt>提出物</dt><dd><strong>音源</strong>と<strong>サムネイル（16:9）</strong>をギガファイル便でまとめ、放送翌日の12/26まで有効なダウンロードURLを1つご提出ください。<br />
+        <div><dt>提出物</dt><dd><strong>音源</strong>と<strong>サムネイル（16:9）</strong>をギガファイル便などの転送サービスでまとめ、放送翌日の12/26まで有効なダウンロードURLを1つご提出ください。<br />
           サムネイルは放送中の画面で使用します。</dd></div>
         <div><dt>フォーム記入事項</dt><dd>活動名、Xアカウント、曲名・アーティスト名・PRコメント</dd></div>
         <div><dt>放送での使用</dt><dd>音源とサムネイルについて、放送とアーカイブ公開に必要な許可を得てからご応募ください。</dd></div>
@@ -66,8 +66,8 @@ const applicationUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfVrks29-SvgoB6
     <section class="apply" aria-labelledby="apply-title">
       <h2 id="apply-title">楽曲の申し込み</h2>
       {applicationUrl
-        ? <p>ギガファイル便のまとめURLとPRコメントを用意して、下のフォームからご応募ください。</p>
-        : <p>ギガファイル便のまとめURLとPRコメントをご用意ください。</p>}
+        ? <p>転送サービスで発行したまとめURLとPRコメントを用意して、下のフォームからご応募ください。</p>
+        : <p>転送サービスで発行したまとめURLとPRコメントをご用意ください。</p>}
       {applicationUrl
         ? <a class="submit" href={applicationUrl} target="_blank" rel="noopener">楽曲応募フォームへ <span aria-hidden="true">↗</span></a>
         : <p class="status">応募フォームは準備中です。</p>}
