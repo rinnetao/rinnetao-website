@@ -2,20 +2,24 @@
 import Layout from '../layouts/Layout.astro';
 
 const title = '天ロック直前SP｜楽曲募集 | タヲラジ × 輪廻タヲ';
-const description = '天ロック公式公認企画。天ロック出演者から、タヲラジで紹介する楽曲とPRコメントを募集。応募締切は12月10日（木）19:00、放送は12月25日（金）21:00。';
+const description = '天ロック×タヲラジ 公式公認コラボ企画。天ロック出演者から、タヲラジで紹介する楽曲とPRコメントを募集。応募締切は12月10日（木）19:00、放送は12月25日（金）21:00。';
 const applicationUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfVrks29-SvgoB6tUAL_u84EdtJALGhKE8BsTk3xzTZTT0A4A/viewform';
 ---
 <Layout title={title} description={description} ogImage="/tenrock-radio-special-banner.jpg">
   <main class="sp">
-    <figure class="poster"><img src="/tenrock-radio-special-banner.jpg" width="1440" height="810" fetchpriority="high" decoding="async" alt="タヲラジ × 天ロック直前SPの公認企画バナー" /></figure>
+    <figure class="poster"><img src="/tenrock-radio-special-banner.jpg" width="1440" height="810" fetchpriority="high" decoding="async" alt="天ロック×タヲラジ 公式公認コラボ企画｜天ロック直前SP" /></figure>
     <section class="lead" aria-labelledby="show-title">
       <div class="pitch">
-        <p class="kicker"><span class="signal" aria-hidden="true"></span> タヲラジ特別回 <span class="stamp">天ロック公式公認企画</span></p>
+        <p class="kicker"><span class="signal" aria-hidden="true"></span> 天ロック×タヲラジ <span class="stamp">公式公認コラボ企画</span></p>
         <h1 id="show-title">天ロック直前SP</h1>
-        <p>今回は、天ロック公式公認の特別回をお届けします。<br />
+        <p>天ロックとタヲラジの公式公認コラボ企画です。<br />
           年越しフェスの見どころを、出演アーティストの楽曲とともに紹介します。</p>
         <p class="onair"><span class="air-tag"><span class="signal" aria-hidden="true"></span> 放送日時</span>
           <time datetime="2026-12-25T21:00:00+09:00">12/25（金）21:00〜</time> <small>日本時間</small></p>
+        <div class="lead-entry" aria-label="楽曲応募">
+          <p class="deadline"><span>応募締切</span> <time datetime="2026-12-10T19:00:00+09:00">12/10（木）19:00</time> <small>日本時間</small></p>
+          <a class="submit" href={applicationUrl} target="_blank" rel="noopener">楽曲応募フォームへ <span aria-hidden="true">↗</span></a>
+        </div>
         <a class="channel" href="https://www.youtube.com/@TaoRInne" target="_blank" rel="noopener">輪廻タヲのYouTubeチャンネル ↗</a>
       </div>
 
@@ -47,10 +51,15 @@ const applicationUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfVrks29-SvgoB6
       <p class="deadline"><span>応募締切</span> <time datetime="2026-12-10T19:00:00+09:00">12/10（木）19:00</time> <small>日本時間</small></p>
       <dl>
         <div><dt>応募対象</dt><dd>天 ROCK FESTの出演アーティスト</dd></div>
-        <div><dt>提出物</dt><dd><strong>音源</strong>と<strong>サムネイル（16:9）</strong>をギガファイル便でまとめ、12/26まで有効なダウンロードURLを1つご提出ください。</dd></div>
+        <div><dt>応募曲数</dt><dd>応募は1組1曲までです。</dd></div>
+        <div><dt>提出物</dt><dd><strong>音源</strong>と<strong>サムネイル（16:9）</strong>をギガファイル便でまとめ、放送翌日の12/26まで有効なダウンロードURLを1つご提出ください。<br />
+          サムネイルは放送中の画面で使用します。</dd></div>
         <div><dt>フォーム記入事項</dt><dd>活動名、Xアカウント、曲名・アーティスト名・PRコメント</dd></div>
-        <div><dt>放送での使用</dt><dd>放送とアーカイブ公開に必要な許可を得てからご応募ください。</dd></div>
-        <div><dt>アーカイブ公開</dt><dd>放送終了後も、採用楽曲を含む放送回はYouTubeにアーカイブとして残ります。</dd></div>
+        <div><dt>放送での使用</dt><dd>音源とサムネイルについて、放送とアーカイブ公開に必要な許可を得てからご応募ください。</dd></div>
+        <div><dt>アーカイブ公開</dt><dd>放送終了後も、採用楽曲とサムネイルを含む放送回はYouTubeにアーカイブとして残ります。</dd></div>
+        <div><dt>採否について</dt><dd>採用の可否は個別にご連絡しません。<br />
+          採用曲は放送でご紹介します。</dd></div>
+        <div><dt>お問い合わせ</dt><dd>ご質問は<a class="contact" href="https://x.com/TaoRInne" target="_blank" rel="noopener">輪廻タヲのXのDM（@TaoRInne） ↗</a>へ。</dd></div>
       </dl>
     </section>
 
@@ -105,6 +114,10 @@ const applicationUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfVrks29-SvgoB6
   small,.status{font-size:.8rem;color:var(--muted)}
   .status{margin:0}
   .submit{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-height:3.5rem;margin-top:.85rem;padding:.8rem 1.1rem;background:var(--accent);color:#fff;border-radius:.25rem;font-size:clamp(1rem,2vw,1.15rem);font-weight:700;box-shadow:0 4px 0 #571129}
+  .lead-entry{max-width:32rem;margin:.75rem 0 1rem}
+  .lead-entry .deadline{margin-top:0}
+  .lead-entry .submit{margin-top:.55rem;min-height:3.25rem}
+  .contact{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
   .submit:hover{background:#781130}.submit span{font-size:1.2em}
   .poster{margin:0;padding:.25rem;background:white;min-width:0;border:1px solid #e5d4dd;box-shadow:0 8px 16px -12px #44202f70}
   .poster img{display:block;width:100%;height:auto}
