@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 const title = '天ロック直前SP | タヲラジ × 輪廻タヲ';
-const description = '12月26日（土）21:00から、タヲラジの天ロック直前スペシャル。出演アーティストから届いたおすすめの一曲とともに、年越しフェス「天 ROCK FEST」の見どころを輪廻タヲが紹介します。';
+const description = '天ロック公式公認企画。12月26日（土）21:00から、タヲラジの天ロック直前スペシャル。出演アーティストから届いたおすすめの一曲とともに、年越しフェス「天 ROCK FEST」の見どころを輪廻タヲが紹介します。';
 const applicationUrl: string | null = null; // 受付開始時に公開済みの回答者用URLを設定
 const submissionItems = [
   ['お名前', '活動名・アーティスト名'],
@@ -15,6 +15,7 @@ const submissionItems = [
   <main class="sp">
     <header class="hero">
       <div class="hero-inner">
+        <p class="official">天ロック公式 公認企画</p>
         <p class="eyebrow">TAO RADIO / SPECIAL BROADCAST</p>
         <h1>天ロック<span>直前SP</span></h1>
         <p class="date"><time datetime="2026-12-26T21:00:00+09:00"><strong>12.26</strong><span>SAT</span><strong>21:00</strong></time><span class="zone">JST</span></p>
@@ -42,10 +43,22 @@ const submissionItems = [
       <p class="eyebrow">02 / CALL FOR TRACKS</p>
       <div>
         <h2 id="entry-title">おすすめの一曲を募集</h2>
-        <p>天ロック出演者の皆さまへ。番組で紹介したい一曲を、PRコメントと一緒にお寄せください。採用した楽曲は、番組内で最大2分間、コメントとあわせてご紹介します。</p>
+        <p>天ロック出演者の皆さまへ。番組で紹介したい一曲を、PRコメントと一緒にお寄せください。採用した楽曲は、コメントとあわせてご紹介します。</p>
+        <p><strong>楽曲の再生は1曲につき最大2分。フルコーラスは再生しません。</strong></p>
         <dl class="meta">
           {submissionItems.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
+        <div class="selection">
+          <h3>応募多数の場合の選考</h3>
+          <p>すべての応募曲を放送時間内に紹介しきれない場合は、輪廻タヲの独断と偏見で採用曲を選びます。</p>
+          <ol>
+            <li>知名度や実績は問いません。</li>
+            <li>楽曲の質と独創性を重視します。</li>
+            <li>ラジオが盛り上がりそうな楽曲を優先します。</li>
+            <li>PRやコメントの面白さも加点します。</li>
+          </ol>
+          <p><strong>ぶち上がる、とびきりの一曲とコメントをお待ちしています！</strong></p>
+        </div>
         <p class="note">番組で楽曲を使用・紹介するために必要な許可を得たうえでご応募ください。</p>
         {applicationUrl
           ? <a class="button" href={applicationUrl}>楽曲応募フォームへ <span aria-hidden="true">↗</span></a>
@@ -63,6 +76,7 @@ const submissionItems = [
 <style>
   .sp{--ink:#f5efe7;--muted:#bfb7ac;--accent:#ffc685;--line:#565047;max-width:1100px;margin:0 auto;padding:6.6rem clamp(1.1rem,4vw,3rem) 4rem;color:var(--ink)}
   .hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:29rem;padding:clamp(1.45rem,6vw,4.4rem);background:radial-gradient(ellipse at 83% 40%,#432822 0%,#211b1a 37%,#15171a 75%);border:1px solid #635147}
+  .official{display:inline-block;margin:0 0 .9rem;padding:.37rem .72rem;background:var(--accent);color:#241811;font-size:.82rem;font-weight:700;letter-spacing:.07em}
   .hero-inner{position:relative;z-index:1}
   .eyebrow{color:var(--accent);font-size:.72rem;letter-spacing:.18em;font-weight:700}
   h1,h2{font-family:"Shippori Mincho",serif;line-height:1.25}
@@ -86,6 +100,9 @@ const submissionItems = [
   .meta div{display:grid;grid-template-columns:minmax(6rem,13rem) minmax(0,1fr);gap:.35rem 1rem;padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.87rem;line-height:1.55}
   .meta dt{color:var(--ink)}
   .meta dd{color:var(--muted);margin:0;overflow-wrap:anywhere}
+  .selection{margin:1.4rem 0;padding:1.1rem clamp(.8rem,3vw,1.3rem);border:1px solid var(--line);border-left:3px solid var(--accent)}
+  .selection h3{font-weight:700;color:var(--accent)}
+  .selection ol{list-style:decimal;margin:.7rem 0 .7rem 1.4rem;color:var(--ink);font-size:.9rem;line-height:1.85}
   .note{font-size:.82rem}
   .section .status{display:inline-block;border:1px solid var(--line);padding:.55rem .8rem;margin-top:.8rem}
   .entry .button{margin-top:.8rem}
