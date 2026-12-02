@@ -5,7 +5,7 @@ import { getCollection } from 'astro:content';
 const items = (await getCollection('shop')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<Layout title="SHOP | 輪廻タヲ" description="輪廻タヲの物販一覧">
+<Layout title="SHOP | 輪廻タヲ" description="輪廻タヲの物販一覧。音楽 / イラスト作品集「TAO」など、輪廻タヲの作品を販売しています。">
   <div class="pt-24 pb-16 px-5 md:px-8 min-h-screen">
     <div class="max-w-3xl mx-auto">
 
