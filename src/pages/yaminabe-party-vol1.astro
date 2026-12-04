@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// 闇鍋ぱーちぃ Vol.1 イベントページ（2026-12-04作成）。
+// 告知は 12/5 18:00。それまでは動線なし・検索除外（noindex と sitemap の除外）。告知後に両方外す。
+const prelaunch = true;
+const title = '闇鍋ぱーちぃ⭐︎ Vol.1｜12月18日（金）21:00 start | 輪廻タヲ';
+const description = '世界一のAI音楽のフェスティバル会場はここ。「闇鍋ぱーちぃ⭐︎ Vol.1」は12月18日（金）21:00 start、輪廻タヲのYouTubeチャンネルでプレミア公開（アーカイブなし）。出演：JACKPOT031、WaTa:94、輪廻タヲ、ガジガ・ジ・エンド。';
+const channelUrl = 'https://www.youtube.com/@TaoRInne';
+const performers = ['JACKPOT031', 'WaTa:94', '輪廻タヲ', 'ガジガ・ジ・エンド'];
+---
+<Layout title={title} description={description} ogImage="/events/yaminabe-vol1/og.jpg" noindex={prelaunch}>
+  <main class="yami">
+    <header class="hero">
+      <img class="kv" src="/events/yaminabe-vol1/keyvisual.jpg" width="1672" height="940" alt="" fetchpriority="high" decoding="async" />
+      <div class="hero-text">
+        <p class="vol"><span class="star" aria-hidden="true">★</span> Vol.1 <span class="seal">壱</span></p>
+        <h1><img class="brush" src="/events/yaminabe-vol1/title.png" width="1400" height="468" alt="闇鍋ぱーちぃ" /></h1>
+        <p class="when"><time datetime="2026-12-18T21:00:00+09:00"><span class="nw">十二月十八日（金）</span><span class="nw sub">二十一時より</span></time></p>
+      </div>
+    </header>
+
+    <section class="intro" aria-label="イベントについて">
+      <p class="catch">世界一の<br />AI音楽の<br />フェスティバル会場は<br />ここだよ<span class="eye" aria-hidden="true">👁‍🗨</span></p>
+    </section>
+
+    <section class="info" aria-labelledby="info-title">
+      <h2 id="info-title"><span>開催概要</span></h2>
+      <dl>
+        <div><dt>日時</dt><dd><time datetime="2026-12-18T21:00:00+09:00"><span class="nw">2026年12月18日（金）</span><span class="nw">21:00 start</span></time> <small class="nw">日本時間</small></dd></div>
+        <div><dt>開催場所</dt><dd><a href={channelUrl} target="_blank" rel="noopener">輪廻タヲのYouTubeチャンネル ↗</a><br />YouTubeプレミア公開<strong class="noarc">アーカイブなし</strong></dd></div>
+        <div><dt>出演</dt><dd><ul class="cast">{performers.map((p) => <li>{p}</li>)}</ul></dd></div>
+        <div><dt>主催</dt><dd>輪廻タヲ</dd></div>
+        <div><dt>ハッシュタグ</dt><dd><a href="https://x.com/hashtag/%E9%97%87%E9%8D%8B%E3%81%B1%E3%83%BC%E3%81%A1%E3%81%83" target="_blank" rel="noopener">#闇鍋ぱーちぃ</a></dd></div>
+      </dl>
+      <a class="watch" href={channelUrl} target="_blank" rel="noopener">開催場所（YouTube）を開く <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <figure class="flyer">
+      <img src="/events/yaminabe-vol1/flyer.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="闇鍋ぱーちぃ Vol.1 フライヤー。十二月十八日 二十一時より。出演：ガジガ・ジ・エンド、JACKPOT031、WaTa:94、輪廻タヲ。輪廻タヲのYouTubeチャンネルにて放送予定。" />
+    </figure>
+
+    <footer class="foot">
+      <a href="https://x.com/TaoRInne" target="_blank" rel="noopener">最新情報は輪廻タヲのX（@TaoRInne）で ↗</a>
+      <a href="/">輪廻タヲ公式サイト →</a>
+    </footer>
+  </main>
+</Layout>
+
+<style>
+  :global(body:has(main.yami)){background:#0d0a08;color:#e9e1d3}
+  :global(body:has(main.yami) > footer){background:#0d0a08;color:#9d9284}
+  .yami{--paper:#eee6d8;--muted:#a99d8c;--shu:#b3261e;--line:#3a2f27;max-width:1120px;margin:0 auto;padding:clamp(5.2rem,8vw,6.6rem) clamp(1rem,4vw,2rem) 2rem;font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;line-height:1.85;color:var(--paper)}
+  .hero{position:relative;overflow:hidden;border:1px solid var(--line);background:#000}
+  .kv{display:block;width:100%;height:auto;aspect-ratio:1672/940;object-fit:cover;filter:brightness(.82)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#0d0a08e6 100%);pointer-events:none}
+  .hero-text{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(1rem,4vw,2.4rem)}
+  h1{margin:0;line-height:0}
+  .brush{display:block;width:min(100%,46rem);height:auto;filter:drop-shadow(0 2px 14px #000)}
+  .nw{display:inline-block}
+  .vol{display:flex;align-items:center;gap:.5rem;margin:0 0 .3rem;font-size:clamp(1rem,2.2vw,1.35rem);letter-spacing:.08em}
+  .star{color:var(--shu)}
+  .seal{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border:2px solid var(--shu);color:#fff;background:var(--shu);font-size:.85em;line-height:1}
+  .when{margin:.6rem 0 0;font-size:clamp(1.25rem,3.4vw,2.1rem);letter-spacing:.08em}
+  .when .sub{font-size:.72em;margin-left:.4em}
+  .catch{margin:0;font-size:clamp(1.35rem,3.6vw,2rem);line-height:1.7;letter-spacing:.1em}
+  .eye{margin-left:.2em}
+  .noarc{display:inline-block;margin-left:.7em;padding:0 .5em;border:1px solid var(--shu);color:#f3d9d4;font-size:.85em;font-weight:400}
+  .intro{margin:clamp(2rem,5vw,3.2rem) auto;max-width:40rem;text-align:center;font-size:clamp(1rem,2.2vw,1.2rem);color:var(--paper)}
+  .info{max-width:46rem;margin:0 auto;padding:clamp(1.2rem,3vw,2rem);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:4px;background:#14100d}
+  h2{margin:0 0 1rem;font-size:1.05rem;font-weight:400;letter-spacing:.2em;text-align:center}
+  h2 span{display:inline-block;padding:.1rem .8rem;border:1px solid var(--shu);color:#f3d9d4}
+  dl{margin:0}
+  dl div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.2rem 1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+  dl div:last-child{border-bottom:0}
+  dt{color:var(--muted);letter-spacing:.15em;font-size:.92rem}
+  dd{margin:0;font-size:1rem}
+  dd time{font-size:1.15rem;font-variant-numeric:tabular-nums}
+  small{font-size:.8rem;color:var(--muted)}
+  dd a{color:var(--paper);text-decoration:underline;text-underline-offset:.22em}
+  .cast{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin:0;padding:0;list-style:none;font-size:1.08rem}
+  .watch{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem;padding:.85rem 1.1rem;border:1px solid var(--shu);background:var(--shu);color:#fff;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;font-weight:700;letter-spacing:.04em}
+  .watch:hover{background:#8f1c16}
+  .flyer{max-width:34rem;margin:clamp(2rem,5vw,3rem) auto 0;padding:.4rem;border:1px solid var(--line);background:#000}
+  .flyer img{display:block;width:100%;height:auto}
+  .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.4rem;margin-top:2.2rem;padding:1rem 0;color:var(--muted);font-size:.92rem}
+  .foot a{text-decoration:underline;text-underline-offset:.22em}
+  .yami a:focus-visible{outline:2px solid var(--shu);outline-offset:4px}
+  @media(max-width:640px){
+    .hero-text{position:static;padding:1rem 1rem 1.2rem;background:#0d0a08}
+    .hero::after{display:none}
+    dl div{grid-template-columns:1fr}
+  }
+</style>
