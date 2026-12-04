@@ -2,8 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 
 // 闇鍋ぱーちぃ Vol.1 イベントページ（2026-12-04作成）。
-// 告知は 12/5 18:00。それまでは動線なし・検索除外（noindex と sitemap の除外）。告知後に両方外す。
-const prelaunch = true;
+// 2026-12-04 本人指示で公開（noindex と sitemap の除外を解除）。
+const prelaunch = false;
 const title = '闇鍋ぱーちぃ⭐︎ Vol.1｜12月18日（金）21:00 start | 輪廻タヲ';
 const description = 'AI音楽イベント「闇鍋ぱーちぃ⭐︎ Vol.1」は12月18日（金）21:00 start、輪廻タヲのYouTubeチャンネルでプレミア公開（アーカイブなし）。出演：JACKPOT031、WaTa:94、輪廻タヲ、ガジガ・ジ・エンド。';
 const channelUrl = 'https://www.youtube.com/@TaoRInne';
@@ -25,6 +25,10 @@ const performers = cast.map((c) => c.name);
         <p class="when"><time datetime="2026-12-18T21:00:00+09:00"><span class="nw">十二月十八日（金）</span><span class="nw sub">二十一時より</span></time></p>
       </div>
     </header>
+
+    <section class="teaser" aria-label="ティザー動画">
+      <video src="/events/yaminabe-vol1/teaser.mp4" poster="/events/yaminabe-vol1/teaser-poster.jpg" width="1920" height="1080" controls playsinline preload="metadata"></video>
+    </section>
 
     <section class="info" aria-labelledby="info-title">
       <h2 id="info-title"><span>開催概要</span></h2>
@@ -80,6 +84,8 @@ const performers = cast.map((c) => c.name);
   .when{margin:.6rem 0 0;font-size:clamp(1.25rem,3.4vw,2.1rem);letter-spacing:.08em}
   .when .sub{font-size:.72em;margin-left:.4em}
   .noarc{display:inline-block;margin-left:.7em;padding:0 .5em;border:1px solid var(--shu);color:#f3d9d4;font-size:.85em;font-weight:400}
+  .teaser{max-width:46rem;margin:clamp(2rem,5vw,3rem) auto 0;border:1px solid var(--line);background:#000}
+  .teaser video{display:block;width:100%;height:auto;aspect-ratio:16/9}
   .info{max-width:46rem;margin:clamp(2rem,5vw,3rem) auto 0;padding:clamp(1.2rem,3vw,2rem);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:4px;background:#14100d}
   h2{margin:0 0 1rem;font-size:1.05rem;font-weight:400;letter-spacing:.2em;text-align:center}
   h2 span{display:inline-block;padding:.1rem .8rem;border:1px solid var(--shu);color:#f3d9d4}
