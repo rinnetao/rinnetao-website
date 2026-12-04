@@ -10,7 +10,7 @@ const channelUrl = 'https://www.youtube.com/@TaoRInne';
 const cast = [
   { name: 'JACKPOT031', handle: 'JACKPOT031', icon: 'jackpot031', text: '北海道を拠点に活動するAIミュージック／ビジュアルアーティスト。Steam『第九惑星』のBGMに採用、CapCut 秋の動画コンテスト2026入賞。' },
   { name: 'WaTa:94', handle: 'ghostinthegrt', icon: 'wata94', text: '詩を書いたり、書かなかったり。#digitalgirl さんとの多次元表現ユニット「UNDULA.」のメンバー。' },
-  { name: '輪廻タヲ', handle: 'TaoRInne', icon: 'rinne-tao', role: '主催', text: '音楽を中心に、映像やビジュアル表現など幅広い制作活動を展開するAIアーティスト。闇鍋ぱーちぃの主催。' },
+  { name: '輪廻タヲ', handle: 'TaoRInne', icon: 'rinne-tao', text: '音楽を中心に、映像やビジュアル表現など幅広い制作活動を展開するAIアーティスト。' },
   { name: 'ガジガ・ジ・エンド', handle: 'pero_AI_radio', icon: 'gajiga', text: '「精巧な偽物でお前の心に刻むぜ！」。気ままにAI音楽をどんどこ生み出すクリエイター。' },
 ];
 const performers = cast.map((c) => c.name);
@@ -36,7 +36,6 @@ const performers = cast.map((c) => c.name);
         <div><dt>日時</dt><dd><time datetime="2026-12-18T21:00:00+09:00"><span class="nw">2026年12月18日（金）</span><span class="nw">21:00 start</span></time> <small class="nw">日本時間</small></dd></div>
         <div><dt>開催場所</dt><dd><a href={channelUrl} target="_blank" rel="noopener">輪廻タヲのYouTubeチャンネル ↗</a><br />YouTubeプレミア公開<strong class="noarc">アーカイブなし</strong></dd></div>
         <div><dt>出演</dt><dd><ul class="cast">{performers.map((p) => <li>{p}</li>)}</ul></dd></div>
-        <div><dt>主催</dt><dd>輪廻タヲ</dd></div>
         <div><dt>ハッシュタグ</dt><dd><a href="https://x.com/hashtag/%E9%97%87%E9%8D%8B%E3%81%B1%E3%83%BC%E3%81%A1%E3%81%83" target="_blank" rel="noopener">#闇鍋ぱーちぃ</a></dd></div>
       </dl>
       <a class="watch" href={channelUrl} target="_blank" rel="noopener">開催場所（YouTube）を開く <span aria-hidden="true">↗</span></a>
