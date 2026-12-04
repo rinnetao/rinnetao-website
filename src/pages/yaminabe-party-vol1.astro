@@ -49,7 +49,7 @@ const performers = cast.map((c) => c.name);
             <div class="cast-body">
               <h3>{c.role && <span class="cast-role">{c.role}</span>}{c.name}</h3>
               <a class="cast-handle" href={`https://x.com/${c.handle}`} target="_blank" rel="noopener">@{c.handle} ↗</a>
-              <p>{c.text}</p>
+              <p>{c.text.split('。').filter(Boolean).map((t, i, a) => <>{t}。{i < a.length - 1 && <br />}</>)}</p>
             </div>
           </li>
         ))}
