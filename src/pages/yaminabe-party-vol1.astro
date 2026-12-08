@@ -14,6 +14,12 @@ const cast = [
   { name: 'ガジガ・ジ・エンド', handle: 'pero_AI_radio', icon: 'gajiga', text: '「精巧な偽物でお前の心に刻むぜ！」。気ままにAI音楽をどんどこ生み出すクリエイター。' },
 ];
 const performers = cast.map((c) => c.name);
+// ティザー一覧（2026-12-08 本人指示で最下段に追加）。再生は公式サイト /movie/ と同じライトボックス。
+const teasers = [
+  { title: 'ティザー', src: '/events/yaminabe-vol1/teaser.mp4', poster: '/events/yaminabe-vol1/teaser-poster.jpg', time: '0:55' },
+  { title: 'ガジ作ティザー「そうだよね？」', src: '/events/yaminabe-vol1/teaser-gaji.mp4', poster: '/events/yaminabe-vol1/teaser-gaji-poster.jpg', time: '0:20' },
+  { title: '本編ティザー', src: '/events/yaminabe-vol1/teaser-honpen.mp4', poster: '/events/yaminabe-vol1/teaser-honpen-poster.jpg', time: '1:03' },
+];
 ---
 <Layout title={title} description={description} ogImage="/events/yaminabe-vol1/og.jpg" noindex={prelaunch}>
   <main class="yami">
@@ -29,7 +35,7 @@ const performers = cast.map((c) => c.name);
     <p class="catch"><span>世界一の</span><span>AI音楽</span><span>フェスティバルが</span><span>ここに。</span></p>
 
     <section class="teaser" aria-label="ティザー動画">
-      <video src="/events/yaminabe-vol1/teaser.mp4" poster="/events/yaminabe-vol1/teaser-poster.jpg" width="1920" height="1080" controls playsinline preload="metadata"></video>
+      <video src="/events/yaminabe-vol1/teaser-honpen.mp4" poster="/events/yaminabe-vol1/teaser-honpen-top.jpg" width="1920" height="1080" controls playsinline preload="metadata"></video>
     </section>
 
     <section class="info" aria-labelledby="info-title">
@@ -61,12 +67,79 @@ const performers = cast.map((c) => c.name);
       </ul>
     </section>
 
+    <section class="teasers" aria-labelledby="teasers-title">
+      <h2 id="teasers-title"><span>TEASER</span></h2>
+      <ul class="teaser-list">
+        {teasers.map((t, i) => (
+          <li>
+            <button type="button" class="teaser-item" data-index={i} data-video-src={t.src} data-title={t.title} aria-label={`${t.title}を再生`}>
+              <span class="thumb">
+                <img src={t.poster} width="960" height="540" alt="" loading="lazy" decoding="async" />
+                <span class="play" aria-hidden="true"></span>
+                <span class="dur">{t.time}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <footer class="foot">
       <a href="https://x.com/TaoRInne" target="_blank" rel="noopener">最新情報は輪廻タヲのX（@TaoRInne）で ↗</a>
       <a href="/">輪廻タヲ公式サイト →</a>
     </footer>
   </main>
+
+  <div id="lightbox" class="lb" hidden role="dialog" aria-modal="true" aria-label="動画">
+    <button id="lb-close" class="lb-close" aria-label="閉じる">×</button>
+    <button id="lb-prev" class="lb-nav lb-prev" aria-label="前へ"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="lb-next" class="lb-nav lb-next" aria-label="次へ"><svg width="10" height="16" viewBox="0 0 10 16" fill="none"><polyline points="2,2 8,8 2,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <video id="lb-video" playsinline controls></video>
+  </div>
 </Layout>
+
+<script>
+  const items = Array.from(document.querySelectorAll<HTMLButtonElement>('.teaser-item'));
+  const lb = document.getElementById('lightbox') as HTMLDivElement;
+  const video = document.getElementById('lb-video') as HTMLVideoElement;
+  let idx = 0;
+  function show(i: number) {
+    idx = (i + items.length) % items.length;
+    const el = items[idx];
+    video.pause();
+    video.src = el.dataset.videoSrc ?? '';
+    video.play().catch(() => {});
+  }
+  function open(i: number) {
+    show(i);
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+  items.forEach((el, i) => el.addEventListener('click', () => open(i)));
+  document.getElementById('lb-close')?.addEventListener('click', close);
+  document.getElementById('lb-prev')?.addEventListener('click', () => show(idx - 1));
+  document.getElementById('lb-next')?.addEventListener('click', () => show(idx + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  let sx = 0, sy = 0;
+  lb.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1));
+  });
+</script>
 
 <style>
   :global(body:has(main.yami)){background:#0d0a08;color:#e9e1d3}
@@ -116,6 +189,27 @@ const performers = cast.map((c) => c.name);
   .cast-role{display:inline-block;margin-right:.6em;padding:0 .45em;border:1px solid var(--shu);color:#f3d9d4;font-size:.72em;font-weight:400;vertical-align:.15em}
   .cast-handle{display:inline-block;margin-top:.1rem;font-size:.82rem;color:var(--muted);text-decoration:underline;text-underline-offset:.2em}
   .cast-body p{margin:.45rem 0 0;font-size:.95rem;line-height:1.8}
+  .teasers{max-width:46rem;margin:clamp(2rem,5vw,3rem) auto 0}
+  .teaser-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+  .teaser-item{display:block;width:100%;padding:0;border:0;background:none;color:var(--paper);font:inherit;text-align:left;cursor:pointer}
+  .thumb{position:relative;display:block;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+  .thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s,filter .4s;filter:brightness(.85)}
+  .teaser-item:hover .thumb img{transform:scale(1.04);filter:brightness(1)}
+  .play{position:absolute;left:50%;top:50%;width:2.6rem;height:2.6rem;margin:-1.3rem 0 0 -1.3rem;border-radius:50%;background:#000a;border:1px solid #fffc}
+  .play::after{content:"";position:absolute;left:52%;top:50%;transform:translate(-40%,-50%);border-style:solid;border-width:.45rem 0 .45rem .75rem;border-color:transparent transparent transparent #fff}
+  .dur{position:absolute;right:.35rem;bottom:.3rem;padding:0 .35em;background:#000b;color:#fff;font-size:.72rem;font-family:ui-monospace,monospace;letter-spacing:.04em}
+  .teaser-item:focus-visible{outline:2px solid var(--shu);outline-offset:4px}
+  @media(max-width:640px){.teaser-list{grid-template-columns:1fr}}
+  .lb{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgb(0 0 0/.9)}
+  .lb[hidden]{display:none}
+  .lb video{max-width:90vw;max-height:90vh}
+  .lb-close{position:absolute;top:1rem;right:1.25rem;z-index:2;border:0;background:none;color:#ffffffb3;font-size:1.5rem;font-weight:300;cursor:pointer}
+  .lb-close:hover{color:#fff}
+  .lb-nav{position:absolute;top:50%;z-index:2;display:none;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;transform:translateY(-50%);border:1px solid #ffffffb3;border-radius:50%;background:#ffffff1a;color:#ffffffb3;cursor:pointer;transition:all .2s}
+  .lb-nav:hover{background:#fff3;color:#fff}
+  .lb-prev{left:4%}
+  .lb-next{right:4%}
+  @media(min-width:768px){.lb-nav{display:flex}}
   .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.4rem;margin-top:2.2rem;padding:1rem 0;color:var(--muted);font-size:.92rem}
   .foot a{text-decoration:underline;text-underline-offset:.22em}
   .yami a:focus-visible{outline:2px solid var(--shu);outline-offset:4px}
