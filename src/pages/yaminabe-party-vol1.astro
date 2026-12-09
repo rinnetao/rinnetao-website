@@ -20,6 +20,7 @@ const teasers = [
   { title: 'ガジ作ティザー「そうだよね？」', src: '/events/yaminabe-vol1/teaser-gaji.mp4', poster: '/events/yaminabe-vol1/teaser-gaji-poster.jpg', time: '0:20' },
   { title: '本編ティザー', src: '/events/yaminabe-vol1/teaser-honpen.mp4', poster: '/events/yaminabe-vol1/teaser-honpen-poster.jpg', time: '1:03' },
   { title: 'ティザー「いただきます。」', src: '/events/yaminabe-vol1/teaser-1208.mp4', poster: '/events/yaminabe-vol1/teaser-1208-poster.jpg', time: '1:25' },
+  { title: '遊園地ティザー', src: '/events/yaminabe-vol1/teaser-carnival.mp4', poster: '/events/yaminabe-vol1/teaser-carnival-poster.jpg', time: '0:31' },
 ];
 ---
 <Layout title={title} description={description} ogImage="/events/yaminabe-vol1/og.jpg" noindex={prelaunch}>
@@ -38,6 +39,7 @@ const teasers = [
     <section class="teaser" aria-label="ティザー動画">
       <video src="/events/yaminabe-vol1/teaser-honpen.mp4" poster="/events/yaminabe-vol1/teaser-honpen-top.jpg" width="1920" height="1080" controls playsinline preload="metadata"></video>
       <video src="/events/yaminabe-vol1/teaser-1208.mp4" poster="/events/yaminabe-vol1/teaser-1208-top.jpg" width="1920" height="1080" controls playsinline preload="metadata"></video>
+      <video src="/events/yaminabe-vol1/teaser-carnival.mp4" poster="/events/yaminabe-vol1/teaser-carnival-top.jpg" width="1280" height="720" controls playsinline preload="metadata"></video>
     </section>
 
     <section class="info" aria-labelledby="info-title">
@@ -164,7 +166,7 @@ const teasers = [
   .when{margin:.6rem 0 0;font-size:clamp(1.25rem,3.4vw,2.1rem);letter-spacing:.08em}
   .when .sub{font-size:.72em;margin-left:.4em}
   .noarc{display:inline-block;margin-left:.7em;padding:0 .5em;border:1px solid var(--shu);color:#f3d9d4;font-size:.85em;font-weight:400}
-  .teaser{max-width:64rem;margin:clamp(1.6rem,4vw,2.4rem) auto 0;padding:0 1rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .teaser{max-width:72rem;margin:clamp(1.6rem,4vw,2.4rem) auto 0;padding:0 1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
   .teaser video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);background:#000}
   @media(max-width:640px){.teaser{grid-template-columns:1fr}}
   .info{max-width:46rem;margin:clamp(2rem,5vw,3rem) auto 0;padding:clamp(1.2rem,3vw,2rem);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:4px;background:#14100d}
