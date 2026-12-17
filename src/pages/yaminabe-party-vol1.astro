@@ -23,7 +23,10 @@ const teasers = [
   { title: 'ティザー「いただきます。」', src: '/events/yaminabe-vol1/teaser-1208.mp4', poster: '/events/yaminabe-vol1/teaser-1208-poster.jpg', time: '1:25' },
   { title: '遊園地ティザー', src: '/events/yaminabe-vol1/teaser-carnival.mp4', poster: '/events/yaminabe-vol1/teaser-carnival-poster.jpg', time: '0:31' },
   { title: 'ティザー「いつもの癖」', src: '/events/yaminabe-vol1/teaser-kuse.mp4', poster: '/events/yaminabe-vol1/teaser-kuse-poster.jpg', time: '1:43' },
+  { title: '最終告知ティザー「明日、開宴。」', src: '/events/yaminabe-vol1/teaser-final.mp4', poster: '/events/yaminabe-vol1/teaser-final-poster.jpg', time: '0:50' },
 ];
+// 本編（YouTubeプレミア、12/18 21:00）。アーカイブなし＝終了後に非公開にする予定（2026-12-08 本人）。
+const premiereId = 'jzmwwRxCwuc';
 ---
 <Layout title={title} description={description} ogImage="/events/yaminabe-vol1/og.jpg" noindex={prelaunch}>
   <main class="yami">
@@ -38,9 +41,16 @@ const teasers = [
 
     <p class="catch"><span>世界一の</span><span>AI音楽</span><span>フェスティバルが</span><span>ここに。</span></p>
 
-    <section class="teaser" aria-label="ティザー動画">
-      <video src="/events/yaminabe-vol1/teaser-honpen.mp4" poster="/events/yaminabe-vol1/teaser-honpen-top.jpg" width="1920" height="1080" controls playsinline preload="metadata"></video>
-      <video src="/events/yaminabe-vol1/teaser-kuse.mp4" poster="/events/yaminabe-vol1/teaser-kuse-top.jpg" width="1920" height="1080" controls playsinline preload="metadata"></video>
+    <section class="teaser" aria-label="最終告知ティザー">
+      <video src="/events/yaminabe-vol1/teaser-final.mp4" poster="/events/yaminabe-vol1/teaser-final-top.jpg" width="1920" height="1080" controls playsinline preload="metadata"></video>
+    </section>
+
+    <section class="premiere" aria-labelledby="premiere-title">
+      <h2 id="premiere-title"><span>本編</span></h2>
+      <div class="yt">
+        <iframe src={`https://www.youtube-nocookie.com/embed/${premiereId}`} title="【AI Music Live】『闇鍋ぱーちぃ⭐︎ Vol.1』" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="premiere-note">12月18日（金）21:00 YouTubeプレミア公開<strong class="noarc">アーカイブなし</strong></p>
     </section>
 
     <section class="info" aria-labelledby="info-title">
@@ -169,9 +179,12 @@ const teasers = [
   .when{margin:.6rem 0 0;font-size:clamp(1.25rem,3.4vw,2.1rem);letter-spacing:.08em}
   .when .sub{font-size:.72em;margin-left:.4em}
   .noarc{display:inline-block;margin-left:.7em;padding:0 .5em;border:1px solid var(--shu);color:#f3d9d4;font-size:.85em;font-weight:400}
-  .teaser{max-width:72rem;margin:clamp(1.6rem,4vw,2.4rem) auto 0;padding:0 1rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .teaser{max-width:56rem;margin:clamp(1.6rem,4vw,2.4rem) auto 0;padding:0 1rem}
   .teaser video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);background:#000}
-  @media(max-width:640px){.teaser{grid-template-columns:1fr}}
+  .premiere{max-width:56rem;margin:clamp(2rem,5vw,3rem) auto 0;padding:0 1rem}
+  .yt{position:relative;aspect-ratio:16/9;border:1px solid var(--line);background:#000}
+  .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .premiere-note{margin:.7rem 0 0;text-align:center;font-size:.95rem;color:var(--muted)}
   .info{max-width:46rem;margin:clamp(2rem,5vw,3rem) auto 0;padding:clamp(1.2rem,3vw,2rem);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:4px;background:#14100d}
   h2{margin:0 0 1rem;font-size:1.05rem;font-weight:400;letter-spacing:.2em;text-align:center}
   h2 span{display:inline-block;padding:.1rem .8rem;border:1px solid var(--shu);color:#f3d9d4}
