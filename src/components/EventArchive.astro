@@ -1,0 +1,95 @@
+---
+// イベントページ下部の「これからのイベント／アーカイブ」欄（2026-12-17作成、タヲラジのアーカイブ欄が手本）。
+// 色はページ側のCSS変数（--paper, --muted, --line, --shu, --gold）を使う。
+import { events } from '../data/events';
+
+interface Props { current: string }
+const { current } = Astro.props;
+const now = Date.now();
+const list = events.filter((e) => e.slug !== current);
+const upcoming = list.filter((e) => new Date(e.end).getTime() >= now).reverse();
+const past = list.filter((e) => new Date(e.end).getTime() < now && !e.hideAfter);
+---
+<section class="ev not-prose" aria-labelledby="ev-title">
+  <h2 id="ev-title"><span>EVENTS</span></h2>
+
+  <h3 class="ev-head" data-ev-head="up">これからのイベント</h3>
+  <ul class="ev-list" data-ev-list="up">
+    {upcoming.map((e) => (
+      <li data-end={e.end} data-hide-after={e.hideAfter ? '1' : undefined}>
+        <a class="ev-card" href={e.href} target={e.external ? '_blank' : undefined} rel={e.external ? 'noopener' : undefined}>
+          <span class="ev-thumb"><img src={e.image} width="1280" height="720" alt="" loading="lazy" decoding="async" /></span>
+          <span class="ev-body">
+            <span class="ev-date">{e.date}</span>
+            <span class="ev-title">{e.title}</span>
+            <span class="ev-text">{e.text}</span>
+            <span class="ev-more">詳しく見る →</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h3 class="ev-head" data-ev-head="past">アーカイブ</h3>
+  <ul class="ev-list" data-ev-list="past">
+    {past.map((e) => (
+      <li data-end={e.end}>
+        <a class="ev-card" href={e.href} target={e.external ? '_blank' : undefined} rel={e.external ? 'noopener' : undefined}>
+          <span class="ev-thumb"><img src={e.image} width="1280" height="720" alt="" loading="lazy" decoding="async" /></span>
+          <span class="ev-body">
+            <span class="ev-date">{e.date}{e.archiveNote && <span class="ev-note">{e.archiveNote}</span>}</span>
+            <span class="ev-title">{e.title}</span>
+            <span class="ev-text">{e.text}</span>
+            <span class="ev-more">詳しく見る →</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  // 静的に書き出したページでも、開催日を過ぎたイベントは見た時点で「アーカイブ」側へ移す。
+  // hideAfter のイベントは移さずに消す。
+  const up = document.querySelector('[data-ev-list="up"]');
+  const past = document.querySelector('[data-ev-list="past"]');
+  if (up && past) {
+    const now = Date.now();
+    Array.from(up.children).reverse().forEach((li) => {
+      const end = Date.parse((li as HTMLElement).dataset.end ?? '');
+      if (end && end < now) { if ((li as HTMLElement).dataset.hideAfter) li.remove(); else past.prepend(li); }
+    });
+    document.querySelectorAll<HTMLElement>('[data-ev-head]').forEach((h) => {
+      const l = document.querySelector(`[data-ev-list="${h.dataset.evHead}"]`);
+      if (l && l.children.length === 0) { h.hidden = true; (l as HTMLElement).hidden = true; }
+    });
+  }
+</script>
+
+<style>
+  /* ページ側に --paper 等があればそれを使い、なければサイト共通の色にする */
+  .ev{--ev-paper:var(--paper,#f0ece4);--ev-muted:var(--muted,#b8b0a4);--ev-line:var(--line,#3a352d);--ev-shu:var(--shu,#8b1a1a);--ev-gold:var(--gold,var(--shu,#c9b48a));max-width:46rem;margin:clamp(2.4rem,6vw,3.6rem) auto 0;white-space:normal;color:var(--ev-paper);font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;line-height:1.85}
+  .ev h2{margin:0 0 1rem;font-size:1.05rem;font-weight:400;letter-spacing:.2em;text-align:center}
+  .ev h2 span{display:inline-block;padding:.1rem .8rem;border:1px solid var(--ev-shu);background:var(--ev-shu);color:#fff}
+  .ev-head{margin:1.8rem 0 .9rem;padding-bottom:.4rem;border-bottom:1px solid var(--ev-line);font-size:1rem;font-weight:400;letter-spacing:.18em;color:var(--ev-muted)}
+  .ev-head[hidden],.ev-list[hidden]{display:none}
+  .ev-list{margin:0;padding:0;list-style:none}
+  .ev-list li{margin:0;padding:0}
+  .ev-list li+li{margin-top:1rem}
+  .ev-list li::before,.ev-list li::marker{content:none}
+  .ev-card{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.1rem;align-items:start;color:var(--ev-paper);text-decoration:none}
+  .ev-thumb{display:block;overflow:hidden;border:1px solid var(--ev-line);background:#000;aspect-ratio:16/9}
+  .ev-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s,filter .4s;filter:brightness(.9)}
+  .ev-card:hover .ev-thumb img{transform:scale(1.04);filter:brightness(1)}
+  .ev-body{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+  .ev-date{font-size:.82rem;letter-spacing:.06em;color:var(--ev-gold);font-variant-numeric:tabular-nums}
+  .ev-title{font-size:1.08rem;line-height:1.5;letter-spacing:.04em}
+  .ev-text{font-size:.9rem;line-height:1.75;color:var(--ev-muted)}
+  .ev-more{margin-top:.2rem;font-size:.85rem;text-decoration:underline;text-underline-offset:.22em}
+  .ev-note{display:inline-block;margin-left:.7em;padding:0 .45em;border:1px solid var(--ev-line);color:var(--ev-muted);font-size:.9em}
+  /* お知らせ記事の中ではリンクに下線と色が付くので、カードでは打ち消す */
+  .ev a.ev-card{text-decoration:none;color:var(--ev-paper)}
+  .ev a.ev-card .ev-more{text-decoration:underline;text-underline-offset:.22em}
+  .ev a:focus-visible{outline:2px solid var(--ev-gold);outline-offset:4px}
+  @media(max-width:640px){.ev-card{grid-template-columns:1fr;gap:.6rem}}
+</style>

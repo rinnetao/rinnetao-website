@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import EventArchive from '../components/EventArchive.astro';
 
 // 闇鍋ぱーちぃ Vol.1 イベントページ（2026-12-04作成）。
 // 2026-12-04 本人指示で公開（noindex と sitemap の除外を解除）。
@@ -87,6 +88,8 @@ const teasers = [
         ))}
       </ul>
     </section>
+
+    <EventArchive current="yaminabe-party-vol1" />
 
     <footer class="foot">
       <a href="https://x.com/TaoRInne" target="_blank" rel="noopener">最新情報は輪廻タヲのX（@TaoRInne）で ↗</a>
