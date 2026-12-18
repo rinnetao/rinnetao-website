@@ -23,15 +23,16 @@ export const events: EventItem[] = [
     href: '/news/ai-music-live-2027/',
     image: '/news/ai-music-live-2027/teaser.webp',
   },
-  {
-    slug: 'bito-fes-2027',
-    title: 'ビト祭2027 - 羊たちの新年会 -',
-    date: '2027年1月29日（金）21:00',
-    end: '2027-01-29T23:59:00+09:00',
-    text: '前代未聞の新年会が、いま、はじまる。6組の羊たちによるYouTubeプレミア公開。',
-    href: '/bito-fes-2027',
-    image: '/events/bito-fes-2027/keyvisual.jpg',
-  },
+  // ビト祭2027は2027-01-03 18:00の告知まで非掲載（2026-12-18本人）。告知時にこのコメントを外して戻す。
+  // {
+  //   slug: 'bito-fes-2027',
+  //   title: 'ビト祭2027 - 羊たちの新年会 -',
+  //   date: '2027年1月29日（金）21:00',
+  //   end: '2027-01-29T23:59:00+09:00',
+  //   text: '前代未聞の新年会が、いま、はじまる。6組の羊たちによるYouTubeプレミア公開。',
+  //   href: '/bito-fes-2027',
+  //   image: '/events/bito-fes-2027/keyvisual.jpg',
+  // },
   {
     slug: 'yaminabe-party-vol1',
     title: '闇鍋ぱーちぃ⭐︎ Vol.1',
