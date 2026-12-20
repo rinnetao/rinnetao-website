@@ -401,7 +401,7 @@ const jsonLd = {
 
 <!-- Gallery ライトボックス -->
 <div id="gallery-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black md:bg-black/90" role="dialog" aria-modal="true">
-  <button id="glb-close" class="absolute top-4 right-5 text-white/70 hover:text-white text-2xl font-light z-20" aria-label="Close">×</button>
+  <button id="glb-close" class="absolute top-[calc(0.75rem+env(safe-area-inset-top))] right-4 w-11 h-11 flex items-center justify-center rounded-full bg-black/50 border border-white/50 text-white/90 hover:text-white text-2xl font-light z-20" aria-label="Close">×</button>
   <div id="glb-swipe-hint" class="glb-hint transition-opacity duration-700 absolute top-[8%] left-1/2 -translate-x-1/2 bg-black/70 px-3 py-1.5 rounded-sm text-white/70 text-[12px] tracking-wider text-center whitespace-nowrap pointer-events-none">← Swipe →</div>
   <button id="glb-prev" class="hidden md:flex absolute left-[16%] top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/10 border border-white/70 hover:bg-white/20 items-center justify-center text-white/70 hover:text-white transition-all" aria-label="Previous">
     <svg width="10" height="16" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -409,7 +409,7 @@ const jsonLd = {
   <button id="glb-next" class="hidden md:flex absolute right-[16%] top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/10 border border-white/70 hover:bg-white/20 items-center justify-center text-white/70 hover:text-white transition-all" aria-label="Next">
     <svg width="10" height="16" viewBox="0 0 10 16" fill="none"><polyline points="2,2 8,8 2,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
-  <div id="glb-swipe-area" class="relative w-full h-full overflow-hidden touch-pan-y">
+  <div id="glb-swipe-area" class="relative w-full h-full overflow-hidden touch-none overscroll-contain">
     <div id="glb-track" class="w-full h-full flex">
       <div class="w-full h-full shrink-0 flex items-center justify-center">
         <img id="glb-img-prev" src="" alt="" class="max-h-[100dvh] max-w-[100vw] md:max-h-[90vh] md:max-w-[90vw] object-contain select-none pointer-events-none" />
@@ -763,6 +763,7 @@ const jsonLd = {
     glb.classList.remove('hidden');
     glb.classList.add('flex');
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     // スマホはイラストを画面いっぱいに（対応ブラウザはアドレスバーも消す）、案内は少しで消す（2026-12-21本人）
     if (isMobileView()) glb.requestFullscreen?.().catch(() => {});
     glb.querySelectorAll('.glb-hint').forEach(h => { h.style.opacity = '1'; });
@@ -779,6 +780,7 @@ const jsonLd = {
     glb.classList.add('hidden');
     glb.classList.remove('flex');
     document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
     glbVideo.pause();
     glbVideo.removeAttribute('src');
     glbVideo.load();
@@ -796,7 +798,7 @@ const jsonLd = {
   glbImg.addEventListener('click', closeGalleryLightbox);
   // 画像のときは、どこをタップしても元の画面へ戻る
   glbSwipeArea.addEventListener('click', e => {
-    if (e.target === glbVideo || workFor(glbIndex).type === 'video') return;
+    if (e.target === glbVideo) return;
     closeGalleryLightbox();
   });
   document.addEventListener('fullscreenchange', () => {
