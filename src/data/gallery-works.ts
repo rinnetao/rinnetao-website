@@ -15,6 +15,7 @@ export const illustSeries = [
     series: s.id,
     poster: `/gallery/series/${s.id}_${i + 1}.webp`,
     thumb: `/gallery/series/${s.id}_${i + 1}-376.webp`,
+    isCover: i + 1 === ((s as { cover?: number }).cover ?? 1),
   })),
 }));
 

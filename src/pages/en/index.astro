@@ -557,10 +557,8 @@ const jsonLd = {
   const VIDEO_COUNT = isDesktopGallery ? 6 : 4;
 
   const videoWorks = shuffleGallery(galleryWorks.filter(w => w.type === 'video')).slice(0, VIDEO_COUNT);
-  // 縦長シリーズを全部、シリーズ単位でまとめて並べる（シリーズの順はランダム、中は順番どおり）
-  const illustAll = galleryWorks.filter(w => illustCatGroup.includes(w.cat));
-  const illustSeriesOrder = shuffleGallery([...new Set(illustAll.map(w => w.series))]);
-  const illustWorks = illustSeriesOrder.flatMap(id => illustAll.filter(w => w.series === id));
+  // 縦長シリーズの表紙だけを1シリーズ1枚で並べる（順はランダム）。タップでそのシリーズからストーリーズへ
+  const illustWorks = shuffleGallery(galleryWorks.filter(w => illustCatGroup.includes(w.cat) && w.isCover));
 
   const galleryVideoRow = document.getElementById('gallery-video-row');
   const galleryRow = document.getElementById('gallery-random-row');
