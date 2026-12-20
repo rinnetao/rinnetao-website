@@ -326,7 +326,7 @@ const jsonLd = {
         const [latest, ...back] = eps;
         return (<>
           <!-- 最新回だけサムネイルで大きく、バックナンバーは開閉式の文字の一覧（2026-12-21本人） -->
-          <a href={latest.page ?? `https://www.youtube.com/watch?v=${latest.id}`} target={latest.page ? undefined : "_blank"} rel={latest.page ? undefined : "noopener"} class="group block md:max-w-3xl md:mx-auto">
+          <a href={latest.page ?? `https://www.youtube.com/watch?v=${latest.id}`} data-yt={latest.page ? undefined : latest.id} target={latest.page ? undefined : "_blank"} rel={latest.page ? undefined : "noopener"} class={`${latest.page ? "" : "mv-item "}group block md:max-w-3xl md:mx-auto`}>
             <div class="relative aspect-video overflow-hidden rounded-sm bg-[#1e1c18]">
               <img src={`https://img.youtube.com/vi/${latest.id}/maxresdefault.jpg`} alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
               {!latest.page && (<span class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/30 transition-colors duration-300"><svg class="w-12 h-12 text-white opacity-90" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>)}
@@ -355,7 +355,7 @@ const jsonLd = {
             </summary>
             <div class="mt-4 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
               {back.map((v, i) => (
-                <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" class="group/ep block">
+                <a href={`https://www.youtube.com/watch?v=${v.id}`} data-yt={v.id} target="_blank" rel="noopener" class="mv-item group/ep block">
                   <div class="relative aspect-video overflow-hidden rounded-sm bg-[#1e1c18]">
                     <img src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover/ep:scale-105" />
                     <span class="absolute left-0 top-0 bg-black/75 text-white font-mincho text-[13px] md:text-[15px] tracking-[0.1em] px-2.5 py-1">#{String(back.length - i).padStart(2, '0')}</span>
@@ -602,7 +602,7 @@ const jsonLd = {
   }
   wireScrollArrows('mv-row', 'mv-row-prev', 'mv-row-next');
 
-  // ===== MV：サイトの中で再生（2026-12-21本人：外のYouTubeへ飛ばさない）。×か黒いところを押すと閉じる =====
+  // ===== MV・タヲラジ：サイトの中で再生（2026-12-21本人：外のYouTubeへ飛ばさない）。×か黒いところを押すと閉じる =====
   const ytModal = document.getElementById('yt-modal');
   const ytFrame = document.getElementById('yt-frame') as HTMLIFrameElement | null;
   const closeYt = () => {
