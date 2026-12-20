@@ -105,6 +105,14 @@ const jsonLd = {
     })();
   </script>
 
+  <!-- MVのサイト内プレーヤー -->
+  <div id="yt-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/95 overscroll-contain" role="dialog" aria-modal="true">
+    <button id="yt-close" class="absolute top-[calc(0.75rem+env(safe-area-inset-top))] right-4 w-11 h-11 flex items-center justify-center rounded-full bg-black/50 border border-white/50 text-white/90 hover:text-white text-2xl font-light z-10" aria-label="閉じる">×</button>
+    <div class="w-full md:w-[min(90vw,calc(85vh*16/9))] aspect-video">
+      <iframe id="yt-frame" src="about:blank" class="w-full h-full" title="MV" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+
   <!-- ===== HERO：スライドショーのみ ===== -->
   <section class="pt-14 md:pt-24 md:mx-16 lg:mx-24">
     <div id="hero-swipe-area" class="relative aspect-video overflow-hidden touch-pan-y">
@@ -238,7 +246,7 @@ const jsonLd = {
         <button id="mv-row-prev" class="hidden md:flex absolute top-[40%] -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300 left-2" aria-label="Previous"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div id="mv-row" class="no-scrollbar flex gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-[14vw] scroll-px-0 md:mx-0 md:px-0 md:scroll-pl-0">
           {youtubeVideos.map(v => (
-            <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" class="group shrink-0 snap-center md:snap-start w-[72vw] sm:w-[46vw] md:w-[calc((100%-2rem)/3)]">
+            <a href={`https://www.youtube.com/watch?v=${v.id}`} data-yt={v.id} target="_blank" rel="noopener" class="mv-item group shrink-0 snap-center md:snap-start w-[72vw] sm:w-[46vw] md:w-[calc((100%-2rem)/3)]">
               <div class="relative aspect-video overflow-hidden rounded-sm bg-[#1e1c18]">
                 <img src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 <span class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/30 transition-colors duration-300"><svg class="w-9 h-9 text-white opacity-90" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
@@ -593,6 +601,26 @@ const jsonLd = {
     });
   }
   wireScrollArrows('mv-row', 'mv-row-prev', 'mv-row-next');
+
+  // ===== MV：サイトの中で再生（2026-12-21本人：外のYouTubeへ飛ばさない）。×か黒いところを押すと閉じる =====
+  const ytModal = document.getElementById('yt-modal');
+  const ytFrame = document.getElementById('yt-frame') as HTMLIFrameElement | null;
+  const closeYt = () => {
+    if (!ytModal || !ytFrame) return;
+    ytModal.classList.add('hidden'); ytModal.classList.remove('flex');
+    ytFrame.src = 'about:blank';
+    document.documentElement.style.overflow = ''; document.body.style.overflow = '';
+  };
+  document.querySelectorAll<HTMLAnchorElement>('.mv-item').forEach(a => a.addEventListener('click', e => {
+    if (!ytModal || !ytFrame || !a.dataset.yt) return;
+    e.preventDefault();
+    ytFrame.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&playsinline=1&rel=0`;
+    ytModal.classList.remove('hidden'); ytModal.classList.add('flex');
+    document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
+  }));
+  document.getElementById('yt-close')?.addEventListener('click', closeYt);
+  ytModal?.addEventListener('click', e => { if (e.target === ytModal) closeYt(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && ytModal && !ytModal.classList.contains('hidden')) closeYt(); });
 
   // ===== Music：サムネイルタップでプレーヤー起動 =====
   const musicThumbs = document.querySelectorAll<HTMLButtonElement>('.music-thumb');
