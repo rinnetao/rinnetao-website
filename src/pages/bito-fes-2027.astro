@@ -6,8 +6,8 @@ import EventArchive from '../components/EventArchive.astro';
 // 公開前は prelaunch = true（noindex、astro.config.mjs のサイトマップからも除外）。2026-12-19公開。
 // 2027-01-03 18:00の告知まで非公開扱い（2026-12-18本人）。告知時に false へ戻す。
 const prelaunch = true;
-const title = 'ビト祭2027 - 羊たちの新年会 -｜2027年1月29日（金）21:00 start | 輪廻タヲ';
-const description = 'AI音楽イベント「ビト祭2027 - 羊たちの新年会 -」は2027年1月29日（金）21:00 start、輪廻タヲのYouTubeチャンネルでプレミア公開（アーカイブあり）。出演：BITO、ガジガ・ジ・エンド、輪廻タヲ、テケテン、お餅90、uru0i。主催：ビト祭・実行委員会。';
+const title = 'ビト祭2027 - 羊たちの新年会 -｜2027年1月22日（金）21:00 start | 輪廻タヲ';
+const description = 'AI音楽イベント「ビト祭2027 - 羊たちの新年会 -」は2027年1月22日（金）21:00 start、輪廻タヲのYouTubeチャンネルでプレミア公開（アーカイブあり）。出演：BITO、ガジガ・ジ・エンド、輪廻タヲ、テケテン、お餅90、uru0i。主催：ビト祭・実行委員会。';
 const channelUrl = 'https://www.youtube.com/@TaoRInne';
 // 名前・紹介文は出演者向け企画書v3（各アーティストのXのプロフィールをもとに作成）に合わせる。
 const cast = [
@@ -23,7 +23,7 @@ const cast = [
   <main class="bito">
     <header class="hero">
       <h1 class="sr">ビト祭2027 - 羊たちの新年会 -</h1>
-      <img class="kv" src="/events/bito-fes-2027/keyvisual.jpg" width="1920" height="1078" alt="ビト祭2027 羊たちの新年会。2027年1月29日（金）21時より、YouTubeプレミア公開。出演：BITO、ガジガ・ジ・エンド、輪廻タヲ、テケテン、お餅90、uru0i。主催：ビト祭・実行委員会" fetchpriority="high" decoding="async" />
+      <img class="kv" src="/events/bito-fes-2027/keyvisual.jpg" width="1920" height="1078" alt="ビト祭2027 羊たちの新年会。2027年1月22日（金）21時より、YouTubeプレミア公開。出演：BITO、ガジガ・ジ・エンド、輪廻タヲ、テケテン、お餅90、uru0i。主催：ビト祭・実行委員会" fetchpriority="high" decoding="async" />
     </header>
 
     <p class="catch"><span class="hot">前代未聞の</span><span>新年会が、</span><span>いま、はじまる。</span></p>
@@ -32,7 +32,7 @@ const cast = [
     <section class="info" aria-labelledby="info-title">
       <h2 id="info-title"><span>開催概要</span></h2>
       <dl>
-        <div><dt>日時</dt><dd><time datetime="2027-01-29T21:00:00+09:00"><span class="nw">2027年1月29日（金）</span><span class="nw">21:00 start</span></time> <small class="nw">日本時間</small></dd></div>
+        <div><dt>日時</dt><dd><time datetime="2027-01-22T21:00:00+09:00"><span class="nw">2027年1月22日（金）</span><span class="nw">21:00 start</span></time> <small class="nw">日本時間</small></dd></div>
         <div><dt>開催場所</dt><dd><a href={channelUrl} target="_blank" rel="noopener">輪廻タヲのYouTubeチャンネル ↗</a><br />YouTubeプレミア公開<strong class="arc">アーカイブあり</strong></dd></div>
         <div><dt>出演</dt><dd><ul class="cast">{cast.map((c) => <li>{c.short}</li>)}</ul></dd></div>
         <div><dt>主催</dt><dd>ビト祭・実行委員会</dd></div>
