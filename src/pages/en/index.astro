@@ -197,7 +197,7 @@ const jsonLd = {
       <h2 class="section-title"><a href="/gallery" class="hover:opacity-70 transition-opacity duration-300">Illustration</a></h2>
       <div class="relative">
         <button id="gallery-row-prev" class="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300" aria-label="Previous"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div id="gallery-random-row" class="no-scrollbar flex md:[justify-content:safe_center] gap-2 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 md:mx-0 md:px-0 md:scroll-pl-0"></div>
+        <div id="gallery-random-row" class="no-scrollbar flex md:[justify-content:safe_center] gap-2 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-[26vw] scroll-px-0 md:mx-0 md:px-0 md:scroll-pl-0"></div>
         <button id="gallery-row-next" class="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300" aria-label="Next"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="2,2 8,8 2,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="flex justify-end mt-4">
@@ -236,7 +236,7 @@ const jsonLd = {
       <p class="text-white/85 text-[12px] md:text-[13px] tracking-[0.3em] text-center mb-6">MUSIC VIDEO</p>
       <div class="relative">
         <button id="mv-row-prev" class="hidden md:flex absolute top-[40%] -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300 left-2" aria-label="Previous"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div id="mv-row" class="no-scrollbar flex gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 md:mx-0 md:px-0 md:scroll-pl-0">
+        <div id="mv-row" class="no-scrollbar flex gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-[14vw] scroll-px-0 md:mx-0 md:px-0 md:scroll-pl-0">
           {youtubeVideos.map(v => (
             <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" class="group shrink-0 snap-center md:snap-start w-[72vw] sm:w-[46vw] md:w-[calc((100%-2rem)/3)]">
               <div class="relative aspect-video overflow-hidden rounded-sm bg-[#1e1c18]">
@@ -254,7 +254,7 @@ const jsonLd = {
     <!-- Live Archive：過去のライブイベントのページを新しい順に（2026-12-21本人）。終わったイベントはここへ足す -->
     <div id="live-archive" class="scroll-mt-[72px] md:scroll-mt-[86px]">
       <h2 class="section-title">Live Archive</h2>
-      <div id="live-row" class="no-scrollbar flex md:[justify-content:safe_center] gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 md:mx-0 md:px-0 md:scroll-pl-0">
+      <div id="live-row" class="no-scrollbar flex md:[justify-content:safe_center] gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-[11vw] scroll-px-0 md:mx-0 md:px-0 md:scroll-pl-0">
           <a href="/yaminabe-party-vol1/" class="group shrink-0 snap-center md:snap-start w-[78vw] sm:w-[48vw] md:w-[calc((100%-2rem)/3)]">
             <div class="aspect-[1200/650] overflow-hidden rounded-sm bg-[#1e1c18]"><img src="/live-archive/yaminabe-vol1.webp" alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
             <p class="mt-2 text-text-muted text-[11px] font-light tracking-wider truncate">闇鍋ぱーちぃ Vol.1</p>
@@ -293,7 +293,7 @@ const jsonLd = {
       <p class="text-white/85 text-[12px] md:text-[13px] tracking-[0.3em] text-center mb-6">SHORT FILMS</p>
       <div class="relative">
         <button id="gallery-video-row-prev" class="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300" aria-label="Previous"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div id="gallery-video-row" class="no-scrollbar flex gap-3 md:gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 md:mx-0 md:px-0 md:scroll-pl-0"></div>
+        <div id="gallery-video-row" class="no-scrollbar flex gap-3 md:gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-[29vw] scroll-px-0 md:mx-0 md:px-0 md:scroll-pl-0"></div>
         <button id="gallery-video-row-next" class="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300" aria-label="Next"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="2,2 8,8 2,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="flex justify-end mt-4">
@@ -665,7 +665,7 @@ const jsonLd = {
 
   illustWorks.forEach((w, i) => {
     const item = galleryItemMarkup(w);
-    item.className = 'group relative shrink-0 snap-center md:snap-start overflow-hidden rounded-sm bg-[#1e1c18] cursor-pointer w-[34vw] sm:w-[24vw] md:w-[calc((100%-5*1rem)/6)]';
+    item.className = 'group relative shrink-0 snap-center md:snap-start overflow-hidden rounded-sm bg-[#1e1c18] cursor-pointer w-[48vw] sm:w-[24vw] md:w-[calc((100%-5*1rem)/6)]';
     const im = item.querySelector('img'); im.src = w.thumb ?? im.src; im.className = 'w-full h-auto block transition-transform duration-500 group-hover:scale-105';
     // 縦長シリーズはタップでストーリーズ（/gallery）へ、その絵から始める
     item.addEventListener('click', () => { if (isMobileView()) { openGalleryLightbox(illustWorks, i); return; } location.href = w.series ? `/gallery/?s=${w.series}-${w.file.split('_').pop()}` : '/gallery/'; });
@@ -733,9 +733,13 @@ const jsonLd = {
     // 動画は独自のタップ操作(再生/シークバー)を持つため、画像用のタップ案内のみ隠す(スワイプ操作自体は動画でも有効)
     glbTapHint.classList.toggle('hidden', isVideo);
     document.getElementById('glb-close').classList.toggle('max-md:hidden', !isVideo);
-    glbImgPrev.src = srcFor(glbIndex - 1);
-    glbImgNext.src = srcFor(glbIndex + 1);
-    resetGlbTrack(true);
+    // 新しい絵の読み込みが終わってから中央へ戻す（先に戻すと一瞬前の絵が映る）
+    const ready = isVideo ? Promise.resolve() : (glbImg.decode ? glbImg.decode().catch(() => {}) : Promise.resolve());
+    ready.then(() => {
+      glbImgPrev.src = srcFor(glbIndex - 1);
+      glbImgNext.src = srcFor(glbIndex + 1);
+      resetGlbTrack(true);
+    });
   }
 
   function openGalleryLightbox(list, index) {
