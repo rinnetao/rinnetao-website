@@ -45,7 +45,7 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="輪廻タヲ" />
     <meta name="theme-color" content="#0a0d0b" />
     <meta name="description" content={description} />
@@ -124,8 +124,8 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
     </nav>
 
     <!-- モバイルメニュー：全画面オーバーレイ -->
-    <div id="mobile-menu" class="hidden lg:hidden fixed inset-0 bg-[#0d110e]/[.97] z-[60] flex flex-col items-center justify-center gap-10">
-      <button id="menu-close" class="absolute top-4 right-5 text-text-muted text-2xl font-light">×</button>
+    <div id="mobile-menu" class="hidden lg:hidden fixed inset-0 bg-[#0d110e] z-[60] flex flex-col items-center justify-center gap-10 pt-[env(safe-area-inset-top)] overscroll-contain">
+      <button id="menu-close" class="absolute top-[calc(0.75rem+env(safe-area-inset-top))] right-4 w-11 h-11 flex items-center justify-center rounded-full border border-white/40 text-white/90 text-2xl font-light" aria-label="メニューを閉じる">×</button>
       <ul class="flex flex-col items-center gap-10 text-[13px] font-light tracking-[0.4em] text-text-muted">
         <li><a href={isEnglish ? '/en/#about' : '/#about'} class="hover:text-text-primary transition-colors duration-300">ABOUT</a></li>
         <li><a href="/gallery" class="hover:text-text-primary transition-colors duration-300">ILLUSTRATION</a></li>
@@ -140,9 +140,12 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
       const btn = document.getElementById('menu-btn');
       const close = document.getElementById('menu-close');
       const menu = document.getElementById('mobile-menu');
-      btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
-      close?.addEventListener('click', () => menu?.classList.add('hidden'));
-      menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+      // 開いている間は後ろのページを動かさない、何もないところを押しても閉じる（2026-12-21本人：元の画面に戻れない）
+      const setMenu = (open) => { menu?.classList.toggle('hidden', !open); document.documentElement.style.overflow = open ? 'hidden' : ''; };
+      btn?.addEventListener('click', () => setMenu(menu?.classList.contains('hidden') ?? false));
+      close?.addEventListener('click', () => setMenu(false));
+      menu?.addEventListener('click', (e) => { if (e.target === menu) setMenu(false); });
+      menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
     </script>
 
     <slot />

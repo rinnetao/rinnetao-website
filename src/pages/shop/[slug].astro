@@ -16,75 +16,146 @@ interface Props {
 
 const { item } = Astro.props;
 const { Content } = await item.render();
-const isSoldOut = item.data.status === 'soldout';
+const d = item.data;
+const isSoldOut = d.status === 'soldout';
+const gallery = d.images ?? [];
 ---
 
-<Layout title={`${item.data.title} | 輪廻タヲ SHOP`} description={item.data.description} ogImage={item.data.ogImage ?? item.data.heroImage}>
-  <div class="pt-24 pb-16 px-5 md:px-8 min-h-screen">
-    <div class="max-w-xl mx-auto">
+<Layout title={`${d.title} | 輪廻タヲ`} description={d.description} ogImage={d.ogImage ?? d.heroImage}>
+  <!-- 作品集のページ（2026-12-21本人：殺風景を見直し。上で「何の本・いくら・どこで買う」が分かる2段組＋誌面＋収録内容＋この本について＋最後にもう一度購入） -->
+  <div class="pt-24 md:pt-32 pb-20 px-5 md:px-8 min-h-screen">
+    <div class="max-w-5xl mx-auto">
 
-      <div class="py-8 mb-8">
-        <p class="text-text-faint text-[10px] tracking-[0.4em] mb-3 font-light">SHOP</p>
-        <h1 class="font-mincho text-text-primary text-3xl font-light tracking-[0.3em]">{item.data.title}</h1>
-      </div>
-
-      <div class="relative mb-8">
-        <img src={item.data.heroImage} alt={item.data.title} class="w-full" />
-        {isSoldOut && (
-          <div class="absolute inset-0 bg-black/60 flex items-center justify-center">
-            <span class="text-text-primary text-[13px] tracking-[0.2em] border border-white/40 px-4 py-2">SOLD OUT</span>
-          </div>
-        )}
-      </div>
-
-      <div class="shop-content text-text-muted text-[14px] font-light leading-[2.2] mb-8">
-        <Content />
-      </div>
-
-      <div class="flex items-baseline justify-between border-t border-b border-accent-line py-5 mb-8">
-        <span class="font-mincho text-text-primary text-base font-light tracking-wider">価格</span>
-        <span class="text-text-primary text-xl font-sans-jp font-bold tracking-wide">
-          {item.data.price}
-          {item.data.priceNote && <span class="text-text-faint text-[12px] font-light ml-1">（{item.data.priceNote}）</span>}
-        </span>
-      </div>
-
-      {isSoldOut ? (
-        <p class="block text-center mb-16 px-5 py-4 bg-white/10 text-text-faint text-[13px] font-sans-jp font-bold tracking-[0.15em] rounded-sm">
-          SOLD OUT
-        </p>
-      ) : (
-        <>
-          <a
-            href={item.data.stripeLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="block text-center mb-4 px-5 py-4 bg-white text-[#1a1a1a] text-[13px] font-sans-jp font-bold tracking-[0.15em] rounded-sm hover:bg-white/85 transition-all duration-300"
-          >
-            購入する
-          </a>
-          {item.data.purchaseNote && (
-            <p class="text-text-faint text-[11px] font-light leading-[2] mb-16 text-center">{item.data.purchaseNote}</p>
+      <!-- 一番上：写真と、題名・価格・購入 -->
+      <div class="grid md:grid-cols-[1.1fr_1fr] gap-8 md:gap-14 items-center">
+        <div class="relative">
+          <img src={d.heroImage} alt={d.title} class="w-full rounded-sm" />
+          {isSoldOut && (
+            <div class="absolute inset-0 bg-black/60 flex items-center justify-center">
+              <span class="text-text-primary text-[13px] tracking-[0.2em] border border-white/40 px-4 py-2">SOLD OUT</span>
+            </div>
           )}
-        </>
-      )}
-
-      {item.data.images && item.data.images.length > 0 && (
-        <div class="space-y-6 mb-16">
-          {item.data.images.map(({ file, alt }) => (
-            <img src={file} alt={alt} class="w-full" />
-          ))}
         </div>
+        <div>
+          <p class="text-white/60 text-[11px] tracking-[0.45em] mb-4 font-light">ART BOOK</p>
+          <h1 class="font-mincho text-text-primary text-2xl md:text-[28px] font-light tracking-[0.2em] leading-relaxed">{d.title}</h1>
+          {d.tagline && <p class="mt-4 text-white/80 text-[14px] md:text-[15px] font-light leading-[2]">{d.tagline}</p>}
+          <p class="mt-8 text-text-primary text-2xl font-sans-jp font-bold tracking-wide">
+            {d.price}
+            {d.priceNote && <span class="text-white/60 text-[12px] font-light ml-2">{d.priceNote}</span>}
+          </p>
+          {isSoldOut ? (
+            <p class="mt-6 text-center px-5 py-4 bg-white/10 text-text-faint text-[13px] font-sans-jp font-bold tracking-[0.15em] rounded-sm">SOLD OUT</p>
+          ) : (
+            <>
+              <a href={d.stripeLink} target="_blank" rel="noopener noreferrer"
+                class="mt-6 block text-center px-5 py-4 bg-white text-[#1a1a1a] text-[14px] font-sans-jp font-bold tracking-[0.2em] rounded-sm hover:bg-white/85 transition-all duration-300">購入する</a>
+              {d.purchaseNote && <p class="mt-4 text-white/55 text-[11px] font-light leading-[2]">{d.purchaseNote}</p>}
+            </>
+          )}
+        </div>
+      </div>
+
+      <!-- 誌面：小さく並べて、押すと大きく -->
+      {gallery.length > 0 && (
+        <section class="mt-20 md:mt-28">
+          <h2 class="text-white/85 text-[12px] md:text-[13px] tracking-[0.3em] text-center mb-8">誌面</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+            {gallery.map(({ file, alt }, i) => (
+              <button class="book-thumb group block aspect-square overflow-hidden rounded-sm bg-[#1e1c18]" data-i={i} aria-label={`${alt}を拡大`}>
+                <img src={file} alt={alt} loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              </button>
+            ))}
+          </div>
+        </section>
       )}
 
-      <a href="/shop" class="inline-block text-text-muted text-[12px] font-light hover:text-text-primary transition-colors duration-300">← SHOPに戻る</a>
+      <!-- 収録内容 -->
+      {d.contents && d.contents.length > 0 && (
+        <section class="mt-20 md:mt-28 max-w-2xl mx-auto">
+          <h2 class="text-white/85 text-[12px] md:text-[13px] tracking-[0.3em] text-center mb-8">収録内容</h2>
+          <dl class="border-t border-white/15">
+            {d.contents.map(({ label, value, note }) => (
+              <div class="grid grid-cols-[6.5rem_1fr] md:grid-cols-[9rem_1fr] gap-4 py-4 border-b border-white/15">
+                <dt class="text-white/60 text-[12px] md:text-[13px] tracking-[0.2em] pt-0.5">{label}</dt>
+                <dd>
+                  <span class="text-text-primary text-[15px] md:text-base">{value}</span>
+                  {note && <span class="block md:inline md:ml-3 text-white/60 text-[12px]">{note}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      <!-- この本について -->
+      <section class="mt-20 md:mt-28 max-w-2xl mx-auto">
+        <h2 class="text-white/85 text-[12px] md:text-[13px] tracking-[0.3em] text-center mb-8">この本について</h2>
+        <div class="shop-content text-white/80 text-[14px] md:text-[15px] font-light leading-[2.2]">
+          <Content />
+        </div>
+      </section>
+
+      <!-- 最後にもう一度：価格と購入 -->
+      <section class="mt-20 md:mt-24 max-w-2xl mx-auto border border-white/20 rounded-sm px-6 py-8 md:px-10 md:py-10 text-center">
+        <p class="font-mincho text-text-primary text-lg md:text-xl font-light tracking-[0.2em]">{d.title}</p>
+        <p class="mt-4 text-text-primary text-2xl font-sans-jp font-bold tracking-wide">
+          {d.price}
+          {d.priceNote && <span class="text-white/60 text-[12px] font-light ml-2">{d.priceNote}</span>}
+        </p>
+        {isSoldOut ? (
+          <p class="mt-6 px-5 py-4 bg-white/10 text-text-faint text-[13px] font-sans-jp font-bold tracking-[0.15em] rounded-sm">SOLD OUT</p>
+        ) : (
+          <>
+            <a href={d.stripeLink} target="_blank" rel="noopener noreferrer"
+              class="mt-6 inline-block w-full max-w-sm px-5 py-4 bg-white text-[#1a1a1a] text-[14px] font-sans-jp font-bold tracking-[0.2em] rounded-sm hover:bg-white/85 transition-all duration-300">購入する</a>
+            <p class="mt-4 text-white/55 text-[11px] font-light">数量限定・在庫がなくなり次第終了</p>
+          </>
+        )}
+      </section>
+
+      <div class="mt-16 text-center">
+        <a href="/#illustration" class="inline-block text-white/70 text-[12px] tracking-[0.2em] font-light hover:text-white transition-colors duration-300">← イラストへ戻る</a>
+      </div>
 
     </div>
   </div>
+
+  <!-- 誌面の拡大表示：どこを押しても閉じる、左右の矢印・スワイプで前後 -->
+  <div id="book-lb" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/95" role="dialog" aria-modal="true">
+    <img id="book-lb-img" src="" alt="" class="max-w-[100vw] max-h-[100dvh] md:max-w-[90vw] md:max-h-[90vh] object-contain select-none" />
+    <button id="book-lb-prev" class="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-white/60 text-white/80 items-center justify-center" aria-label="前へ">‹</button>
+    <button id="book-lb-next" class="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-white/60 text-white/80 items-center justify-center" aria-label="次へ">›</button>
+  </div>
 </Layout>
+
+<script define:vars={{ files: gallery.map(g => g.file) }}>
+  const lb = document.getElementById('book-lb');
+  const img = document.getElementById('book-lb-img');
+  let idx = 0;
+  const show = () => { img.src = files[(idx + files.length) % files.length]; };
+  const open = i => { idx = i; show(); lb.classList.remove('hidden'); lb.classList.add('flex'); document.body.style.overflow = 'hidden'; };
+  const close = () => { lb.classList.add('hidden'); lb.classList.remove('flex'); document.body.style.overflow = ''; };
+  document.querySelectorAll('.book-thumb').forEach(b => b.addEventListener('click', () => open(+b.dataset.i)));
+  document.getElementById('book-lb-prev').addEventListener('click', e => { e.stopPropagation(); idx--; show(); });
+  document.getElementById('book-lb-next').addEventListener('click', e => { e.stopPropagation(); idx++; show(); });
+  let sx = 0, moved = false;
+  lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; moved = false; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) { moved = true; idx += dx < 0 ? 1 : -1; show(); }
+  }, { passive: true });
+  lb.addEventListener('click', () => { if (moved) { moved = false; return; } close(); });
+  document.addEventListener('keydown', e => {
+    if (lb.classList.contains('hidden')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') { idx--; show(); }
+    if (e.key === 'ArrowRight') { idx++; show(); }
+  });
+</script>
 
 <style>
   .shop-content :global(p) {
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.4rem;
   }
 </style>

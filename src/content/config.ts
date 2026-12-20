@@ -40,6 +40,8 @@ const shop = defineCollection({
     stripeLink: z.string().optional(),
     purchaseNote: z.string().optional(),
     images: z.array(z.object({ file: z.string(), alt: z.string() })).optional(),
+    tagline: z.string().optional(),
+    contents: z.array(z.object({ label: z.string(), value: z.string(), note: z.string().optional() })).optional(),
   }),
 });
 

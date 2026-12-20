@@ -216,7 +216,7 @@ const jsonLd = {
     </div>
 
     <!-- Illustration -->
-    <div>
+    <div id="illustration" class="scroll-mt-[72px] md:scroll-mt-[86px]">
       <h2 class="section-title"><a href="/gallery" class="hover:opacity-70 transition-opacity duration-300">Illustration</a></h2>
       <div class="relative">
         <button id="gallery-row-prev" class="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300" aria-label="前へ"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -331,7 +331,7 @@ const jsonLd = {
       <p class="text-white/75 text-[12px] md:text-[13px] tracking-[0.1em] text-center -mt-4 mb-8">AIと音楽をテーマに、ゲストと語るトーク番組。</p>
       {(() => {
         const eps = [
-          { id: '1YYqEs6exv0', page: '/tenrock-radio-sp/', title: "X'mas Special × 天ROCK FEST", sub: '12/25（金）21:00 放送' },
+          { id: '1YYqEs6exv0', page: '/news/tao-radio/', title: "X'mas Special × 天ROCK FEST", sub: '12/25（金）21:00 放送' },
           { id: 'f0geDEO2d0Y', title: '第五回　中川統雄', guest: '中川統雄', sub: 'AIと音楽' },
           { id: 'lTaiwfbVaCc', title: '第四回　rui（∫varts）', guest: 'rui（∫varts）', sub: 'AI音楽の海外進出' },
           { id: 'kJgplrZq8uk', title: '第三回　821R', guest: '821R', sub: 'AI音楽は、ビジネスになる？' },
@@ -344,7 +344,7 @@ const jsonLd = {
           <a href={latest.page ?? `https://www.youtube.com/watch?v=${latest.id}`} target={latest.page ? undefined : "_blank"} rel={latest.page ? undefined : "noopener"} class="group block md:max-w-3xl md:mx-auto">
             <div class="relative aspect-video overflow-hidden rounded-sm bg-[#1e1c18]">
               <img src={`https://img.youtube.com/vi/${latest.id}/maxresdefault.jpg`} alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-              <span class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/30 transition-colors duration-300"><svg class="w-12 h-12 text-white opacity-90" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+              {!latest.page && (<span class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/30 transition-colors duration-300"><svg class="w-12 h-12 text-white opacity-90" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>)}
             </div>
             <p class="mt-3 text-white text-[13px] md:text-[14px] tracking-wider">{latest.title}</p>
             {latest.sub && <p class="text-white/60 text-[11px] md:text-[12px] tracking-wider">{latest.sub}</p>}
@@ -767,6 +767,18 @@ const jsonLd = {
     });
   }
 
+  // スマホの全画面表示（イラスト）は5秒ごとに自動で次へ。触ったら数え直し、閉じたら止める（2026-12-21本人）
+  let glbAutoTimer;
+  function glbAutoNext() {
+    glbTrack.style.transition = 'transform 400ms ease-out';
+    glbTrack.style.transform = 'translateX(-200%)';
+    setTimeout(() => glbGo(1), 400);
+  }
+  function glbRestartAuto() {
+    clearInterval(glbAutoTimer);
+    if (glb.classList.contains('hidden') || activeList !== illustSeriesList) return;
+    glbAutoTimer = setInterval(glbAutoNext, 5000);
+  }
   function openGalleryLightbox(list, index) {
     activeList = list;
     glbIndex = index;
@@ -779,11 +791,13 @@ const jsonLd = {
     glb.querySelectorAll('.glb-hint').forEach(h => { h.style.opacity = '1'; });
     clearTimeout(glbHintTimer);
     glbHintTimer = setTimeout(() => glb.querySelectorAll('.glb-hint').forEach(h => { h.style.opacity = '0'; }), 2200);
+    glbRestartAuto();
   }
   let glbHintTimer;
   function isMobileView() { return window.matchMedia('(max-width: 767px)').matches; }
 
   function closeGalleryLightbox() {
+    clearInterval(glbAutoTimer);
     if (document.fullscreenElement === glb) document.exitFullscreen?.().catch(() => {});
     glb.classList.add('hidden');
     glb.classList.remove('flex');
@@ -798,8 +812,8 @@ const jsonLd = {
     showGlb();
   }
 
-  document.getElementById('glb-prev')?.addEventListener('click', () => glbGo(-1));
-  document.getElementById('glb-next')?.addEventListener('click', () => glbGo(1));
+  document.getElementById('glb-prev')?.addEventListener('click', () => { glbGo(-1); glbRestartAuto(); });
+  document.getElementById('glb-next')?.addEventListener('click', () => { glbGo(1); glbRestartAuto(); });
   document.getElementById('glb-close')?.addEventListener('click', closeGalleryLightbox);
   glb.addEventListener('click', e => { if (e.target === glb) closeGalleryLightbox(); });
   glbImg.addEventListener('click', closeGalleryLightbox);
@@ -826,6 +840,7 @@ const jsonLd = {
   let glbAreaWidth = 0;
 
   glbSwipeArea.addEventListener('touchstart', e => {
+    glbRestartAuto();
     glbDragging = true;
     glbDragStartX = e.touches[0].clientX;
     glbDragStartY = e.touches[0].clientY;
