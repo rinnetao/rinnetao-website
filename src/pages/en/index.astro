@@ -215,7 +215,7 @@ const jsonLd = {
       <h2 class="section-title"><a href="/gallery" class="hover:opacity-70 transition-opacity duration-300">Illustration</a></h2>
       <div class="relative">
         <button id="gallery-row-prev" class="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300" aria-label="Previous"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div id="gallery-random-row" class="no-scrollbar grid grid-cols-2 gap-3 md:flex md:gap-5 md:overflow-x-auto md:snap-x md:snap-mandatory"></div>
+        <div id="gallery-random-row" class="no-scrollbar flex gap-2 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 scroll-pl-5 md:mx-0 md:px-0 md:scroll-pl-0"></div>
         <button id="gallery-row-next" class="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300" aria-label="Next"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="2,2 8,8 2,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="flex justify-end mt-4">
@@ -557,7 +557,10 @@ const jsonLd = {
   const VIDEO_COUNT = isDesktopGallery ? 6 : 4;
 
   const videoWorks = shuffleGallery(galleryWorks.filter(w => w.type === 'video')).slice(0, VIDEO_COUNT);
-  const illustWorks = shuffleGallery(galleryWorks.filter(w => illustCatGroup.includes(w.cat))).slice(0, ILLUST_COUNT);
+  // 縦長シリーズを全部、シリーズ単位でまとめて並べる（シリーズの順はランダム、中は順番どおり）
+  const illustAll = galleryWorks.filter(w => illustCatGroup.includes(w.cat));
+  const illustSeriesOrder = shuffleGallery([...new Set(illustAll.map(w => w.series))]);
+  const illustWorks = illustSeriesOrder.flatMap(id => illustAll.filter(w => w.series === id));
 
   const galleryVideoRow = document.getElementById('gallery-video-row');
   const galleryRow = document.getElementById('gallery-random-row');
@@ -588,6 +591,8 @@ const jsonLd = {
 
   illustWorks.forEach((w, i) => {
     const item = galleryItemMarkup(w);
+    item.className = 'group relative shrink-0 snap-start overflow-hidden rounded-sm bg-[#1e1c18] cursor-pointer w-[34vw] sm:w-[24vw] md:w-[calc((100%-5*1rem)/6)]';
+    const im = item.querySelector('img'); im.src = w.thumb ?? im.src; im.className = 'w-full h-auto block transition-transform duration-500 group-hover:scale-105';
     // 縦長シリーズはタップでストーリーズ（/gallery）へ、その絵から始める
     item.addEventListener('click', () => { location.href = w.series ? `/gallery/?s=${w.series}-${w.file.split('_').pop()}` : '/gallery/'; });
     galleryRow.appendChild(item);
