@@ -3,8 +3,8 @@ import Layout from '../layouts/Layout.astro';
 
 // 2026-12-21本人：価格・実務的な説明は載せない（アーティストページ寄り。頼む人は頼むし、頼まない人は安くても頼まない）。
 const items = [
-  { title: '音楽', desc: '楽曲・BGM・歌もの。' },
   { title: 'イラスト・アートワーク', desc: 'ジャケット・フライヤー・ポスター・キービジュアル。' },
+  { title: '音楽', desc: '楽曲・BGM・歌もの。' },
   { title: '映像・MV', desc: 'ミュージックビデオ・ショート映像・プロモーション映像。' },
   { title: 'その他', desc: 'イベント・コラボ・Webなど、形の決まっていないご相談も。' },
 ];
@@ -35,8 +35,8 @@ const items = [
 
       <div class="flex flex-wrap gap-x-6 gap-y-3 mb-16 text-[12px] tracking-[0.2em] font-light">
         <a href="/gallery/?view=index" class="underline underline-offset-4 decoration-text-faint/40 text-text-muted hover:text-text-primary transition-colors duration-300">ILLUSTRATION →</a>
-        <a href="/movie" class="underline underline-offset-4 decoration-text-faint/40 text-text-muted hover:text-text-primary transition-colors duration-300">MOVIE →</a>
         <a href="/#music" class="underline underline-offset-4 decoration-text-faint/40 text-text-muted hover:text-text-primary transition-colors duration-300">MUSIC →</a>
+        <a href="/movie" class="underline underline-offset-4 decoration-text-faint/40 text-text-muted hover:text-text-primary transition-colors duration-300">MOVIE →</a>
       </div>
 
       <div id="contact-form" class="scroll-mt-[72px] md:scroll-mt-[86px]">

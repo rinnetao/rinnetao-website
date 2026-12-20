@@ -81,9 +81,9 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
         <!-- デスクトップメニュー -->
         <ul class="hidden lg:flex items-center gap-4 xl:gap-6 shrink-0 whitespace-nowrap text-[11px] font-light tracking-[0.2em] text-text-muted">
           <li><a href={isEnglish ? '/en/#about' : '/#about'} class="hover:text-text-primary transition-colors duration-300">ABOUT</a></li>
-          <li><a href={isEnglish ? '/movie' : '/movie'} class="hover:text-text-primary transition-colors duration-300">MOVIE</a></li>
           <li><a href="/gallery" class="hover:text-text-primary transition-colors duration-300">ILLUSTRATION</a></li>
           <li><a href={isEnglish ? '/en/#music' : '/#music'} class="hover:text-text-primary transition-colors duration-300">MUSIC</a></li>
+          <li><a href={isEnglish ? '/movie' : '/movie'} class="hover:text-text-primary transition-colors duration-300">MOVIE</a></li>
           {!isEnglish && <li><a href="/blog" class="hover:text-text-primary transition-colors duration-300">BLOG</a></li>}
           {!isEnglish && <li><a href="/shop" class="hover:text-text-primary transition-colors duration-300">SHOP</a></li>}
           <li><a href={isEnglish ? '/en/contact' : '/commission'} class="inline-block whitespace-nowrap px-4 py-[5px] bg-white text-[#1a1a1a] text-[11px] font-sans-jp font-bold tracking-[0.15em] rounded-sm hover:bg-white/85 transition-all duration-300">{isEnglish ? 'CONTACT' : 'お仕事のご依頼'}</a></li>
@@ -120,9 +120,9 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
       <button id="menu-close" class="absolute top-4 right-5 text-text-muted text-2xl font-light">×</button>
       <ul class="flex flex-col items-center gap-10 text-[13px] font-light tracking-[0.4em] text-text-muted">
         <li><a href={isEnglish ? '/en/#about' : '/#about'} class="hover:text-text-primary transition-colors duration-300">ABOUT</a></li>
-        <li><a href="/movie" class="hover:text-text-primary transition-colors duration-300">MOVIE</a></li>
         <li><a href="/gallery" class="hover:text-text-primary transition-colors duration-300">ILLUSTRATION</a></li>
         <li><a href={isEnglish ? '/en/#music' : '/#music'} class="hover:text-text-primary transition-colors duration-300">MUSIC</a></li>
+        <li><a href="/movie" class="hover:text-text-primary transition-colors duration-300">MOVIE</a></li>
         {!isEnglish && <li><a href="/blog" class="hover:text-text-primary transition-colors duration-300">BLOG</a></li>}
         {!isEnglish && <li><a href="/shop" class="hover:text-text-primary transition-colors duration-300">SHOP</a></li>}
         <li><a href={isEnglish ? '/en/contact' : '/commission'} class="px-6 py-3 bg-white text-[#1a1a1a] text-[13px] font-sans-jp font-bold tracking-[0.15em] rounded-sm hover:bg-white/90 transition-all duration-300">{isEnglish ? 'CONTACT' : 'お仕事のご依頼はこちら'}</a></li>
