@@ -423,9 +423,9 @@ const jsonLd = {
 
 
 <!-- Gallery ライトボックス -->
-<div id="gallery-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90" role="dialog" aria-modal="true">
+<div id="gallery-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black md:bg-black/90" role="dialog" aria-modal="true">
   <button id="glb-close" class="absolute top-4 right-5 text-white/70 hover:text-white text-2xl font-light z-20" aria-label="閉じる">×</button>
-  <div id="glb-swipe-hint" class="absolute top-[8%] left-1/2 -translate-x-1/2 bg-black/70 px-3 py-1.5 rounded-sm text-white/70 text-[12px] tracking-wider text-center whitespace-nowrap pointer-events-none">← 左右にスワイプ →</div>
+  <div id="glb-swipe-hint" class="glb-hint transition-opacity duration-700 absolute top-[8%] left-1/2 -translate-x-1/2 bg-black/70 px-3 py-1.5 rounded-sm text-white/70 text-[12px] tracking-wider text-center whitespace-nowrap pointer-events-none">← 左右にスワイプ →</div>
   <button id="glb-prev" class="hidden md:flex absolute left-[16%] top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/10 border border-white/70 hover:bg-white/20 items-center justify-center text-white/70 hover:text-white transition-all" aria-label="前へ">
     <svg width="10" height="16" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
@@ -435,18 +435,18 @@ const jsonLd = {
   <div id="glb-swipe-area" class="relative w-full h-full overflow-hidden touch-pan-y">
     <div id="glb-track" class="w-full h-full flex">
       <div class="w-full h-full shrink-0 flex items-center justify-center">
-        <img id="glb-img-prev" src="" alt="" class="max-h-[90vh] max-w-[90vw] object-contain select-none pointer-events-none" />
+        <img id="glb-img-prev" src="" alt="" class="max-h-[100dvh] max-w-[100vw] md:max-h-[90vh] md:max-w-[90vw] object-contain select-none pointer-events-none" />
       </div>
       <div class="w-full h-full shrink-0 flex items-center justify-center">
-        <img id="glb-img" src="" alt="" class="max-h-[90vh] max-w-[90vw] object-contain select-none" />
-        <video id="glb-video" src="" playsinline controls class="hidden max-h-[90vh] max-w-[90vw] select-none"></video>
+        <img id="glb-img" src="" alt="" class="max-h-[100dvh] max-w-[100vw] md:max-h-[90vh] md:max-w-[90vw] object-contain select-none" />
+        <video id="glb-video" src="" playsinline controls class="hidden max-h-[100dvh] max-w-[100vw] md:max-h-[90vh] md:max-w-[90vw] select-none"></video>
       </div>
       <div class="w-full h-full shrink-0 flex items-center justify-center">
-        <img id="glb-img-next" src="" alt="" class="max-h-[90vh] max-w-[90vw] object-contain select-none pointer-events-none" />
+        <img id="glb-img-next" src="" alt="" class="max-h-[100dvh] max-w-[100vw] md:max-h-[90vh] md:max-w-[90vw] object-contain select-none pointer-events-none" />
       </div>
     </div>
   </div>
-  <div id="glb-tap-hint" class="absolute bottom-[8%] left-1/2 -translate-x-1/2 bg-black/70 px-3 py-1.5 rounded-sm text-white/70 text-[12px] tracking-wider text-center whitespace-nowrap pointer-events-none">画像をタップで閉じます</div>
+  <div id="glb-tap-hint" class="glb-hint transition-opacity duration-700 absolute bottom-[8%] left-1/2 -translate-x-1/2 bg-black/70 px-3 py-1.5 rounded-sm text-white/70 text-[12px] tracking-wider text-center whitespace-nowrap pointer-events-none">タップで戻ります</div>
 </div>
 
 <style>
@@ -683,7 +683,7 @@ const jsonLd = {
     item.className = 'group relative shrink-0 snap-center md:snap-start overflow-hidden rounded-sm bg-[#1e1c18] cursor-pointer w-[34vw] sm:w-[24vw] md:w-[calc((100%-5*1rem)/6)]';
     const im = item.querySelector('img'); im.src = w.thumb ?? im.src; im.className = 'w-full h-auto block transition-transform duration-500 group-hover:scale-105';
     // 縦長シリーズはタップでストーリーズ（/gallery）へ、その絵から始める
-    item.addEventListener('click', () => { location.href = w.series ? `/gallery/?s=${w.series}-${w.file.split('_').pop()}` : '/gallery/'; });
+    item.addEventListener('click', () => { if (isMobileView()) { openGalleryLightbox(illustWorks, i); return; } location.href = w.series ? `/gallery/?s=${w.series}-${w.file.split('_').pop()}` : '/gallery/'; });
     galleryRow.appendChild(item);
   });
 
@@ -747,6 +747,7 @@ const jsonLd = {
     }
     // 動画は独自のタップ操作(再生/シークバー)を持つため、画像用のタップ案内のみ隠す(スワイプ操作自体は動画でも有効)
     glbTapHint.classList.toggle('hidden', isVideo);
+    document.getElementById('glb-close').classList.toggle('max-md:hidden', !isVideo);
     glbImgPrev.src = srcFor(glbIndex - 1);
     glbImgNext.src = srcFor(glbIndex + 1);
     resetGlbTrack(true);
@@ -759,9 +760,17 @@ const jsonLd = {
     glb.classList.remove('hidden');
     glb.classList.add('flex');
     document.body.style.overflow = 'hidden';
+    // スマホはイラストを画面いっぱいに（対応ブラウザはアドレスバーも消す）、案内は少しで消す（2026-12-21本人）
+    if (isMobileView()) glb.requestFullscreen?.().catch(() => {});
+    glb.querySelectorAll('.glb-hint').forEach(h => { h.style.opacity = '1'; });
+    clearTimeout(glbHintTimer);
+    glbHintTimer = setTimeout(() => glb.querySelectorAll('.glb-hint').forEach(h => { h.style.opacity = '0'; }), 2200);
   }
+  let glbHintTimer;
+  function isMobileView() { return window.matchMedia('(max-width: 767px)').matches; }
 
   function closeGalleryLightbox() {
+    if (document.fullscreenElement === glb) document.exitFullscreen?.().catch(() => {});
     glb.classList.add('hidden');
     glb.classList.remove('flex');
     document.body.style.overflow = '';
@@ -780,6 +789,14 @@ const jsonLd = {
   document.getElementById('glb-close')?.addEventListener('click', closeGalleryLightbox);
   glb.addEventListener('click', e => { if (e.target === glb) closeGalleryLightbox(); });
   glbImg.addEventListener('click', closeGalleryLightbox);
+  // 画像のときは、どこをタップしても元の画面へ戻る
+  glbSwipeArea.addEventListener('click', e => {
+    if (e.target === glbVideo || workFor(glbIndex).type === 'video') return;
+    closeGalleryLightbox();
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && !glb.classList.contains('hidden') && isMobileView()) closeGalleryLightbox();
+  });
   document.addEventListener('keydown', e => {
     if (glb.classList.contains('hidden')) return;
     if (e.key === 'Escape') closeGalleryLightbox();
