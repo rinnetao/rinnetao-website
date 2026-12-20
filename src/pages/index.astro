@@ -540,6 +540,7 @@ const jsonLd = {
   }
 
   function startTimer() {
+    clearInterval(heroTimer);
     heroTimer = setInterval(() => goTo(heroIndex + 1), 6000);
   }
 
@@ -591,6 +592,13 @@ const jsonLd = {
     } else {
       renderTrack();
     }
+    startTimer();
+  }, { passive: true });
+
+  // 縦スクロールなどでタッチが途中で取り消されても、スライドショーを止めたままにしない
+  heroSwipeArea?.addEventListener('touchcancel', () => {
+    isDragging = false;
+    renderTrack();
     startTimer();
   }, { passive: true });
 
