@@ -14,15 +14,16 @@ export type EventItem = {
 };
 
 export const events: EventItem[] = [
-  {
-    slug: 'ai-music-live-2027',
-    title: 'AI MUSIC LIVE「○ × △ □」',
-    date: '2027年 開催予定',
-    end: '2027-03-31T23:59:00+09:00',
-    text: '4つの個性が、AI音楽の頂点へ。出演者・開催日程・内容の詳細は、2027年年始に発表予定。',
-    href: '/news/ai-music-live-2027/',
-    image: '/news/ai-music-live-2027/teaser.webp',
-  },
+  // ○×△□は、ビト祭2027（2027-01-22）本編のエンディングで告知する（2026-12-20本人）。それまでイベントページの一覧に出さない。告知後にコメントを外して戻す。
+  // {
+  //   slug: 'ai-music-live-2027',
+  //   title: 'AI MUSIC LIVE「○ × △ □」',
+  //   date: '2027年 開催予定',
+  //   end: '2027-03-31T23:59:00+09:00',
+  //   text: '4つの個性が、AI音楽の頂点へ。出演者・開催日程・内容の詳細は、2027年年始に発表予定。',
+  //   href: '/news/ai-music-live-2027/',
+  //   image: '/news/ai-music-live-2027/teaser.webp',
+  // },
   // ビト祭2027は2027-01-03 18:00の告知まで非掲載（2026-12-18本人）。告知時にこのコメントを外して戻す。
   // {
   //   slug: 'bito-fes-2027',
