@@ -40,7 +40,14 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
     <meta name="google-site-verification" content="8AXpL9Ji9Tc3gHhqlPudulxg9Xm66kWrd6llpT9J768" />
 
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- ホーム画面から開いたときはブラウザの表示を消して全画面にする（2026-12-21本人） -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="輪廻タヲ" />
+    <meta name="theme-color" content="#0a0d0b" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
@@ -74,7 +81,7 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
   <body class="bg-bg text-text-primary font-gothic antialiased overflow-x-clip">
 
     <!-- ナビゲーション -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0d0b]/80 backdrop-blur-sm">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0d0b]/80 backdrop-blur-sm pt-[env(safe-area-inset-top)]">
       <div class="max-w-6xl mx-auto px-5 md:px-8 py-4 md:py-5 flex items-center justify-between">
         <a href={isEnglish ? '/en/' : '/'} class="shrink-0 whitespace-nowrap text-[11px] font-light tracking-[0.15em] text-text-muted hover:text-text-primary transition-colors duration-300">RINNE TAO'S WEB</a>
 
