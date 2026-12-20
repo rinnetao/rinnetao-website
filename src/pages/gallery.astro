@@ -1,273 +1,257 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import GalleryItem from '../components/GalleryItem.astro';
-import { responsiveImages } from '../utils/image-source';
-import { illustCatGroup, works } from '../data/gallery-works';
+import { illustSeries } from '../data/gallery-works';
 
-const illustWorks = works.filter(w => illustCatGroup.includes(w.cat));
+const totalWorks = illustSeries.reduce((n, s) => n + s.images.length, 0);
+const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.images.map(i => i.poster) }));
 ---
 
-<Layout title="ILLUSTRATION | 輪廻タヲ" description="輪廻タヲのイラスト・キャラクター・風景作品ギャラリー。拡大表示できます。" ogImage="/gallery-og.png">
-  <div class="pt-24 pb-16 px-5 md:px-16 lg:px-24 min-h-screen">
+<Layout title="ILLUSTRATION | 輪廻タヲ" description="輪廻タヲのイラスト作品。縦長のシリーズが、ストーリーズのように流れていきます。一覧から作風を見渡すこともできます。" ogImage="/gallery-og.png">
+  <!--
+    ストーリーズ型の試作（2026-12-21）。
+    横＝シリーズの中（自動で進む／右タップで次・左タップで前）、縦＝シリーズからシリーズへ（上フリック・ホイール・↑↓）。
+    上の線は枚数分＝シリーズのまとまりを示す。長押し・スペースで一時停止。シリーズの並びは訪れるたびにランダム。
+    ?s=<シリーズid>-<番号> でその絵から始まる。?view=index で一覧から開く（依頼ページからの導線用）。
+  -->
+  <h1 class="sr-only">Illustration（{illustSeries.length} series ／ {totalWorks} works）</h1>
 
-    <div class="py-12 mb-8">
-      <h1 class="font-mincho text-text-primary text-3xl font-light tracking-[0.3em]">Illustration</h1>
-      <p class="text-text-faint text-[11px] tracking-[0.15em] font-light mt-4">{illustWorks.length} works</p>
+  <div id="story" class="fixed inset-0 z-40 bg-[#0a0d0b] overflow-hidden select-none touch-none" aria-label="イラストのストーリーズ">
+    <div class="absolute inset-x-0 top-16 bottom-0 flex items-center justify-center overflow-hidden">
+      <img id="img-a" alt="" class="story-img absolute h-full w-auto max-w-full object-contain opacity-0" draggable="false" />
+      <img id="img-b" alt="" class="story-img absolute h-full w-auto max-w-full object-contain opacity-0" draggable="false" />
     </div>
 
-    <!-- 並び替え -->
-    <div class="flex gap-6 mb-8 text-[11px] tracking-[0.25em] font-light">
-      <button data-sort="random" class="sort-btn pb-px transition-colors duration-300 text-text-primary border-b border-text-primary">ランダム</button>
-      <button data-sort="new" class="sort-btn pb-px transition-colors duration-300 text-text-faint hover:text-text-muted">新着順</button>
+    <div class="absolute top-[4.5rem] left-1/2 -translate-x-1/2 w-[min(92vw,420px)] z-10">
+      <div id="bars" class="flex gap-1"></div>
+      <div class="mt-3 flex items-baseline justify-between">
+        <span id="series-name" class="text-white/90 text-[12px] tracking-[0.4em] font-light drop-shadow"></span>
+        <span id="paused" class="text-white/60 text-[10px] tracking-[0.2em] opacity-0 transition-opacity">PAUSE</span>
+      </div>
     </div>
 
-    <!-- ギャラリー -->
-    <div id="gallery-grid" class="columns-2 gap-1 space-y-1 md:columns-none md:grid md:grid-cols-3 md:gap-3 md:space-y-0 lg:grid-cols-4">
-      {illustWorks.slice(0, 48).map(work => <GalleryItem work={work} />)}
+    <button id="open-index" class="absolute z-30 top-[4.5rem] right-4 md:right-8 text-white/85 hover:text-white text-[11px] tracking-[0.3em] font-light border border-white/40 hover:border-white rounded-sm px-3 py-1.5 bg-black/40">INDEX</button>
+
+    <div id="title-card" class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/55 opacity-0 transition-opacity duration-500">
+      <div class="text-center">
+        <p id="title-card-name" class="text-white text-2xl md:text-4xl font-light tracking-[0.6em] pl-[0.6em]"></p>
+        <p id="title-card-count" class="mt-4 text-white/60 text-[11px] tracking-[0.3em] font-light"></p>
+      </div>
     </div>
 
-    <!-- 無限スクロール sentinel -->
-    <div id="sentinel" class="h-16"></div>
+    <div id="story-hint" class="pointer-events-none absolute z-20 left-1/2 -translate-x-1/2 bottom-8 bg-black/60 px-3 py-1.5 rounded-sm text-white/75 text-[11px] tracking-wider text-center transition-opacity duration-700">
+      <span class="md:hidden">タップで次へ ／ 上にフリックで次のシリーズ ／ 長押しで停止</span>
+      <span class="hidden md:inline">クリック・→ で次へ ／ ホイール・↓ で次のシリーズ ／ スペースで停止</span>
+    </div>
+  </div>
 
+  <!-- 一覧：作風を見渡す。カードを押すとそのシリーズからストーリーズを再開 -->
+  <div id="index" class="fixed inset-0 z-[45] bg-[#0a0d0b] overflow-y-auto hidden">
+    <div class="pt-24 pb-16 px-5 md:px-16 lg:px-24">
+      <div class="flex items-end justify-between py-8 mb-6">
+        <div>
+          <p class="font-mincho text-text-primary text-3xl font-light tracking-[0.3em]">Illustration</p>
+          <p class="text-text-faint text-[11px] tracking-[0.15em] font-light mt-4">{illustSeries.length} series ／ {totalWorks} works</p>
+        </div>
+        <button id="close-index" class="text-text-primary text-[11px] tracking-[0.3em] font-light border border-white/40 hover:border-white rounded-sm px-3 py-1.5">PLAY</button>
+      </div>
+      <div class="grid grid-cols-1 gap-y-10 sm:grid-cols-2 sm:gap-x-6 md:gap-y-14 xl:grid-cols-3">
+        {illustSeries.map(s => {
+          const start = (s.cover ?? 1) - 1;
+          const picks = [0, 1, 2].map(k => s.images[(start + k) % s.images.length]);
+          return (
+            <button class="index-card group block text-left w-full" data-series={s.id} aria-label={`${s.title}を再生`}>
+              <div class="grid grid-cols-3 gap-1 overflow-hidden rounded-sm">
+                {picks.map(img => (
+                  <div class="overflow-hidden bg-[#1e1c18]">
+                    <img src={img.thumb} alt="" width="376" height="808" loading="lazy" class="w-full h-auto block transition-transform duration-700 group-hover:scale-[1.03]" />
+                  </div>
+                ))}
+              </div>
+              <div class="mt-3 flex items-baseline justify-between gap-2">
+                <span class="text-text-primary text-[13px] md:text-sm font-light tracking-[0.35em]">{s.title}</span>
+                <span class="text-text-faint text-[10px] tracking-[0.15em] font-light">{s.images.length} works</span>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
   </div>
 </Layout>
 
-<!-- Lightbox -->
-<div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90" role="dialog" aria-modal="true">
-  <button id="lb-close" class="absolute top-4 right-5 text-white/70 hover:text-white text-2xl font-light z-20" aria-label="閉じる">×</button>
-  <div id="lb-swipe-hint" class="absolute top-[8%] left-1/2 -translate-x-1/2 bg-black/70 px-3 py-1.5 rounded-sm text-white/70 text-[12px] tracking-wider text-center whitespace-nowrap pointer-events-none">← 左右にスワイプ →</div>
-  <button id="lb-prev" class="hidden md:flex absolute left-[16%] top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/10 border border-white/70 hover:bg-white/20 items-center justify-center text-white/70 hover:text-white transition-all" aria-label="前へ">
-    <svg width="10" height="16" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
-  <button id="lb-next" class="hidden md:flex absolute right-[16%] top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/10 border border-white/70 hover:bg-white/20 items-center justify-center text-white/70 hover:text-white transition-all" aria-label="次へ">
-    <svg width="10" height="16" viewBox="0 0 10 16" fill="none"><polyline points="2,2 8,8 2,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
-  <div id="lb-swipe-area" class="relative w-full h-full overflow-hidden touch-pan-y">
-  <div id="lb-track" class="w-full h-full flex">
-    <div class="w-full h-full shrink-0 flex items-center justify-center">
-      <img id="lb-img-prev" src="" alt="" class="max-h-[90vh] max-w-[90vw] object-contain select-none pointer-events-none" />
-    </div>
-    <div class="w-full h-full shrink-0 flex items-center justify-center">
-      <img id="lb-img" src="" alt="" class="max-h-[90vh] max-w-[90vw] object-contain select-none" />
-    </div>
-    <div class="w-full h-full shrink-0 flex items-center justify-center">
-      <img id="lb-img-next" src="" alt="" class="max-h-[90vh] max-w-[90vw] object-contain select-none pointer-events-none" />
-    </div>
-  </div>
-  </div>
-  <div id="lb-tap-hint" class="absolute bottom-[10%] left-1/2 -translate-x-1/2 bg-black/70 px-3 py-1.5 rounded-sm text-white/70 text-[12px] tracking-wider text-center whitespace-nowrap pointer-events-none">画像をタップで一覧に戻ります</div>
-  <div id="lb-filename" class="absolute bottom-[5%] left-1/2 -translate-x-1/2 bg-black/70 px-2 py-1 rounded-sm text-white/40 text-[10px] font-mono tracking-wider"></div>
-</div>
+<style>
+  .story-img { transition: opacity 600ms ease; will-change: transform, opacity; }
+  @keyframes pan-up    { from { transform: scale(1.08) translateY(2.5%); }  to { transform: scale(1.08) translateY(-2.5%); } }
+  @keyframes pan-down  { from { transform: scale(1.08) translateY(-2.5%); } to { transform: scale(1.08) translateY(2.5%); } }
+  @keyframes pan-left  { from { transform: scale(1.08) translateX(2.5%); }  to { transform: scale(1.08) translateX(-2.5%); } }
+  @keyframes pan-right { from { transform: scale(1.08) translateX(-2.5%); } to { transform: scale(1.08) translateX(2.5%); } }
+  .bar { flex: 1; height: 2px; background: rgba(255,255,255,0.25); border-radius: 1px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: rgba(255,255,255,0.9); }
+</style>
 
-<script define:vars={{ works: illustWorks, responsiveImages }}>
-  const BATCH = 48;
-  const grid = document.getElementById('gallery-grid');
-  const sentinel = document.getElementById('sentinel');
+<script define:vars={{ reelData }}>
+  const DURATION = 5000;      // 1枚の表示時間（ms）
+  const TITLE_MS = 1100;      // シリーズ題字の表示時間（ms）
+  const PANS = ['pan-up', 'pan-left', 'pan-down', 'pan-right'];
 
-  let filtered = [];
-  let rendered = 0;
-
-  // ===== シャッフル（Fisher-Yates） =====
-  function shuffle(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
+  const series = reelData.slice();
+  for (let i = series.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [series[i], series[j]] = [series[j], series[i]];
   }
 
-  // ===== アイテム生成 =====
-  function makeItem(w) {
-    const posterSrc = w.poster ?? `/gallery/${w.file}.webp`;
-    const div = document.createElement('a');
-    div.className = 'gallery-item block break-inside-avoid overflow-hidden group cursor-pointer relative md:aspect-square md:rounded-md md:bg-[#1e1c18]';
-    div.href = posterSrc;
-    div.setAttribute('aria-label', `${w.file}を拡大`);
-    div.dataset.cat = w.cat;
-    div.dataset.src = posterSrc;
-    div.dataset.file = w.file;
+  const story = document.getElementById('story');
+  const indexEl = document.getElementById('index');
+  const imgs = [document.getElementById('img-a'), document.getElementById('img-b')];
+  const bars = document.getElementById('bars');
+  const nameEl = document.getElementById('series-name');
+  const pausedEl = document.getElementById('paused');
+  const titleCard = document.getElementById('title-card');
+  const hint = document.getElementById('story-hint');
 
-    const img = document.createElement('img');
-    img.src = posterSrc;
-    const image = responsiveImages[posterSrc];
-    if (image) {
-      img.srcset = image.variants.map(v => `${v.src} ${v.width}w`).join(', ');
-      img.sizes = '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw';
-      img.width = image.width;
-      img.height = image.height;
-    }
-    img.alt = w.file;
-    img.loading = 'lazy';
-    img.className = 'w-full block transition-transform duration-700 group-hover:scale-[1.03] md:w-full md:h-full md:object-cover';
-    div.appendChild(img);
+  let si = 0, ii = 0, front = 0;
+  let elapsed = 0, last = 0, paused = false, holdUntil = 0, indexOpen = false;
 
-    const label = document.createElement('div');
-    label.className = 'absolute bottom-0 left-0 right-0 px-2 py-1 bg-black/60 text-white/70 text-[10px] font-mono tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none';
-    label.textContent = w.file;
-    div.appendChild(label);
+  const params = new URLSearchParams(location.search);
+  const m = params.get('s')?.match(/^([a-z0-9]+)-(\d+)$/);
+  if (m) {
+    const k = series.findIndex(s => s.id === m[1]);
+    if (k >= 0) { si = k; ii = Math.min(series[k].images.length, Math.max(1, +m[2])) - 1; }
+  }
 
-    div.addEventListener('click', event => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      openLightbox(div);
+  document.body.style.overflow = 'hidden';
+
+  function buildBars() {
+    bars.innerHTML = '';
+    series[si].images.forEach(() => {
+      const b = document.createElement('div'); b.className = 'bar';
+      b.appendChild(document.createElement('i')); bars.appendChild(b);
     });
-    return div;
+    nameEl.textContent = series[si].title;
   }
 
-  // ===== バッチ追加 =====
-  function loadMore() {
-    const batch = filtered.slice(rendered, rendered + BATCH);
-    if (batch.length === 0) {
-      io.unobserve(sentinel);
-      return;
-    }
-    const frag = document.createDocumentFragment();
-    batch.forEach(w => frag.appendChild(makeItem(w)));
-    grid.appendChild(frag);
-    rendered += batch.length;
-  }
-
-  // ===== 並び替え =====
-  let sortMode = 'random';
-  const sortBtns = document.querySelectorAll('.sort-btn');
-
-  function applySort() {
-    filtered = sortMode === 'new' ? works.slice() : shuffle(works);
-    rendered = 0;
-    grid.innerHTML = '';
-    sortBtns.forEach(b => {
-      const active = b.dataset.sort === sortMode;
-      b.classList.toggle('text-text-primary', active);
-      b.classList.toggle('border-b', active);
-      b.classList.toggle('border-text-primary', active);
-      b.classList.toggle('text-text-faint', !active);
+  function paintBars(progress) {
+    Array.from(bars.children).forEach((b, k) => {
+      b.firstChild.style.width = k < ii ? '100%' : k === ii ? `${progress * 100}%` : '0%';
     });
-    // 既にobserve中のターゲットへの再observe()は仕様上ノーオペレーションで発火しない。
-    // 並び替えのたびに毎回「新規observe」扱いにして初回発火を保証する。
-    loadMore();
-    io.unobserve(sentinel);
-    io.observe(sentinel);
   }
 
-  sortBtns.forEach(btn => btn.addEventListener('click', () => {
-    sortMode = btn.dataset.sort;
-    applySort();
-  }));
-
-  // ===== IntersectionObserver =====
-  const io = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) loadMore();
-  }, { rootMargin: '200px' });
-  applySort();
-
-  // ===== Lightbox =====
-  const lb = document.getElementById('lightbox');
-  const lbSwipeArea = document.getElementById('lb-swipe-area');
-  const lbTrack = document.getElementById('lb-track');
-  const lbImg = document.getElementById('lb-img');
-  const lbImgPrev = document.getElementById('lb-img-prev');
-  const lbImgNext = document.getElementById('lb-img-next');
-  const lbFilename = document.getElementById('lb-filename');
-  let lbIndex = 0;
-
-  function getRenderedItems() {
-    return Array.from(grid.querySelectorAll('.gallery-item'));
+  function preload(s, i) {
+    const src = series[s]?.images[i];
+    if (src) { const p = new Image(); p.src = src; }
   }
 
-  function neighborSrc(offset) {
-    const items = getRenderedItems();
-    if (items.length === 0) return '';
-    const idx = (lbIndex + offset + items.length) % items.length;
-    return items[idx]?.dataset.src ?? '';
-  }
-
-  function resetTrack(instant) {
-    lbTrack.style.transition = instant ? 'none' : 'transform 250ms ease-out';
-    lbTrack.style.transform = 'translateX(-100%)';
-  }
-
-  function openLightbox(clickedEl) {
-    const items = getRenderedItems();
-    lbIndex = items.indexOf(clickedEl);
-    showLb(items[lbIndex]);
-    lb.classList.remove('hidden');
-    lb.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function showLb(el) {
-    lbImg.src = el.dataset.src;
-    lbFilename.textContent = el.dataset.file ?? '';
-    lbImgPrev.src = neighborSrc(-1);
-    lbImgNext.src = neighborSrc(1);
-    resetTrack(true);
-  }
-
-  function closeLightbox() {
-    lb.classList.add('hidden');
-    lb.classList.remove('flex');
-    document.body.style.overflow = '';
-  }
-
-  function lbGo(delta) {
-    const items = getRenderedItems();
-    // 末尾付近でさらに読み込み
-    if (lbIndex + delta >= items.length - 4 && rendered < filtered.length) {
-      loadMore();
+  function show(newSeries) {
+    const src = series[si].images[ii];
+    front = 1 - front;
+    const img = imgs[front], other = imgs[1 - front];
+    img.style.animation = 'none';
+    img.onload = () => {
+      void img.offsetWidth;
+      img.style.animation = `${PANS[(ii + si) % PANS.length]} ${DURATION + 1200}ms linear forwards`;
+      img.style.animationPlayState = paused ? 'paused' : 'running';
+      img.style.opacity = '1';
+      other.style.opacity = '0';
+    };
+    img.src = src;
+    if (img.complete && img.naturalWidth) img.onload();
+    elapsed = 0;
+    if (newSeries) {
+      buildBars();
+      document.getElementById('title-card-name').textContent = series[si].title;
+      document.getElementById('title-card-count').textContent = `${series[si].images.length} works`;
+      titleCard.style.opacity = '1';
+      holdUntil = performance.now() + TITLE_MS;
+      setTimeout(() => { titleCard.style.opacity = '0'; }, TITLE_MS);
     }
-    lbIndex = (lbIndex + delta + items.length) % items.length;
-    showLb(getRenderedItems()[lbIndex]);
+    paintBars(0);
+    history.replaceState(null, '', `?s=${series[si].id}-${ii + 1}`);
+    if (ii + 1 < series[si].images.length) preload(si, ii + 1); else preload((si + 1) % series.length, 0);
   }
 
-  document.getElementById('lb-prev')?.addEventListener('click', () => lbGo(-1));
-  document.getElementById('lb-next')?.addEventListener('click', () => lbGo(1));
-  document.getElementById('lb-close')?.addEventListener('click', closeLightbox);
-  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
-  lbImg.addEventListener('click', closeLightbox);
+  function next() { if (ii + 1 < series[si].images.length) { ii++; show(false); } else nextSeries(); }
+  function prev() {
+    if (ii > 0) { ii--; show(false); }
+    else { si = (si - 1 + series.length) % series.length; ii = series[si].images.length - 1; show(true); }
+  }
+  function nextSeries() { si = (si + 1) % series.length; ii = 0; show(true); }
+  function prevSeries() {
+    if (ii > 0) { ii = 0; show(false); return; }
+    si = (si - 1 + series.length) % series.length; ii = 0; show(true);
+  }
+
+  function setPaused(v) {
+    paused = v;
+    pausedEl.style.opacity = v ? '1' : '0';
+    imgs.forEach(i => { i.style.animationPlayState = v ? 'paused' : 'running'; });
+  }
+  function dismissHint() { hint.style.opacity = '0'; }
+
+  function openIndex() {
+    indexOpen = true; indexEl.classList.remove('hidden'); setPaused(true);
+    history.replaceState(null, '', '?view=index');
+  }
+  function closeIndex(seriesId) {
+    indexOpen = false; indexEl.classList.add('hidden');
+    if (seriesId) { si = series.findIndex(s => s.id === seriesId); ii = 0; setPaused(false); show(true); }
+    else { setPaused(false); show(false); }
+  }
+
+  function tick(t) {
+    if (!last) last = t;
+    const dt = t - last; last = t;
+    if (!paused && !indexOpen && !document.hidden && t > holdUntil) {
+      elapsed += dt;
+      if (elapsed >= DURATION) next();
+      else paintBars(elapsed / DURATION);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ===== 操作 =====
+  let downX = 0, downY = 0, holdTimer = 0, held = false;
+  story.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    downX = e.clientX; downY = e.clientY; held = false;
+    holdTimer = setTimeout(() => { held = true; setPaused(true); }, 250);
+  });
+  story.addEventListener('pointerup', e => {
+    if (e.target.closest('button')) return;
+    clearTimeout(holdTimer);
+    if (held) { setPaused(false); return; }
+    const dx = e.clientX - downX, dy = e.clientY - downY;
+    dismissHint();
+    if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) { dy < 0 ? nextSeries() : prevSeries(); return; }
+    if (Math.abs(dx) > 50) { dx < 0 ? next() : prev(); return; }
+    e.clientX < window.innerWidth * 0.33 ? prev() : next();
+  });
+  story.addEventListener('pointercancel', () => { clearTimeout(holdTimer); if (held) setPaused(false); });
+
+  let wheelLock = 0;
+  story.addEventListener('wheel', e => {
+    e.preventDefault();
+    const now = performance.now();
+    if (now < wheelLock || Math.abs(e.deltaY) < 20) return;
+    wheelLock = now + 700;
+    dismissHint();
+    e.deltaY > 0 ? nextSeries() : prevSeries();
+  }, { passive: false });
+
   document.addEventListener('keydown', e => {
-    if (lb.classList.contains('hidden')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') lbGo(-1);
-    if (e.key === 'ArrowRight') lbGo(1);
+    if (indexOpen) { if (e.key === 'Escape') closeIndex(); return; }
+    if (e.key === 'ArrowRight') { next(); dismissHint(); }
+    else if (e.key === 'ArrowLeft') { prev(); dismissHint(); }
+    else if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); nextSeries(); dismissHint(); }
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prevSeries(); dismissHint(); }
+    else if (e.key === ' ') { e.preventDefault(); setPaused(!paused); }
   });
 
-  // ===== ライトボックス スワイプ（指の動きに追従） =====
-  let lbDragging = false;
-  let lbDragStartX = 0;
-  let lbDragStartY = 0;
-  let lbDragDeltaX = 0;
-  let lbAreaWidth = 0;
+  document.getElementById('open-index').addEventListener('click', openIndex);
+  document.getElementById('close-index').addEventListener('click', () => closeIndex());
+  document.querySelectorAll('.index-card').forEach(c => c.addEventListener('click', () => closeIndex(c.dataset.series)));
 
-  lbSwipeArea.addEventListener('touchstart', e => {
-    lbDragging = true;
-    lbDragStartX = e.touches[0].clientX;
-    lbDragStartY = e.touches[0].clientY;
-    lbDragDeltaX = 0;
-    lbAreaWidth = lbSwipeArea.clientWidth;
-    lbTrack.style.transition = 'none';
-  }, { passive: true });
-
-  lbSwipeArea.addEventListener('touchmove', e => {
-    if (!lbDragging) return;
-    const dx = e.touches[0].clientX - lbDragStartX;
-    const dy = e.touches[0].clientY - lbDragStartY;
-    if (Math.abs(dy) > Math.abs(dx)) return;
-    lbDragDeltaX = dx;
-    lbTrack.style.transform = `translateX(calc(-100% + ${dx}px))`;
-  }, { passive: true });
-
-  lbSwipeArea.addEventListener('touchend', () => {
-    if (!lbDragging) return;
-    lbDragging = false;
-    const threshold = lbAreaWidth * 0.15;
-    if (Math.abs(lbDragDeltaX) > threshold) {
-      const dir = lbDragDeltaX < 0 ? 1 : -1;
-      lbTrack.style.transition = 'transform 250ms ease-out';
-      lbTrack.style.transform = `translateX(${dir < 0 ? '0%' : '-200%'})`;
-      setTimeout(() => lbGo(dir), 250);
-    } else {
-      resetTrack(false);
-    }
-  }, { passive: true });
+  setTimeout(dismissHint, 6000);
+  show(true);
+  if (params.get('view') === 'index') openIndex();
+  requestAnimationFrame(tick);
 </script>

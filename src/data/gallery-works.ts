@@ -1,8 +1,25 @@
 // イラストと動画は別ページ（/illustration, /movie）で完全に分けて管理する。
 // works配列自体は一つの正本として保持し、各ページが自分の担当catだけを取り出す。
 
-// イラストの内部カテゴリ（/illustrationページはこれらを合算して1つの一覧として出す）
-export const illustCatGroup = ['char', 'angel', 'chaos', 'landscape', 'jitsusya', 'ipcd'];
+// イラストのポートフォリオは縦長シリーズ（「RINNE TAO／シリーズ名」入り）だけに統一する（2026-12-21本人決定）。
+// 新しいシリーズを先頭に足す。cover は一覧の表紙にする番号（省略時は1枚目）。画像は public/gallery/series/<id>_<n>.webp（一覧用は -376.webp）。
+export const illustSeries = [
+  { id: 'haibane', title: 'HAIBANE', date: '2026.12', count: 6 },
+  { id: 'hakuri',  title: 'HAKURI',  date: '2026.12', count: 6 },
+  { id: 'yohaku',  title: 'YOHAKU',  date: '2026.12', count: 5 },
+].map(s => ({
+  ...s,
+  images: Array.from({ length: s.count }, (_, i) => ({
+    file: `${s.title}_${i + 1}`,
+    cat: 'series',
+    series: s.id,
+    poster: `/gallery/series/${s.id}_${i + 1}.webp`,
+    thumb: `/gallery/series/${s.id}_${i + 1}-376.webp`,
+  })),
+}));
+
+// トップページ等がイラストとして拾うカテゴリ。旧カテゴリ（char/angel/chaos/landscape/jitsusya/ipcd）の作品は掲載から外した。
+export const illustCatGroup = ['series'];
 
 // /movieページのフィルタータブ
 export const movieCategories = [
@@ -32,6 +49,7 @@ export const works = [
   { file: 'eaimura-30sec-cm', cat: 'cinema', type: 'video', title: '『廻哀村』30秒CM', src: 'https://eaimura.rinnetao.com/assets/eaimura-30sec-cm-web.mp4', poster: 'https://eaimura.rinnetao.com/assets/eaimura-30sec-cm-poster.jpg' },
   { file: 'tokina-bus', cat: 'cinema', type: 'video', title: '時名｜廻哀村へ向かうバス', src: 'https://eaimura.rinnetao.com/assets/tokina-bus-web.mp4', poster: 'https://eaimura.rinnetao.com/assets/tokina-bus-poster.jpg' },
   ...musicVideos,
+  ...illustSeries.flatMap(s => s.images),
   // 新作 (2026-12-01)：作業用/輪廻タヲ/投稿用画像/_終了（2026-10-23〜11-29の投稿イラスト）
   { file: 'char_183',   cat: 'char',      poster: '/gallery/char_183.webp' },
   { file: 'char_182',   cat: 'char',      poster: '/gallery/char_182.webp' },
