@@ -6,14 +6,26 @@ const banners: Banner[] = [
   // ビト祭2027は2027-01-03 18:00の告知まで非掲載（2026-12-18本人）。告知時に下の行を戻す。
   // { title: 'ビト祭2027 - 羊たちの新年会 -｜2027年1月22日（金）20:30 start', href: '/bito-fes-2027', image: '/events/bito-fes-2027/keyvisual.jpg', height: 898 },
   { title: "TAO RADIO × 天ROCK FEST｜X'mas Special・12/25（金）21:00 放送", href: '/news/tao-radio/', image: '/news/tao-radio/xmas-special.webp', height: 900 },
-  { title: '2026年末 出演情報まとめ', href: '/news/year-end-2026-appearances/', image: '/news/year-end-2026/appearances-cover.webp', height: 895 },
-  { title: '映像作品『廻哀村（えあいむら）』公式サイト', href: 'https://eaimura.rinnetao.com/', image: '/eaimura-official-banner.webp', height: 895, external: true },
+  { title: '2026年末 出演情報まとめ', href: '/news/year-end-2026-appearances/', image: '/news/year-end-2026/appearances-banner-combined.webp', height: 895 },
+  { title: '映像作品『廻哀村（えあいむら）』公式サイト', href: 'https://eaimura.rinnetao.com/', image: '/eaimura-official-banner-village.webp', height: 895, external: true },
 ];
 // 2枚表示の両端にも隣の画像を見せるため、末尾1枚と先頭2枚を複製する。
 const displayBanners = [banners[banners.length - 1], ...banners, banners[0], banners[1]];
 ---
 
-<section id="pickup-carousel" class="mx-auto w-full max-w-[960px] scroll-mt-24" role="region" aria-roledescription="カルーセル" aria-label="注目のニュース・関連サイト" data-current="1">
+<!-- PCは3枚を並べて全部見せる（2026-12-21本人）。4枚以上になったら先頭3枚。スマホは下のカルーセル -->
+<div class="hidden md:grid grid-cols-3 gap-4 mx-auto w-full max-w-[1200px]">
+  {banners.slice(0, 3).map((banner) => {
+    const BannerContent = banner.href ? 'a' : 'div';
+    return (
+      <BannerContent href={banner.href} target={banner.external ? '_blank' : undefined} rel={banner.external ? 'noopener noreferrer' : undefined} class="block overflow-hidden rounded-sm border border-white/[0.08] bg-black hover:border-white/40 transition-colors duration-300" aria-label={banner.title}>
+        <OptimizedImage src={banner.image} width="1600" height={banner.height} alt={banner.title} class="aspect-[1600/895] w-full object-contain transition-transform duration-500 hover:scale-[1.03]" loading="eager" />
+      </BannerContent>
+    );
+  })}
+</div>
+
+<section id="pickup-carousel" class="md:hidden mx-auto w-full max-w-[960px] scroll-mt-24" role="region" aria-roledescription="カルーセル" aria-label="注目のニュース・関連サイト" data-current="1">
   <div data-banner-viewport class="overflow-hidden" style="touch-action: pan-y pinch-zoom">
     <div data-banner-track class="banner-track flex transition-transform duration-500 ease-out motion-reduce:transition-none">
       {displayBanners.map((banner, i) => {

@@ -2,21 +2,20 @@
 import Layout from '../layouts/Layout.astro';
 import GalleryItem from '../components/GalleryItem.astro';
 import { responsiveImages } from '../utils/image-source';
-import { movieCategories, movieCatGroup, works } from '../data/gallery-works';
+import { movieCategories, movieCatGroup, works, isMusicVideo, hiddenMovies } from '../data/gallery-works';
 
-const videoWorks = works.filter(w => movieCatGroup.includes(w.cat));
+// キャラクタームービーの区分はなくし、ショートムービー（movie）へまとめる（2026-12-21本人）
+const videoWorks = works.filter(w => movieCatGroup.includes(w.cat) && !isMusicVideo(w) && !hiddenMovies.includes(w.file)).map(w => w.cat === 'charmovie' ? { ...w, cat: 'movie' } : w);
 const movieCount = videoWorks.filter(w => w.cat === 'movie').length;
 const cinemaCount = videoWorks.filter(w => w.cat === 'cinema').length;
-const mvCount = videoWorks.filter(w => w.cat === 'mv').length;
-const charMovieCount = videoWorks.filter(w => w.cat === 'charmovie').length;
 ---
 
-<Layout title="MOVIE | 輪廻タヲ" description="輪廻タヲの映像作品ギャラリー。Cinema・Music Video・Character Movieなどカテゴリ別に一覧・再生できます。" ogImage="/gallery-og.png">
+<Layout title="MOVIE | 輪廻タヲ" description="輪廻タヲの映像作品ギャラリー。ショートムービー・長編作品のカテゴリ別に一覧・再生できます。" ogImage="/gallery-og.png">
   <div class="pt-24 pb-16 px-5 md:px-16 lg:px-24 min-h-screen">
 
     <div class="py-12 mb-8">
       <h1 class="font-mincho text-text-primary text-3xl font-light tracking-[0.3em]">Movie</h1>
-      <p class="text-text-faint text-[11px] tracking-[0.15em] font-light mt-4">Movie {movieCount} / Cinema {cinemaCount} / Music Video {mvCount} / Character Movie {charMovieCount}</p>
+      <p class="text-text-faint text-[11px] tracking-[0.15em] font-light mt-4">ショートムービー {movieCount} / 長編作品 {cinemaCount}</p>
     </div>
 
     <!-- カテゴリフィルター -->

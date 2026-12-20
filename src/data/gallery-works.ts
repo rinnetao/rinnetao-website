@@ -25,12 +25,14 @@ export const illustCatGroup = ['series'];
 // /movieページのフィルタータブ
 export const movieCategories = [
   { id: 'all',       label: 'All' },
-  { id: 'movie',     label: 'Movie' },
-  { id: 'cinema',    label: 'Cinema' },
-  { id: 'mv',        label: 'Music Video' },
-  { id: 'charmovie', label: 'Character Movie' },
+  { id: 'movie',     label: 'ショートムービー' },
+  { id: 'cinema',    label: '長編作品' },
 ];
-export const movieCatGroup = ['movie', 'cinema', 'mv', 'charmovie'];
+// MVは音楽の欄（トップのMusic）に置くので、動画からは外す（2026-12-21本人）。cat:'mv'と、ファイル名にmvを含む手元のMV動画が対象
+export const isMusicVideo = (w: { cat: string; file: string }) => w.cat === 'mv' || /(^mv-|-mv$)/.test(w.file);
+export const movieCatGroup = ['movie', 'cinema', 'charmovie'];
+// 品質で掲載から外したショートムービー（ファイルは残す、2026-12-21本人）
+export const hiddenMovies = ['self-introduction', 'angel-morning', 'unforgettable-summer', 'cosmetic', 'carbonara', 'video_04'];
 
 import { youtubeVideos } from './youtube-videos';
 

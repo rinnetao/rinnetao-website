@@ -1,6 +1,7 @@
-// YouTube掲載のMusic Video一覧（新しい順）。トップページのVideoセクションと
-// /movie の Music Video カテゴリの両方から参照する単一の正本。
+// YouTube掲載のMusic Video一覧（新しい順）。トップページのMusic欄（MUSIC VIDEOの横フリック）
+// から参照する正本。新しいMVは先頭に足す（動画の欄・/movieには出さない、2026-12-21本人）。
 export const youtubeVideos = [
+  { id: 'TMcxlbTFK8s', title: '冬の展示会 / RInne Tao' },
   { id: 'XBpInBEXqDU', title: 'Your Favorite / RInne Tao' },
   { id: '5FGxchwy7_I', title: 'fragments of memories ─ Rinne Tao Remix ─' },
   { id: 'ZO0uw6FSDg4', title: '影縫 / RInne Tao' },

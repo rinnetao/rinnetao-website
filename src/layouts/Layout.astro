@@ -85,8 +85,7 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
           <li><a href={isEnglish ? '/en/#music' : '/#music'} class="hover:text-text-primary transition-colors duration-300">MUSIC</a></li>
           <li><a href={isEnglish ? '/movie' : '/movie'} class="hover:text-text-primary transition-colors duration-300">MOVIE</a></li>
           {!isEnglish && <li><a href="/blog" class="hover:text-text-primary transition-colors duration-300">BLOG</a></li>}
-          {!isEnglish && <li><a href="/shop" class="hover:text-text-primary transition-colors duration-300">SHOP</a></li>}
-          <li><a href={isEnglish ? '/en/contact' : '/commission'} class="inline-block whitespace-nowrap px-4 py-[5px] bg-white text-[#1a1a1a] text-[11px] font-sans-jp font-bold tracking-[0.15em] rounded-sm hover:bg-white/85 transition-all duration-300">{isEnglish ? 'CONTACT' : 'お仕事のご依頼'}</a></li>
+          <li><a href={isEnglish ? '/en/contact' : '/commission'} class="inline-block whitespace-nowrap px-3.5 py-[5px] border border-white/60 hover:border-white hover:bg-white/10 text-white text-[11px] font-sans-jp tracking-[0.15em] rounded-sm transition-all duration-300">{isEnglish ? 'CONTACT' : 'ご依頼・お問い合わせ'}</a></li>
         </ul>
 
         <!-- SNSアイコン＋ハンバーガー -->
@@ -124,8 +123,7 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
         <li><a href={isEnglish ? '/en/#music' : '/#music'} class="hover:text-text-primary transition-colors duration-300">MUSIC</a></li>
         <li><a href="/movie" class="hover:text-text-primary transition-colors duration-300">MOVIE</a></li>
         {!isEnglish && <li><a href="/blog" class="hover:text-text-primary transition-colors duration-300">BLOG</a></li>}
-        {!isEnglish && <li><a href="/shop" class="hover:text-text-primary transition-colors duration-300">SHOP</a></li>}
-        <li><a href={isEnglish ? '/en/contact' : '/commission'} class="px-6 py-3 bg-white text-[#1a1a1a] text-[13px] font-sans-jp font-bold tracking-[0.15em] rounded-sm hover:bg-white/90 transition-all duration-300">{isEnglish ? 'CONTACT' : 'お仕事のご依頼はこちら'}</a></li>
+        <li><a href={isEnglish ? '/en/contact' : '/commission'} class="px-8 py-3 border border-white/60 hover:border-white text-white text-[13px] font-sans-jp tracking-[0.15em] rounded-sm transition-all duration-300">{isEnglish ? 'CONTACT' : 'ご依頼・お問い合わせ'}</a></li>
       </ul>
     </div>
 
@@ -141,7 +139,7 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
     <slot />
 
     <!-- フッター -->
-    <footer class="border-t border-accent-line py-10 mt-16 md:mt-32">
+    <footer class="border-t border-accent-line py-10 mt-0">
       <div class="max-w-5xl mx-auto px-5 md:px-8 flex items-center justify-center">
         <p class="text-text-faint text-[10px] font-light">© 2026 Rinne Tao. All Rights Reserved.</p>
       </div>
