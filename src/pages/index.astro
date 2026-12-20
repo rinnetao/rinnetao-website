@@ -636,7 +636,8 @@ const jsonLd = {
 
   illustWorks.forEach((w, i) => {
     const item = galleryItemMarkup(w);
-    item.addEventListener('click', () => openGalleryLightbox(illustWorks, i));
+    // 縦長シリーズはタップでストーリーズ（/gallery）へ、その絵から始める
+    item.addEventListener('click', () => { location.href = w.series ? `/gallery/?s=${w.series}-${w.file.split('_').pop()}` : '/gallery/'; });
     galleryRow.appendChild(item);
   });
 

@@ -23,13 +23,17 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
 
     <div class="absolute top-[4.5rem] left-1/2 -translate-x-1/2 w-[min(92vw,420px)] z-10">
       <div id="bars" class="flex gap-1"></div>
-      <div class="mt-3 flex items-baseline justify-between">
-        <span id="series-name" class="text-white/90 text-[12px] tracking-[0.4em] font-light drop-shadow"></span>
-        <span id="paused" class="text-white/60 text-[10px] tracking-[0.2em] opacity-0 transition-opacity">PAUSE</span>
+      <div class="mt-3 flex items-center justify-between gap-3">
+        <div class="flex items-baseline gap-3 min-w-0">
+          <span id="series-name" class="text-white/90 text-[12px] tracking-[0.4em] font-light drop-shadow"></span>
+          <span id="paused" class="text-white/60 text-[10px] tracking-[0.2em] opacity-0 transition-opacity">PAUSE</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="open-index" class="text-white/85 hover:text-white text-[10px] tracking-[0.25em] font-light border border-white/40 hover:border-white rounded-sm px-2.5 py-1 bg-black/40">INDEX</button>
+          <button id="close-story" class="w-8 h-8 flex items-center justify-center text-white/85 hover:text-white text-xl font-light rounded-full bg-black/40 border border-white/40 hover:border-white" aria-label="閉じて戻る">×</button>
+        </div>
       </div>
     </div>
-
-    <button id="open-index" class="absolute z-30 top-[4.5rem] right-4 md:right-8 text-white/85 hover:text-white text-[11px] tracking-[0.3em] font-light border border-white/40 hover:border-white rounded-sm px-3 py-1.5 bg-black/40">INDEX</button>
 
     <div id="title-card" class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/55 opacity-0 transition-opacity duration-500">
       <div class="text-center">
@@ -239,6 +243,7 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
 
   document.addEventListener('keydown', e => {
     if (indexOpen) { if (e.key === 'Escape') closeIndex(); return; }
+    if (e.key === 'Escape') { document.getElementById('close-story').click(); return; }
     if (e.key === 'ArrowRight') { next(); dismissHint(); }
     else if (e.key === 'ArrowLeft') { prev(); dismissHint(); }
     else if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); nextSeries(); dismissHint(); }
@@ -247,6 +252,11 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
   });
 
   document.getElementById('open-index').addEventListener('click', openIndex);
+  // ×：同じサイトから来たなら前のページへ、外から来たならトップへ
+  document.getElementById('close-story').addEventListener('click', () => {
+    if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) history.back();
+    else location.href = '/';
+  });
   document.getElementById('close-index').addEventListener('click', () => closeIndex());
   document.querySelectorAll('.index-card').forEach(c => c.addEventListener('click', () => closeIndex(c.dataset.series)));
 
