@@ -670,7 +670,7 @@ const jsonLd = {
     item.className = 'group relative shrink-0 snap-center md:snap-start overflow-hidden rounded-sm bg-[#1e1c18] cursor-pointer w-[48vw] sm:w-[24vw] md:w-[calc((100%-5*1rem)/6)]';
     const im = item.querySelector('img'); im.src = w.thumb ?? im.src; im.className = 'w-full h-auto block transition-transform duration-500 group-hover:scale-105';
     // 縦長シリーズはタップでストーリーズ（/gallery）へ、その絵から始める
-    item.addEventListener('click', () => { if (isMobileView()) { const k = illustSeriesList.findIndex(x => x === w); openGalleryLightbox(illustSeriesList, k < 0 ? 0 : k); return; } location.href = w.series ? `/gallery/?s=${w.series}-${w.file.split('_').pop()}` : '/gallery/'; });
+    item.addEventListener('click', () => { location.href = w.series ? `/gallery/?s=${w.series}-${w.file.split('_').pop()}` : '/gallery/'; });
     galleryRow.appendChild(item);
   });
 

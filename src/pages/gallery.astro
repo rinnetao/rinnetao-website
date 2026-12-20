@@ -8,20 +8,20 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
 
 <Layout title="ILLUSTRATION | 輪廻タヲ" description="輪廻タヲのイラスト作品。縦長のシリーズが、ストーリーズのように流れていきます。一覧から作風を見渡すこともできます。" ogImage="/gallery-og.png">
   <!--
-    ストーリーズ型の試作（2026-12-21）。
+    ストーリーズ型の試作（2026-12-21）。スマホはヘッダーも隠して画面全部を使う（2026-12-21本人）。戻るのは右上の×。
     自動で進む。タップ（右で次・左で前）、フリック（上下左右）、ホイール、矢印キーはすべて前後の1枚へ（2026-12-21本人：フリックでシリーズを飛ばさない）。シリーズの最後の次は次のシリーズ。シリーズを選ぶのはINDEX。
     上の線は枚数分＝シリーズのまとまりを示す。長押し・スペースで一時停止。シリーズの並びは訪れるたびにランダム。
     ?s=<シリーズid>-<番号> でその絵から始まる。?view=index で一覧から開く（依頼ページからの導線用）。
   -->
   <h1 class="sr-only">Illustration（{illustSeries.length} series ／ {totalWorks} works）</h1>
 
-  <div id="story" class="fixed inset-0 z-40 bg-[#0a0d0b] overflow-hidden select-none touch-none" aria-label="イラストのストーリーズ">
-    <div class="absolute inset-x-0 top-[calc(4rem+env(safe-area-inset-top))] bottom-0 flex items-center justify-center overflow-hidden">
+  <div id="story" class="fixed inset-0 z-[55] md:z-40 bg-[#0a0d0b] overflow-hidden select-none touch-none" aria-label="イラストのストーリーズ">
+    <div class="absolute inset-x-0 top-0 md:top-[calc(4rem+env(safe-area-inset-top))] bottom-0 flex items-center justify-center overflow-hidden">
       <img id="img-a" alt="" class="story-img absolute h-full w-auto max-w-full object-contain opacity-0" draggable="false" />
       <img id="img-b" alt="" class="story-img absolute h-full w-auto max-w-full object-contain opacity-0" draggable="false" />
     </div>
 
-    <div class="absolute top-[calc(4.5rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-[min(92vw,420px)] z-10">
+    <div class="absolute top-[calc(0.75rem+env(safe-area-inset-top))] md:top-[calc(4.5rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-[min(92vw,420px)] z-10">
       <div id="bars" class="flex gap-1"></div>
       <div class="mt-3 flex items-center justify-between gap-3">
         <div class="flex items-baseline gap-3 min-w-0">
@@ -30,7 +30,7 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button id="open-index" class="text-white/85 hover:text-white text-[10px] tracking-[0.25em] font-light border border-white/40 hover:border-white rounded-sm px-2.5 py-1 bg-black/40">INDEX</button>
-          <button id="close-story" class="w-8 h-8 flex items-center justify-center text-white/85 hover:text-white text-xl font-light rounded-full bg-black/40 border border-white/40 hover:border-white" aria-label="閉じて戻る">×</button>
+          <button id="close-story" class="w-10 h-10 md:w-8 md:h-8 flex items-center justify-center text-white/85 hover:text-white text-xl font-light rounded-full bg-black/40 border border-white/40 hover:border-white" aria-label="閉じて戻る">×</button>
         </div>
       </div>
     </div>
@@ -49,8 +49,8 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
   </div>
 
   <!-- 一覧：作風を見渡す。カードを押すとそのシリーズからストーリーズを再開 -->
-  <div id="index" class="fixed inset-0 z-[45] bg-[#0a0d0b] overflow-y-auto hidden">
-    <div class="pt-[calc(6rem+env(safe-area-inset-top))] pb-16 px-5 md:px-16 lg:px-24">
+  <div id="index" class="fixed inset-0 z-[56] md:z-[45] bg-[#0a0d0b] overflow-y-auto hidden">
+    <div class="pt-[calc(1rem+env(safe-area-inset-top))] md:pt-[calc(6rem+env(safe-area-inset-top))] pb-16 px-5 md:px-16 lg:px-24">
       <div class="flex items-end justify-between py-8 mb-6">
         <div>
           <p class="font-mincho text-text-primary text-3xl font-light tracking-[0.3em]">Illustration</p>
