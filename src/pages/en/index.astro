@@ -168,34 +168,28 @@ const jsonLd = {
           <p>Rinne Tao makes music, illustration and film. New works are shared almost every day through <a href="https://x.com/TaoRInne" target="_blank" rel="noopener" class="underline underline-offset-2 decoration-text-faint/40 hover:text-text-primary transition-colors duration-300">X (@TaoRInne)</a> and <a href="https://www.youtube.com/@TaoRInne" target="_blank" rel="noopener" class="underline underline-offset-2 decoration-text-faint/40 hover:text-text-primary transition-colors duration-300">YouTube</a>, while original music is released on major streaming services.</p><p>With a background in professional sound production, Tao treats AI as a creative medium rather than an automatic endpoint—shaping each work through direction, editing and finishing.</p>
           <p>Agency: <a href="https://parallaxagency.company/" target="_blank" rel="noopener" class="underline underline-offset-2 decoration-text-faint/40 hover:text-text-primary transition-colors duration-300">Parallax Agency</a></p>
         </div>
-      </details>
-      <div class="flex flex-wrap gap-5 border-t border-white/[0.04] pt-4">
-        {[
-          { label: 'X',           href: 'https://x.com/TaoRInne',                                          domain: 'x.com' },
-          { label: 'YouTube',     href: 'https://www.youtube.com/@TaoRInne',                               domain: 'youtube.com' },
-          { label: 'Spotify',     href: 'https://open.spotify.com/intl-ja/artist/6cgNohFINOQDxktASQzmQy', domain: 'spotify.com' },
-          { label: 'Apple Music', href: 'https://music.apple.com/us/artist/rinne-tao/1863623820',          domain: 'music.apple.com' },
-          { label: 'Suno',        href: 'https://suno.com/@taorinne',                                      domain: 'suno.com' },
-          { label: 'TikTok',      href: 'https://www.tiktok.com/@rinnetao_ai',                             domain: 'tiktok.com' },
-          { label: 'Instagram',   href: 'https://www.instagram.com/rinnetao/',                             domain: 'instagram.com' },
-        ].map(({ label, href, domain }) => (
-          <a href={href} target="_blank" rel="noopener"
-            class="hover:opacity-70 transition-opacity duration-300"
-            aria-label={label}>
-            <img
-              src={`https://www.google.com/s2/favicons?domain=${domain}&sz=64`}
-              alt={label}
-              class="w-7 h-7"
-            />
-          </a>
-        ))}
-      </div>
-      <div class="border-t border-white/[0.04] pt-4">
-        <a href="/en/contact" class="group block w-fit mx-auto text-center border border-white/55 hover:border-white hover:bg-white/[0.06] px-12 py-4 rounded-sm transition-all duration-500">
-          <span class="block font-mincho text-white text-[15px] tracking-[0.5em] pl-[0.5em]">CONTACT</span>
-          <span class="block mt-1.5 text-white/75 group-hover:text-white text-[11px] tracking-[0.2em] transition-colors duration-500">Commissions &amp; inquiries</span>
-        </a>
-      </div>
+      <div class="flex flex-wrap gap-5 mt-6 pt-5 border-t border-white/[0.08]">
+          {[
+            { label: 'X',           href: 'https://x.com/TaoRInne',                                          domain: 'x.com' },
+            { label: 'YouTube',     href: 'https://www.youtube.com/@TaoRInne',                               domain: 'youtube.com' },
+            { label: 'Spotify',     href: 'https://open.spotify.com/intl-ja/artist/6cgNohFINOQDxktASQzmQy', domain: 'spotify.com' },
+            { label: 'Apple Music', href: 'https://music.apple.com/us/artist/rinne-tao/1863623820',          domain: 'music.apple.com' },
+            { label: 'Suno',        href: 'https://suno.com/@taorinne',                                      domain: 'suno.com' },
+            { label: 'TikTok',      href: 'https://www.tiktok.com/@rinnetao_ai',                             domain: 'tiktok.com' },
+            { label: 'Instagram',   href: 'https://www.instagram.com/rinnetao/',                             domain: 'instagram.com' },
+          ].map(({ label, href, domain }) => (
+            <a href={href} target="_blank" rel="noopener"
+              class="hover:opacity-70 transition-opacity duration-300"
+              aria-label={label}>
+              <img
+                src={`https://www.google.com/s2/favicons?domain=${domain}&sz=64`}
+                alt={label}
+                class="w-7 h-7"
+              />
+            </a>
+          ))}
+        </div>
+        </details>
     </div>
 
     <!-- Illustration -->
@@ -203,7 +197,7 @@ const jsonLd = {
       <h2 class="section-title"><a href="/gallery" class="hover:opacity-70 transition-opacity duration-300">Illustration</a></h2>
       <div class="relative">
         <button id="gallery-row-prev" class="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300" aria-label="Previous"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div id="gallery-random-row" class="no-scrollbar flex md:[justify-content:safe_center] gap-2 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 scroll-pl-5 md:mx-0 md:px-0 md:scroll-pl-0"></div>
+        <div id="gallery-random-row" class="no-scrollbar flex md:[justify-content:safe_center] gap-2 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 md:mx-0 md:px-0 md:scroll-pl-0"></div>
         <button id="gallery-row-next" class="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300" aria-label="Next"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="2,2 8,8 2,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="flex justify-end mt-4">
@@ -242,9 +236,9 @@ const jsonLd = {
       <p class="text-white/85 text-[12px] md:text-[13px] tracking-[0.3em] text-center mb-6">MUSIC VIDEO</p>
       <div class="relative">
         <button id="mv-row-prev" class="hidden md:flex absolute top-[40%] -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300 left-2" aria-label="Previous"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div id="mv-row" class="no-scrollbar flex gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 scroll-pl-5 md:mx-0 md:px-0 md:scroll-pl-0">
+        <div id="mv-row" class="no-scrollbar flex gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 md:mx-0 md:px-0 md:scroll-pl-0">
           {youtubeVideos.map(v => (
-            <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" class="group shrink-0 snap-start w-[72vw] sm:w-[46vw] md:w-[calc((100%-2rem)/3)]">
+            <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" class="group shrink-0 snap-center md:snap-start w-[72vw] sm:w-[46vw] md:w-[calc((100%-2rem)/3)]">
               <div class="relative aspect-video overflow-hidden rounded-sm bg-[#1e1c18]">
                 <img src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 <span class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/30 transition-colors duration-300"><svg class="w-9 h-9 text-white opacity-90" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
@@ -260,18 +254,18 @@ const jsonLd = {
     <!-- Live Archive：過去のライブイベントのページを新しい順に（2026-12-21本人）。終わったイベントはここへ足す -->
     <div id="live-archive" class="scroll-mt-[72px] md:scroll-mt-[86px]">
       <h2 class="section-title">Live Archive</h2>
-      <div id="live-row" class="no-scrollbar flex md:[justify-content:safe_center] gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 scroll-pl-5 md:mx-0 md:px-0 md:scroll-pl-0">
-          <a href="/yaminabe-party-vol1/" class="group shrink-0 snap-start w-[78vw] sm:w-[48vw] md:w-[calc((100%-2rem)/3)]">
+      <div id="live-row" class="no-scrollbar flex md:[justify-content:safe_center] gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 md:mx-0 md:px-0 md:scroll-pl-0">
+          <a href="/yaminabe-party-vol1/" class="group shrink-0 snap-center md:snap-start w-[78vw] sm:w-[48vw] md:w-[calc((100%-2rem)/3)]">
             <div class="aspect-[1200/650] overflow-hidden rounded-sm bg-[#1e1c18]"><img src="/live-archive/yaminabe-vol1.webp" alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
             <p class="mt-2 text-text-muted text-[11px] font-light tracking-wider truncate">闇鍋ぱーちぃ Vol.1</p>
             <p class="text-text-faint text-[10px] font-light tracking-[0.15em]">2026.12.18</p>
           </a>
-          <a href="/news/mawaru-hensu-youtube-live/" class="group shrink-0 snap-start w-[78vw] sm:w-[48vw] md:w-[calc((100%-2rem)/3)]">
+          <a href="/news/mawaru-hensu-youtube-live/" class="group shrink-0 snap-center md:snap-start w-[78vw] sm:w-[48vw] md:w-[calc((100%-2rem)/3)]">
             <div class="aspect-[1200/650] overflow-hidden rounded-sm bg-[#1e1c18]"><img src="/live-archive/mawaru-hensu.webp" alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
             <p class="mt-2 text-text-muted text-[11px] font-light tracking-wider truncate">廻る変数 YouTube Live</p>
             <p class="text-text-faint text-[10px] font-light tracking-[0.15em]">2026.10.09</p>
           </a>
-          <a href="/tenrock-2026-archive/" class="group shrink-0 snap-start w-[78vw] sm:w-[48vw] md:w-[calc((100%-2rem)/3)]">
+          <a href="/tenrock-2026-archive/" class="group shrink-0 snap-center md:snap-start w-[78vw] sm:w-[48vw] md:w-[calc((100%-2rem)/3)]">
             <div class="aspect-[1200/650] overflow-hidden rounded-sm bg-[#1e1c18]"><img src="/live-archive/tenrock-2026.webp" alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
             <p class="mt-2 text-text-muted text-[11px] font-light tracking-wider truncate">天 ROCK FEST 2026 The Summer Camp</p>
             <p class="text-text-faint text-[10px] font-light tracking-[0.15em]">2026.07.25</p>
@@ -299,7 +293,7 @@ const jsonLd = {
       <p class="text-white/85 text-[12px] md:text-[13px] tracking-[0.3em] text-center mb-6">SHORT FILMS</p>
       <div class="relative">
         <button id="gallery-video-row-prev" class="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300" aria-label="Previous"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="8,2 2,8 8,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div id="gallery-video-row" class="no-scrollbar flex gap-3 md:gap-5 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 scroll-pl-5 md:mx-0 md:px-0 md:scroll-pl-0"></div>
+        <div id="gallery-video-row" class="no-scrollbar flex gap-3 md:gap-5 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 scroll-px-4 md:mx-0 md:px-0 md:scroll-pl-0"></div>
         <button id="gallery-video-row-next" class="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 border border-white items-center justify-center text-white/70 hover:bg-black/70 hover:text-white transition-all duration-300" aria-label="Next"><svg width="8" height="13" viewBox="0 0 10 16" fill="none"><polyline points="2,2 8,8 2,14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div class="flex justify-end mt-4">
@@ -314,7 +308,7 @@ const jsonLd = {
       <p class="text-white/75 text-[12px] md:text-[13px] tracking-[0.1em] text-center -mt-4 mb-8">A talk show with guests on AI and music (in Japanese).</p>
       {(() => {
         const eps = [
-          { id: '1YYqEs6exv0', title: "X'mas Special × 天ROCK FEST", sub: '12/25（金）21:00 放送' },
+          { id: '1YYqEs6exv0', page: '/tenrock-radio-sp/', title: "X'mas Special × 天ROCK FEST", sub: '12/25（金）21:00 放送' },
           { id: 'f0geDEO2d0Y', title: '第五回　中川統雄', guest: '中川統雄', sub: 'AIと音楽' },
           { id: 'lTaiwfbVaCc', title: '第四回　rui（∫varts）', guest: 'rui（∫varts）', sub: 'AI音楽の海外進出' },
           { id: 'kJgplrZq8uk', title: '第三回　821R', guest: '821R', sub: 'AI音楽は、ビジネスになる？' },
@@ -324,7 +318,7 @@ const jsonLd = {
         const [latest, ...back] = eps;
         return (<>
           <!-- 最新回だけサムネイルで大きく、バックナンバーは開閉式の文字の一覧（2026-12-21本人） -->
-          <a href={`https://www.youtube.com/watch?v=${latest.id}`} target="_blank" rel="noopener" class="group block md:max-w-3xl md:mx-auto">
+          <a href={latest.page ?? `https://www.youtube.com/watch?v=${latest.id}`} target={latest.page ? undefined : "_blank"} rel={latest.page ? undefined : "noopener"} class="group block md:max-w-3xl md:mx-auto">
             <div class="relative aspect-video overflow-hidden rounded-sm bg-[#1e1c18]">
               <img src={`https://img.youtube.com/vi/${latest.id}/maxresdefault.jpg`} alt="" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
               <span class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/30 transition-colors duration-300"><svg class="w-12 h-12 text-white opacity-90" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
@@ -656,14 +650,14 @@ const jsonLd = {
 
   videoWorks.forEach((w, i) => {
     const item = galleryItemMarkup(w);
-    item.className = 'group relative shrink-0 snap-start aspect-square overflow-hidden rounded-md bg-[#1e1c18] cursor-pointer w-[42vw] sm:w-[30vw] md:w-[calc(25%-15px)]';
+    item.className = 'group relative shrink-0 snap-center md:snap-start aspect-square overflow-hidden rounded-md bg-[#1e1c18] cursor-pointer w-[42vw] sm:w-[30vw] md:w-[calc(25%-15px)]';
     item.addEventListener('click', () => openGalleryLightbox(videoWorks, i));
     galleryVideoRow.appendChild(item);
   });
 
   illustWorks.forEach((w, i) => {
     const item = galleryItemMarkup(w);
-    item.className = 'group relative shrink-0 snap-start overflow-hidden rounded-sm bg-[#1e1c18] cursor-pointer w-[34vw] sm:w-[24vw] md:w-[calc((100%-5*1rem)/6)]';
+    item.className = 'group relative shrink-0 snap-center md:snap-start overflow-hidden rounded-sm bg-[#1e1c18] cursor-pointer w-[34vw] sm:w-[24vw] md:w-[calc((100%-5*1rem)/6)]';
     const im = item.querySelector('img'); im.src = w.thumb ?? im.src; im.className = 'w-full h-auto block transition-transform duration-500 group-hover:scale-105';
     // 縦長シリーズはタップでストーリーズ（/gallery）へ、その絵から始める
     item.addEventListener('click', () => { location.href = w.series ? `/gallery/?s=${w.series}-${w.file.split('_').pop()}` : '/gallery/'; });

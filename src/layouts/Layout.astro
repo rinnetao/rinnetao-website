@@ -26,7 +26,7 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
 ---
 
 <!doctype html>
-<html lang={isEnglish ? 'en' : 'ja'}>
+<html lang={isEnglish ? 'en' : 'ja'} class="overflow-x-clip">
   <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-T77H3X52WP"></script>
@@ -71,7 +71,7 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
-  <body class="bg-bg text-text-primary font-gothic antialiased">
+  <body class="bg-bg text-text-primary font-gothic antialiased overflow-x-clip">
 
     <!-- ナビゲーション -->
     <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0d0b]/80 backdrop-blur-sm">
