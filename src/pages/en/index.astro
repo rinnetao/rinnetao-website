@@ -151,9 +151,8 @@ const jsonLd = {
 
     <!-- About -->
     <div id="about" class="scroll-mt-[72px] md:scroll-mt-[86px] flex flex-col gap-5">
-      <h2 class="section-title">About</h2>
       <!-- 自己紹介はアイコンの行をタップで開く（2026-12-21本人：知っている人は見なくていい情報） -->
-      <details class="group">
+      <details id="about-profile" class="group">
         <summary class="flex items-center gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
         <span class="shrink-0"><img src="/icon.webp" alt="Rinne Tao" class="w-12 h-12 rounded-full object-cover" /></span>
         <div>
@@ -333,6 +332,15 @@ const jsonLd = {
   </div>
 
 </Layout>
+
+<script>
+  // メニューのABOUT（#about）から来たときは、プロフィールを開いた状態にする
+  const openAbout = () => { if (location.hash === '#about') (document.getElementById('about-profile') as HTMLDetailsElement | null)?.setAttribute('open', ''); };
+  openAbout();
+  window.addEventListener('hashchange', openAbout);
+  document.querySelectorAll('a[href$="#about"]').forEach(a => a.addEventListener('click', () => document.getElementById('about-profile')?.setAttribute('open', '')));
+</script>
+
 
 
 <!-- Gallery ライトボックス -->
