@@ -9,7 +9,7 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
 <Layout title="ILLUSTRATION | 輪廻タヲ" description="輪廻タヲのイラスト作品。縦長のシリーズが、ストーリーズのように流れていきます。一覧から作風を見渡すこともできます。" ogImage="/gallery-og.png">
   <!--
     ストーリーズ型の試作（2026-12-21）。
-    横＝シリーズの中（自動で進む／右タップで次・左タップで前）、縦＝シリーズからシリーズへ（上フリック・ホイール・↑↓）。
+    自動で進む。タップ（右で次・左で前）、フリック（上下左右）、ホイール、矢印キーはすべて前後の1枚へ（2026-12-21本人：フリックでシリーズを飛ばさない）。シリーズの最後の次は次のシリーズ。シリーズを選ぶのはINDEX。
     上の線は枚数分＝シリーズのまとまりを示す。長押し・スペースで一時停止。シリーズの並びは訪れるたびにランダム。
     ?s=<シリーズid>-<番号> でその絵から始まる。?view=index で一覧から開く（依頼ページからの導線用）。
   -->
@@ -43,8 +43,8 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
     </div>
 
     <div id="story-hint" class="pointer-events-none absolute z-20 left-1/2 -translate-x-1/2 bottom-8 bg-black/60 px-3 py-1.5 rounded-sm text-white/75 text-[11px] tracking-wider text-center transition-opacity duration-700">
-      <span class="md:hidden">タップで次へ ／ 上にフリックで次のシリーズ ／ 長押しで停止</span>
-      <span class="hidden md:inline">クリック・→ で次へ ／ ホイール・↓ で次のシリーズ ／ スペースで停止</span>
+      <span class="md:hidden">タップ・フリックで前後へ ／ 長押しで停止</span>
+      <span class="hidden md:inline">クリック・ホイール・矢印キーで前後へ ／ スペースで停止</span>
     </div>
   </div>
 
@@ -225,7 +225,7 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
     if (held) { setPaused(false); return; }
     const dx = e.clientX - downX, dy = e.clientY - downY;
     dismissHint();
-    if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) { dy < 0 ? nextSeries() : prevSeries(); return; }
+    if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx)) { dy < 0 ? next() : prev(); return; }
     if (Math.abs(dx) > 50) { dx < 0 ? next() : prev(); return; }
     e.clientX < window.innerWidth * 0.33 ? prev() : next();
   });
@@ -238,7 +238,7 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
     if (now < wheelLock || Math.abs(e.deltaY) < 20) return;
     wheelLock = now + 700;
     dismissHint();
-    e.deltaY > 0 ? nextSeries() : prevSeries();
+    e.deltaY > 0 ? next() : prev();
   }, { passive: false });
 
   document.addEventListener('keydown', e => {
@@ -246,8 +246,8 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
     if (e.key === 'Escape') { document.getElementById('close-story').click(); return; }
     if (e.key === 'ArrowRight') { next(); dismissHint(); }
     else if (e.key === 'ArrowLeft') { prev(); dismissHint(); }
-    else if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); nextSeries(); dismissHint(); }
-    else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prevSeries(); dismissHint(); }
+    else if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); next(); dismissHint(); }
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prev(); dismissHint(); }
     else if (e.key === ' ') { e.preventDefault(); setPaused(!paused); }
   });
 
