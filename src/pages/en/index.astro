@@ -635,6 +635,8 @@ const jsonLd = {
   // 縦長シリーズの表紙だけを1シリーズ1枚で並べる（順はランダム）。タップでそのシリーズからストーリーズへ
   const illustWorks = shuffleGallery(galleryWorks.filter(w => illustCatGroup.includes(w.cat) && w.isCover));
 
+  // スマホの全画面表示：トップに並ぶ順で、各シリーズの全部の絵を続けて見せる（代表の絵から始める）
+  const illustSeriesList = illustWorks.flatMap(c => c.series ? galleryWorks.filter(x => x.series === c.series) : [c]);
   const galleryVideoRow = document.getElementById('gallery-video-row');
   const galleryRow = document.getElementById('gallery-random-row');
 
@@ -668,7 +670,7 @@ const jsonLd = {
     item.className = 'group relative shrink-0 snap-center md:snap-start overflow-hidden rounded-sm bg-[#1e1c18] cursor-pointer w-[48vw] sm:w-[24vw] md:w-[calc((100%-5*1rem)/6)]';
     const im = item.querySelector('img'); im.src = w.thumb ?? im.src; im.className = 'w-full h-auto block transition-transform duration-500 group-hover:scale-105';
     // 縦長シリーズはタップでストーリーズ（/gallery）へ、その絵から始める
-    item.addEventListener('click', () => { if (isMobileView()) { openGalleryLightbox(illustWorks, i); return; } location.href = w.series ? `/gallery/?s=${w.series}-${w.file.split('_').pop()}` : '/gallery/'; });
+    item.addEventListener('click', () => { if (isMobileView()) { const k = illustSeriesList.findIndex(x => x === w); openGalleryLightbox(illustSeriesList, k < 0 ? 0 : k); return; } location.href = w.series ? `/gallery/?s=${w.series}-${w.file.split('_').pop()}` : '/gallery/'; });
     galleryRow.appendChild(item);
   });
 

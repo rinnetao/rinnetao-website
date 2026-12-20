@@ -78,10 +78,12 @@ const homeLanguages = currentPath === '/' || currentPath === '/en/';
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
-  <body class="bg-bg text-text-primary font-gothic antialiased overflow-x-clip">
+  <body class="bg-bg text-text-primary font-gothic antialiased overflow-x-clip pt-[env(safe-area-inset-top)]">
 
     <!-- ナビゲーション -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0d0b]/80 backdrop-blur-sm pt-[env(safe-area-inset-top)]">
+    <!-- ホーム画面から開いたとき：時刻表示の下に黒帯、ヘッダーとページ全体をその分だけ下げる -->
+    <div class="fixed top-0 inset-x-0 z-50 h-[env(safe-area-inset-top)] bg-[#0a0d0b]" aria-hidden="true"></div>
+    <nav class="fixed top-[env(safe-area-inset-top)] left-0 right-0 z-50 bg-[#0a0d0b]/80 backdrop-blur-sm">
       <div class="max-w-6xl mx-auto px-5 md:px-8 py-4 md:py-5 flex items-center justify-between">
         <a href={isEnglish ? '/en/' : '/'} class="shrink-0 whitespace-nowrap text-[11px] font-light tracking-[0.15em] text-text-muted hover:text-text-primary transition-colors duration-300">RINNE TAO'S WEB</a>
 
