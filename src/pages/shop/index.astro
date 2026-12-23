@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SaleGate from '../../components/SaleGate.astro';
 import { getCollection } from 'astro:content';
 
 const items = (await getCollection('shop')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -29,7 +30,9 @@ const items = (await getCollection('shop')).sort((a, b) => b.data.date.valueOf()
               )}
             </div>
             <p class="font-mincho text-text-primary text-[14px] font-light tracking-wider mb-1">{item.data.title}</p>
-            <p class="text-text-faint text-[12px] font-light">{item.data.price}</p>
+            {item.data.sale && item.data.status !== 'soldout' && <SaleGate until={item.data.sale.until} />}
+            {item.data.sale && item.data.status !== 'soldout' && <p class="sale-on text-[#f0d48a] text-[13px]"><s class="text-white/50 text-[11px] mr-1.5">{item.data.price}</s>{item.data.sale.price}<span class="block mt-1 text-[#ff9b93] text-[11px]">クリスマス割引・12/31まで</span></p>}
+            <p class={`${item.data.sale && item.data.status !== 'soldout' ? 'sale-off' : ''} text-text-faint text-[12px] font-light`}>{item.data.price}</p>
           </a>
         ))}
       </div>

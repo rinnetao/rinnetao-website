@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SaleGate from '../components/SaleGate.astro';
 import OptimizedImage from '../components/OptimizedImage.astro';
 import PickupCarousel from '../components/PickupCarousel.astro';
 import { getCollection } from 'astro:content';
@@ -242,7 +243,10 @@ const jsonLd = {
           <div class="min-w-0 flex-1">
             <p class="text-text-faint text-[9px] tracking-[0.35em]">作品集</p>
             <p class="mt-1 text-white text-[13px] md:text-[14px] leading-snug">{item.data.title}</p>
-            <p class="mt-1 text-white/80 text-[12px]">{item.data.price} <span class="text-text-faint text-[10px]">税込・送料込</span></p>
+            {item.data.sale && <SaleGate until={item.data.sale.until} />}
+            {item.data.sale && <p class="sale-on mt-1.5 inline-block bg-[#a01420] text-[#fff3d6] text-[10px] tracking-[0.12em] px-2 py-0.5 rounded-sm">クリスマス割引 {item.data.sale.off}%OFF・12/31まで</p>}
+            {item.data.sale && <p class="sale-on mt-1 text-[#f0d48a] text-[14px] font-bold"><s class="text-white/50 text-[11px] font-normal mr-1.5">{item.data.price}</s>{item.data.sale.price} <span class="text-text-faint text-[10px] font-normal">税込・送料込</span></p>}
+            <p class={`${item.data.sale ? 'sale-off' : ''} mt-1 text-white/80 text-[12px]`}>{item.data.price} <span class="text-text-faint text-[10px]">税込・送料込</span></p>
           </div>
           <span class="shrink-0 border border-white/60 group-hover:bg-white group-hover:text-[#1a1a1a] text-white text-[11px] tracking-[0.2em] px-3 md:px-4 py-2 rounded-sm transition-all duration-300">購入する</span>
         </a>

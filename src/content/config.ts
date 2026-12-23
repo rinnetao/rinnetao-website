@@ -38,6 +38,16 @@ const shop = defineCollection({
     heroImage: z.string(),
     ogImage: z.string().optional(),
     stripeLink: z.string().optional(),
+    // 期間限定の割引。until を過ぎると、表示も購入先も自動で通常価格へ戻る
+    sale: z.object({
+      name: z.string(),
+      price: z.string(),
+      priceNote: z.string(),
+      off: z.string(),
+      period: z.string(),
+      until: z.string(),
+      stripeLink: z.string(),
+    }).optional(),
     purchaseNote: z.string().optional(),
     images: z.array(z.object({ file: z.string(), alt: z.string() })).optional(),
     tagline: z.string().optional(),

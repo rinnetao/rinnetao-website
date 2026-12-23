@@ -1,0 +1,12 @@
+---
+// 割引の期限を過ぎたら、.sale-on（割引の表示）を隠して .sale-off（通常の表示）を出す
+interface Props { until: string }
+const { until } = Astro.props;
+---
+<script is:inline define:vars={{ until }}>
+  if (Date.now() >= Date.parse(until)) document.documentElement.classList.add('sale-over');
+</script>
+<style is:global>
+  html.sale-over .sale-on { display: none !important; }
+  html:not(.sale-over) .sale-off { display: none !important; }
+</style>

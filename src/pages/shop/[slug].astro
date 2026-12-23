@@ -1,5 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SaleGate from '../../components/SaleGate.astro';
+import ChristmasSale from '../../components/ChristmasSale.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -19,17 +21,35 @@ const { Content } = await item.render();
 const d = item.data;
 const isSoldOut = d.status === 'soldout';
 const gallery = d.images ?? [];
+const sale = isSoldOut ? undefined : d.sale;
+const off = sale ? 'sale-off' : '';
 ---
 
 <Layout title={`${d.title} | 輪廻タヲ`} description={d.description} ogImage={d.ogImage ?? d.heroImage}>
   <!-- 作品集のページ（2026-12-21本人：殺風景を見直し。上で「何の本・いくら・どこで買う」が分かる2段組＋誌面＋収録内容＋この本について＋最後にもう一度購入） -->
-  <div class="pt-24 md:pt-32 pb-20 px-5 md:px-8 min-h-screen">
+  {sale && <SaleGate until={sale.until} />}
+  {sale && <ChristmasSale />}
+  <div class="relative z-[1] pt-24 md:pt-32 pb-20 px-5 md:px-8 min-h-screen">
     <div class="max-w-5xl mx-auto">
+
+      {sale && (
+        <div class="sale-on xmas-head text-center mb-12 md:mb-16">
+          <p class="xmas-title">{sale.name}</p>
+          <p class="mt-3 text-white/85 text-[12px] md:text-[13px] tracking-[0.25em]">{sale.period}<span class="sale-left" data-until={sale.until}></span></p>
+        </div>
+      )}
 
       <!-- 一番上：写真と、題名・価格・購入 -->
       <div class="grid md:grid-cols-[1.1fr_1fr] gap-8 md:gap-14 items-center">
         <div class="relative">
           <img src={d.heroImage} alt={d.title} class="w-full rounded-sm" />
+          {sale && (
+            <div class="sale-on" aria-hidden="true">
+              <span class="xmas-ribbon xmas-ribbon-h"></span>
+              <svg class="xmas-bow" viewBox="0 0 200 150"><defs><linearGradient id="bowg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d23a3a"/><stop offset=".5" stop-color="#a01420"/><stop offset="1" stop-color="#5e0a12"/></linearGradient></defs><g fill="url(#bowg)" stroke="#e8c677" stroke-width="2"><path d="M96 66 C70 90 52 118 40 146 L62 136 L74 150 C84 122 96 96 104 70Z"/><path d="M104 66 C130 90 146 116 160 142 L139 135 L128 150 C116 120 104 94 96 70Z"/><path d="M98 60 C70 14 22 4 10 28 C0 52 40 82 98 66Z"/><path d="M102 60 C130 14 178 4 190 28 C200 52 160 82 102 66Z"/><rect x="84" y="46" width="32" height="32" rx="9"/></g><g fill="none" stroke="#5e0a12" stroke-width="2.5" opacity=".7"><path d="M88 60 C66 44 44 36 28 38"/><path d="M112 60 C134 44 156 36 172 38"/></g></svg>
+              <span class="xmas-seal"><b>{sale.off}<i>%</i></b>OFF</span>
+            </div>
+          )}
           {isSoldOut && (
             <div class="absolute inset-0 bg-black/60 flex items-center justify-center">
               <span class="text-text-primary text-[13px] tracking-[0.2em] border border-white/40 px-4 py-2">SOLD OUT</span>
@@ -40,7 +60,14 @@ const gallery = d.images ?? [];
           <p class="text-white/60 text-[11px] tracking-[0.45em] mb-4 font-light">ART BOOK</p>
           <h1 class="font-mincho text-text-primary text-2xl md:text-[28px] font-light tracking-[0.2em] leading-relaxed">{d.title}</h1>
           {d.tagline && <p class="mt-4 text-white/80 text-[14px] md:text-[15px] font-light leading-[2]">{d.tagline}</p>}
-          <p class="mt-8 text-text-primary text-2xl font-sans-jp font-bold tracking-wide">
+          {sale && (
+            <div class="sale-on mt-8 ">
+              <p class="text-white/60 text-[13px]">通常価格 <s>{d.price}</s></p>
+              <p class="mt-1 xmas-price">{sale.price}</p>
+              <p class="mt-1 text-white/75 text-[12px]">{sale.priceNote}</p>
+            </div>
+          )}
+          <p class={`${off} mt-8 text-text-primary text-2xl font-sans-jp font-bold tracking-wide`}>
             {d.price}
             {d.priceNote && <span class="text-white/60 text-[12px] font-light ml-2">{d.priceNote}</span>}
           </p>
@@ -48,8 +75,10 @@ const gallery = d.images ?? [];
             <p class="mt-6 text-center px-5 py-4 bg-white/10 text-text-faint text-[13px] font-sans-jp font-bold tracking-[0.15em] rounded-sm">SOLD OUT</p>
           ) : (
             <>
+              {sale && (<a href={sale.stripeLink} target="_blank" rel="noopener noreferrer"
+                class="sale-on mt-6 block text-center px-5 py-4 xmas-buy text-[14px] font-sans-jp font-bold tracking-[0.2em] rounded-sm transition-all duration-300">クリスマス価格で購入する</a>)}
               <a href={d.stripeLink} target="_blank" rel="noopener noreferrer"
-                class="mt-6 block text-center px-5 py-4 bg-white text-[#1a1a1a] text-[14px] font-sans-jp font-bold tracking-[0.2em] rounded-sm hover:bg-white/85 transition-all duration-300">購入する</a>
+                class={`${off} mt-6 block text-center px-5 py-4 bg-white text-[#1a1a1a] text-[14px] font-sans-jp font-bold tracking-[0.2em] rounded-sm hover:bg-white/85 transition-all duration-300`}>購入する</a>
               {d.purchaseNote && <p class="mt-4 text-white/55 text-[11px] font-light leading-[2]">{d.purchaseNote}</p>}
             </>
           )}
@@ -75,7 +104,7 @@ const gallery = d.images ?? [];
         <section class="mt-20 md:mt-28 max-w-2xl mx-auto">
           <h2 class="text-white/85 text-[12px] md:text-[13px] tracking-[0.3em] text-center mb-8">収録内容</h2>
           <dl class="border-t border-white/15">
-            {d.contents.map(({ label, value, note }) => (
+            {d.contents.filter(c => !(sale && c.label === '価格')).map(({ label, value, note }) => (
               <div class="grid grid-cols-[6.5rem_1fr] md:grid-cols-[9rem_1fr] gap-4 py-4 border-b border-white/15">
                 <dt class="text-white/60 text-[12px] md:text-[13px] tracking-[0.2em] pt-0.5">{label}</dt>
                 <dd>
@@ -97,9 +126,16 @@ const gallery = d.images ?? [];
       </section>
 
       <!-- 最後にもう一度：価格と購入 -->
-      <section class="mt-20 md:mt-24 max-w-2xl mx-auto border border-white/20 rounded-sm px-6 py-8 md:px-10 md:py-10 text-center">
+      <section class="mt-20 md:mt-24 max-w-2xl mx-auto border border-white/20 rounded-sm book-buybox px-6 py-8 md:px-10 md:py-10 text-center">
         <p class="font-mincho text-text-primary text-lg md:text-xl font-light tracking-[0.2em]">{d.title}</p>
-        <p class="mt-4 text-text-primary text-2xl font-sans-jp font-bold tracking-wide">
+        {sale && (
+            <div class="sale-on mt-5 ">
+              <p class="text-white/60 text-[13px]">通常価格 <s>{d.price}</s></p>
+              <p class="mt-1 xmas-price">{sale.price}</p>
+              <p class="mt-1 text-white/75 text-[12px]">{sale.priceNote}</p>
+            </div>
+          )}
+          <p class={`${off} mt-4 text-text-primary text-2xl font-sans-jp font-bold tracking-wide`}>
           {d.price}
           {d.priceNote && <span class="text-white/60 text-[12px] font-light ml-2">{d.priceNote}</span>}
         </p>
@@ -107,9 +143,12 @@ const gallery = d.images ?? [];
           <p class="mt-6 px-5 py-4 bg-white/10 text-text-faint text-[13px] font-sans-jp font-bold tracking-[0.15em] rounded-sm">SOLD OUT</p>
         ) : (
           <>
-            <a href={d.stripeLink} target="_blank" rel="noopener noreferrer"
-              class="mt-6 inline-block w-full max-w-sm px-5 py-4 bg-white text-[#1a1a1a] text-[14px] font-sans-jp font-bold tracking-[0.2em] rounded-sm hover:bg-white/85 transition-all duration-300">購入する</a>
-            <p class="mt-4 text-white/55 text-[11px] font-light">数量限定・在庫がなくなり次第終了</p>
+            {sale && (<a href={sale.stripeLink} target="_blank" rel="noopener noreferrer"
+              class="sale-on mt-6 inline-block w-full max-w-sm px-5 py-4 xmas-buy text-[14px] font-sans-jp font-bold tracking-[0.2em] rounded-sm transition-all duration-300">クリスマス価格で購入する</a>)}
+              <a href={d.stripeLink} target="_blank" rel="noopener noreferrer"
+              class={`${off} mt-6 inline-block w-full max-w-sm px-5 py-4 bg-white text-[#1a1a1a] text-[14px] font-sans-jp font-bold tracking-[0.2em] rounded-sm hover:bg-white/85 transition-all duration-300`}>購入する</a>
+            {sale && <p class="sale-on mt-4 text-white/70 text-[11px] font-light">クリスマス割引は{sale.period}。数量限定・在庫がなくなり次第終了</p>}
+            <p class={`${off} mt-4 text-white/55 text-[11px] font-light`}>数量限定・在庫がなくなり次第終了</p>
           </>
         )}
       </section>

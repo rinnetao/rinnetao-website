@@ -1,0 +1,73 @@
+---
+// クリスマス割引の飾り：紅の光・電飾・雪。期限後は SaleGate が丸ごと隠す
+const bulbs = Array.from({ length: 25 }, (_, i) => {
+  const x = i * 50, t = (x % 300) / 300;
+  return { x, y: 14 + 4 * 34 * t * (1 - t), c: ['#ffd98a', '#e2434b', '#fff1cf', '#3f9f86'][i % 4], d: (i * 0.37) % 2.4 };
+});
+---
+<div class="sale-on xmas-bg" aria-hidden="true">
+  <canvas id="xmas-snow"></canvas>
+</div>
+<div class="sale-on xmas-lights" aria-hidden="true">
+  <svg viewBox="0 0 1200 80" preserveAspectRatio="xMidYMin slice">
+    {[0, 300, 600, 900].map(x => <path d={`M${x} 14 Q${x + 150} 82 ${x + 300} 14`} fill="none" stroke="#6d5a33" stroke-width="1.5" />)}
+    {bulbs.map(b => <g class="bulb" style={`animation-delay:${b.d}s;color:${b.c}`}><circle cx={b.x} cy={b.y + 9} r="11" fill="currentColor" opacity=".22" /><circle cx={b.x} cy={b.y + 9} r="4.5" fill="currentColor" /></g>)}
+  </svg>
+</div>
+
+<script is:inline>
+  (() => {
+    if (document.documentElement.classList.contains('sale-over')) return;
+    addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.sale-left').forEach(el => {
+        const ms = Date.parse(el.dataset.until) - Date.now();
+        const days = Math.ceil(ms / 864e5);
+        el.textContent = days > 1 ? `　あと${days}日` : '　本日最終日';
+      });
+    });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = document.getElementById('xmas-snow'), g = c.getContext('2d');
+    let w, h, f = [];
+    const size = () => {
+      const r = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight; c.width = w * r; c.height = h * r; g.setTransform(r, 0, 0, r, 0, 0);
+      f = Array.from({ length: Math.min(90, Math.round(w / 12)) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.2, p: Math.random() * 6.3 }));
+    };
+    size(); addEventListener('resize', size);
+    let last = 0;
+    const draw = t => {
+      requestAnimationFrame(draw);
+      if (document.hidden || t - last < 32) return;
+      last = t; g.clearRect(0, 0, w, h);
+      for (const s of f) {
+        s.y += s.r * 0.42; s.x += Math.sin(t / 1800 + s.p) * 0.35;
+        if (s.y > h + 4) { s.y = -4; s.x = Math.random() * w; }
+        g.globalAlpha = 0.25 + s.r / 5; g.fillStyle = '#fff8ea'; g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.3); g.fill();
+      }
+    };
+    requestAnimationFrame(draw);
+  })();
+</script>
+
+<style is:global>
+  .xmas-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(90% 60% at 50% 0%, rgba(150, 18, 30, .62), transparent 72%), radial-gradient(70% 55% at 100% 100%, rgba(20, 74, 56, .5), transparent 70%), radial-gradient(60% 50% at 0% 80%, rgba(120, 14, 26, .38), transparent 70%); }
+  .xmas-bg canvas { width: 100%; height: 100%; display: block; }
+  .xmas-lights { position: absolute; top: 60px; left: 0; right: 0; height: 80px; z-index: 1; pointer-events: none; overflow: hidden; }
+  .xmas-lights svg { width: 100%; height: 100%; }
+  .bulb { animation: xmas-twinkle 2.4s ease-in-out infinite; }
+  @keyframes xmas-twinkle { 50% { opacity: .35; } }
+  .xmas-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 9vw, 84px); line-height: 1.05; font-style: italic; font-weight: 500; letter-spacing: .02em; padding: .1em .1em; background: linear-gradient(100deg, #b98a3a 0%, #fff1c4 28%, #d9ad58 50%, #fff6d8 72%, #b98a3a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .xmas-price { font-family: 'Cormorant Garamond', serif; font-size: 52px; line-height: 1.1; font-weight: 600; font-variant-numeric: lining-nums; color: #f3d58c; }
+  .xmas-buy { color: #fff6df; background: linear-gradient(180deg, #c5202d, #8f101b); border: 1px solid #e2bd6c; box-shadow: 0 8px 28px rgba(190, 25, 40, .35); }
+  .xmas-buy:hover { filter: brightness(1.15); }
+  .xmas-ribbon { position: absolute; background: linear-gradient(90deg, #6d0c15, #c42a34 45%, #8d111c); box-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
+  .xmas-ribbon-h { left: 0; right: 0; bottom: 9%; height: 5.5%; border-block: 1.5px solid #e2bd6c; background: linear-gradient(180deg, #6d0c15, #c42a34 45%, #8d111c); }
+  .xmas-bow { position: absolute; width: 34%; right: -5.3%; bottom: -1.5%; filter: drop-shadow(0 5px 9px rgba(0, 0, 0, .5)); }
+  .xmas-seal { font-variant-numeric: lining-nums; position: absolute; top: -18px; right: -10px; width: 96px; height: 96px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 600 13px/1 'Cormorant Garamond', serif; letter-spacing: .16em; font-variant-numeric: lining-nums; color: #4a0a10; background: radial-gradient(circle at 34% 28%, #fff4cf, #dfb35c 60%, #a87728); box-shadow: 0 6px 18px rgba(0, 0, 0, .5), inset 0 0 0 4px rgba(255, 246, 216, .5); transform: rotate(9deg); }
+  .xmas-seal b { font-size: 40px; line-height: .95; letter-spacing: -.01em; }
+  .xmas-seal i { font-size: 20px; font-style: normal; }
+  html:not(.sale-over) .book-buybox { border-color: rgba(226, 189, 108, .6); background: rgba(110, 12, 22, .28); }
+  @media (max-width: 767px) { .xmas-lights { top: 50px; height: 66px; } .xmas-head { padding-top: 30px; } }
+  @media (min-width: 768px) { .xmas-seal { width: 120px; height: 120px; font-size: 15px; } .xmas-seal b { font-size: 52px; } }
+  @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } }
+</style>
