@@ -238,18 +238,27 @@ const jsonLd = {
       </div>
       <!-- イラスト集の販売：ショップ欄は置かず、イラストの下に売り物として自然に置く（2026-12-21本人） -->
       {shopItems.filter(item => item.data.status !== 'soldout').map(item => (
-        <a href={`/shop/${item.slug}`} class="group mt-8 flex items-center gap-4 md:gap-6 border border-white/20 hover:border-white/50 hover:bg-white/[0.03] rounded-sm p-3 md:p-4 max-w-xl mx-auto transition-all duration-300">
+        <>
+        {item.data.sale?.image && <SaleGate until={item.data.sale.until} />}
+        {item.data.sale?.image && (
+          <a href={`/shop/${item.slug}`} class="sale-on group mt-8 block max-w-3xl mx-auto border border-white/20 hover:border-white/50 rounded-sm overflow-hidden transition-all duration-300">
+            <img src="/book/tao-book-christmas-sale-1280.webp" width="1280" height="720" alt={`${item.data.title} ${item.data.sale.name} ${item.data.sale.price}`} loading="lazy" class="block w-full h-auto" />
+            <span class="flex items-center justify-between gap-4 px-4 py-3 md:px-6 md:py-4">
+              <span class="min-w-0"><span class="block text-white text-[13px] md:text-[14px] leading-snug">{item.data.title}</span><span class="block mt-1 text-[#f0d48a] text-[14px] font-bold"><s class="text-white/50 text-[11px] font-normal mr-2">{item.data.price}</s>{item.data.sale.price} <span class="text-white/60 text-[10px] font-normal">税込・送料込／12月31日まで</span></span></span>
+              <span class="shrink-0 border border-white/60 group-hover:bg-white group-hover:text-[#1a1a1a] text-white text-[11px] tracking-[0.2em] px-3 md:px-4 py-2 rounded-sm transition-all duration-300">購入する</span>
+            </span>
+          </a>
+        )}
+        <a href={`/shop/${item.slug}`} class:list={[item.data.sale?.image && "sale-off", "group mt-8 flex items-center gap-4 md:gap-6 border border-white/20 hover:border-white/50 hover:bg-white/[0.03] rounded-sm p-3 md:p-4 max-w-xl mx-auto transition-all duration-300"]}>
           <img src={item.data.heroImage} alt={item.data.title} loading="lazy" class="w-20 h-20 md:w-24 md:h-24 object-cover rounded-sm shrink-0" />
           <div class="min-w-0 flex-1">
             <p class="text-text-faint text-[9px] tracking-[0.35em]">作品集</p>
             <p class="mt-1 text-white text-[13px] md:text-[14px] leading-snug">{item.data.title}</p>
-            {item.data.sale && <SaleGate until={item.data.sale.until} />}
-            {item.data.sale && <p class="sale-on mt-1.5 inline-block bg-[#a01420] text-[#fff3d6] text-[10px] tracking-[0.12em] px-2 py-0.5 rounded-sm">クリスマス割引 {item.data.sale.off}%OFF・12/31まで</p>}
-            {item.data.sale && <p class="sale-on mt-1 text-[#f0d48a] text-[14px] font-bold"><s class="text-white/50 text-[11px] font-normal mr-1.5">{item.data.price}</s>{item.data.sale.price} <span class="text-text-faint text-[10px] font-normal">税込・送料込</span></p>}
-            <p class={`${item.data.sale ? 'sale-off' : ''} mt-1 text-white/80 text-[12px]`}>{item.data.price} <span class="text-text-faint text-[10px]">税込・送料込</span></p>
+            <p class="mt-1 text-white/80 text-[12px]">{item.data.price} <span class="text-text-faint text-[10px]">税込・送料込</span></p>
           </div>
           <span class="shrink-0 border border-white/60 group-hover:bg-white group-hover:text-[#1a1a1a] text-white text-[11px] tracking-[0.2em] px-3 md:px-4 py-2 rounded-sm transition-all duration-300">購入する</span>
         </a>
+        </>
       ))}
     </div>
 
