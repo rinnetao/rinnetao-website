@@ -140,45 +140,79 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
     });
   }
 
-  function preload(s, i) {
-    const src = series[s]?.images[i];
-    if (src) { const p = new Image(); p.src = src; }
+  // 前後の絵を先に読み込んでおく（参照を持っておき、タップした瞬間に出せるようにする）
+  const cache = new Map();
+  function load(src) {
+    if (!cache.has(src)) {
+      const p = new Image();
+      p.src = src;
+      cache.set(src, p.decode().then(() => p).catch(() => { cache.delete(src); return null; }));
+    }
+    return cache.get(src);
+  }
+  function neighbor(step) {
+    let s = si, i = ii + step;
+    while (i >= series[s].images.length) { i -= series[s].images.length; s = (s + 1) % series.length; }
+    while (i < 0) { s = (s - 1 + series.length) % series.length; i += series[s].images.length; }
+    return series[s].images[i];
   }
 
-  function show(newSeries) {
+  // 絵の差し替えは、読み込みが終わってから、最後に選ばれた1枚だけに行う。
+  // 待つ間は今の絵に触らない（連続タップで古い絵が残る・見えている絵が途中で差し替わるのを防ぐ）。
+  let showId = 0, loading = false, titleTimer = 0;
+  async function show(newSeries, fade = false) {
+    const id = ++showId;
     const src = series[si].images[ii];
-    front = 1 - front;
-    const img = imgs[front], other = imgs[1 - front];
-    img.style.animation = 'none';
-    img.onload = () => {
-      void img.offsetWidth;
-      img.style.animation = `${PANS[(ii + si) % PANS.length]} ${DURATION + 1200}ms linear forwards`;
-      img.style.animationPlayState = paused ? 'paused' : 'running';
-      img.style.opacity = '1';
-      other.style.opacity = '0';
-    };
-    img.src = src;
-    if (img.complete && img.naturalWidth) img.onload();
+    const pan = PANS[(ii + si) % PANS.length];
     elapsed = 0;
+    loading = true;
+    clearTimeout(titleTimer);
     if (newSeries) {
       buildBars();
       document.getElementById('title-card-name').textContent = series[si].title;
       document.getElementById('title-card-count').textContent = `${series[si].images.length} works`;
       titleCard.style.opacity = '1';
       holdUntil = performance.now() + TITLE_MS;
-      setTimeout(() => { titleCard.style.opacity = '0'; }, TITLE_MS);
+      titleTimer = setTimeout(() => { titleCard.style.opacity = '0'; }, TITLE_MS);
+    } else {
+      titleCard.style.opacity = '0';
+      holdUntil = 0;
     }
     paintBars(0);
     history.replaceState(null, '', `?s=${series[si].id}-${ii + 1}`);
-    if (ii + 1 < series[si].images.length) preload(si, ii + 1); else preload((si + 1) % series.length, 0);
+
+    await load(src);
+    if (id !== showId) return;
+
+    // 今の絵を手前で完全に見える状態に固定してから、裏の1枚を準備する
+    const current = imgs[front], back = imgs[1 - front];
+    current.style.transition = 'none';
+    current.style.opacity = current.src ? '1' : '0';
+    back.style.transition = 'none';
+    back.style.opacity = '0';
+    back.style.animation = 'none';
+    back.src = src;
+    try { await back.decode(); } catch (e) { /* 読み込めない絵でも先へは進める */ }
+    if (id !== showId) return;
+
+    void back.offsetWidth;
+    if (fade) { current.style.transition = ''; back.style.transition = ''; }
+    back.style.animation = `${pan} ${DURATION + 1200}ms linear forwards`;
+    back.style.animationPlayState = paused ? 'paused' : 'running';
+    back.style.opacity = '1';
+    current.style.opacity = '0';
+    front = 1 - front;
+    elapsed = 0;
+    loading = false;
+    [1, 2, -1].forEach(step => load(neighbor(step)));
   }
 
-  function next() { if (ii + 1 < series[si].images.length) { ii++; show(false); } else nextSeries(); }
+  function next(fade = false) { if (ii + 1 < series[si].images.length) { ii++; show(false, fade); } else nextSeries(fade); }
   function prev() {
     if (ii > 0) { ii--; show(false); }
     else { si = (si - 1 + series.length) % series.length; ii = series[si].images.length - 1; show(true); }
   }
-  function nextSeries() { si = (si + 1) % series.length; ii = 0; show(true); }
+  function nextSeries(fade = false) { si = (si + 1) % series.length; ii = 0; show(true, fade); }
   function prevSeries() {
     if (ii > 0) { ii = 0; show(false); return; }
     si = (si - 1 + series.length) % series.length; ii = 0; show(true);
@@ -204,9 +238,9 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
   function tick(t) {
     if (!last) last = t;
     const dt = t - last; last = t;
-    if (!paused && !indexOpen && !document.hidden && t > holdUntil) {
+    if (!paused && !loading && !indexOpen && !document.hidden && t > holdUntil) {
       elapsed += dt;
-      if (elapsed >= DURATION) next();
+      if (elapsed >= DURATION) next(true);  // 自動で進むときだけ、ゆっくり重ねて切り替える
       else paintBars(elapsed / DURATION);
     }
     requestAnimationFrame(tick);
