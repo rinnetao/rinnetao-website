@@ -8,14 +8,15 @@ import { movieCategories, movieCatGroup, works, isMusicVideo, hiddenMovies } fro
 const videoWorks = works.filter(w => movieCatGroup.includes(w.cat) && !isMusicVideo(w) && !hiddenMovies.includes(w.file)).map(w => w.cat === 'charmovie' ? { ...w, cat: 'movie' } : w);
 const movieCount = videoWorks.filter(w => w.cat === 'movie').length;
 const cinemaCount = videoWorks.filter(w => w.cat === 'cinema').length;
+const animationCount = videoWorks.filter(w => w.cat === 'animation').length;
 ---
 
-<Layout title="MOVIE | 輪廻タヲ" description="輪廻タヲの映像作品ギャラリー。ショートムービー・長編作品のカテゴリ別に一覧・再生できます。" ogImage="/gallery-og.png">
+<Layout title="MOVIE | 輪廻タヲ" description="輪廻タヲの映像作品ギャラリー。ショートムービー・長編作品・アニメーションのカテゴリ別に一覧・再生できます。" ogImage="/gallery-og.png">
   <div class="pt-24 pb-16 px-5 md:px-16 lg:px-24 min-h-screen">
 
     <div class="py-12 mb-8">
       <h1 class="font-mincho text-text-primary text-3xl font-light tracking-[0.3em]">Movie</h1>
-      <p class="text-text-faint text-[11px] tracking-[0.15em] font-light mt-4">ショートムービー {movieCount} / 長編作品 {cinemaCount}</p>
+      <p class="text-text-faint text-[11px] tracking-[0.15em] font-light mt-4">ショートムービー {movieCount} / 長編作品 {cinemaCount} / アニメーション {animationCount}</p>
     </div>
 
     <!-- カテゴリフィルター -->
@@ -99,9 +100,9 @@ const cinemaCount = videoWorks.filter(w => w.cat === 'cinema').length;
   // ===== アイテム生成 =====
   function makeItem(w) {
     const isYoutube = w.type === 'youtube';
-    const posterSrc = isYoutube
+    const posterSrc = w.poster ?? (isYoutube
       ? `https://img.youtube.com/vi/${w.youtubeId}/hqdefault.jpg`
-      : (w.poster ?? `/gallery/${w.file}.webp`);
+      : `/gallery/${w.file}.webp`);
     const div = document.createElement('a');
     div.className = 'gallery-item block break-inside-avoid overflow-hidden group cursor-pointer relative md:aspect-square md:rounded-md md:bg-[#1e1c18]';
     div.href = isYoutube ? `https://www.youtube.com/watch?v=${w.youtubeId}` : (w.src ?? `/gallery/${w.file}.mp4`);

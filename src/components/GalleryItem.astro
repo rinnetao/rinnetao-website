@@ -14,7 +14,7 @@ interface Props {
 }
 const { work: w, video = false } = Astro.props;
 const youtube = w.type === 'youtube';
-const poster = youtube ? `https://img.youtube.com/vi/${w.youtubeId}/hqdefault.jpg` : (w.poster ?? `/gallery/${w.file}.webp`);
+const poster = w.poster ?? (youtube ? `https://img.youtube.com/vi/${w.youtubeId}/hqdefault.jpg` : `/gallery/${w.file}.webp`);
 const media = youtube ? `https://www.youtube.com/watch?v=${w.youtubeId}` : video ? (w.src ?? `/gallery/${w.file}.mp4`) : poster;
 const label = w.title ?? w.file;
 ---

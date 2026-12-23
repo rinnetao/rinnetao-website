@@ -29,10 +29,11 @@ export const movieCategories = [
   { id: 'all',       label: 'All' },
   { id: 'movie',     label: 'ショートムービー' },
   { id: 'cinema',    label: '長編作品' },
+  { id: 'animation', label: 'アニメーション' },
 ];
 // MVは音楽の欄（トップのMusic）に置くので、動画からは外す（2026-12-21本人）。cat:'mv'と、ファイル名にmvを含む手元のMV動画が対象
 export const isMusicVideo = (w: { cat: string; file: string }) => w.cat === 'mv' || /(^mv-|-mv$)/.test(w.file);
-export const movieCatGroup = ['movie', 'cinema', 'charmovie'];
+export const movieCatGroup = ['movie', 'cinema', 'animation', 'charmovie'];
 // 品質で掲載から外したショートムービー（ファイルは残す、2026-12-21本人）
 export const hiddenMovies = ['self-introduction', 'angel-morning', 'unforgettable-summer', 'cosmetic', 'carbonara', 'video_04'];
 
@@ -53,6 +54,8 @@ export const works = [
   { file: 'eaimura-trailer', cat: 'cinema', type: 'video', title: '『廻哀村』予告映像', src: 'https://eaimura.rinnetao.com/assets/eaimura-trailer-0930-web.mp4', poster: 'https://eaimura.rinnetao.com/assets/eaimura-trailer-0930-poster.jpg' },
   { file: 'eaimura-30sec-cm', cat: 'cinema', type: 'video', title: '『廻哀村』30秒CM', src: 'https://eaimura.rinnetao.com/assets/eaimura-30sec-cm-web.mp4', poster: 'https://eaimura.rinnetao.com/assets/eaimura-30sec-cm-poster.jpg' },
   { file: 'tokina-bus', cat: 'cinema', type: 'video', title: '時名｜廻哀村へ向かうバス', src: 'https://eaimura.rinnetao.com/assets/tokina-bus-web.mp4', poster: 'https://eaimura.rinnetao.com/assets/tokina-bus-poster.jpg' },
+  // アニメーション（2026-12-23本人）。posterを指定するとYouTubeの黒帯付きサムネイルの代わりに使う
+  { file: 'the-unexpected-gift', cat: 'animation', type: 'youtube', youtubeId: 'xfEbzsogkT4', title: 'The Unexpected Gift', poster: '/movie/unexpected-gift.webp' },
   ...musicVideos,
   ...illustSeries.flatMap(s => s.images),
   // 新作 (2026-12-01)：作業用/輪廻タヲ/投稿用画像/_終了（2026-10-23〜11-29の投稿イラスト）
