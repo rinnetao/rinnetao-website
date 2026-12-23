@@ -40,6 +40,8 @@ const shop = defineCollection({
     stripeLink: z.string().optional(),
     // 期間限定の割引。until を過ぎると、表示も購入先も自動で通常価格へ戻る
     sale: z.object({
+      image: z.string().optional(),
+      photo: z.string().optional(),
       name: z.string(),
       price: z.string(),
       priceNote: z.string(),
