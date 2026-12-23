@@ -4,6 +4,8 @@
 // イラストのポートフォリオは縦長シリーズ（「RINNE TAO／シリーズ名」入り）だけに統一する（2026-12-21本人決定）。
 // 新しいシリーズを先頭に足す。cover は一覧の表紙にする番号（省略時は1枚目）。画像は public/gallery/series/<id>_<n>.webp（一覧用は -376.webp）。
 export const illustSeries = [
+  { id: 'xmaseye', title: "X'MAS EYE", date: '2026.12', count: 4 },
+  { id: 'katasumi', title: 'KATASUMI', date: '2026.12', count: 4 },
   { id: 'haibane', title: 'HAIBANE', date: '2026.12', count: 6 },
   { id: 'hakuri',  title: 'HAKURI',  date: '2026.12', count: 6 },
   { id: 'yohaku',  title: 'YOHAKU',  date: '2026.12', count: 5 },
