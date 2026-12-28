@@ -5,7 +5,6 @@ type Banner = { title: string; href?: string; image: string; height: number; ext
 const banners: Banner[] = [
   // ビト祭2027は2027-01-03 18:00の告知まで非掲載（2026-12-18本人）。告知時に下の行を戻す。
   // { title: 'ビト祭2027 - 羊たちの新年会 -｜2027年1月22日（金）20:30 start', href: '/bito-fes-2027', image: '/events/bito-fes-2027/keyvisual.jpg', height: 898 },
-  { title: '業火点火｜輪廻タヲ × ガジガ・ジ・エンド・12/28（月）20:00 START', href: '/news/gouka-tenka/', image: '/news/gouka-tenka/keyvisual-20261227b.webp', height: 900 },
   { title: '2026年末 出演情報まとめ', href: '/news/year-end-2026-appearances/', image: '/news/year-end-2026/appearances-banner-combined.webp', height: 895 },
   { title: '映像作品『廻哀村（えあいむら）』公式サイト', href: 'https://eaimura.rinnetao.com/', image: '/eaimura-official-banner-village.webp', height: 895, external: true },
 ];
@@ -14,7 +13,7 @@ const displayBanners = [banners[banners.length - 1], ...banners, banners[0], ban
 ---
 
 <!-- PCは3枚を並べて全部見せる（2026-12-21本人）。4枚以上になったら先頭3枚。スマホは下のカルーセル -->
-<div class="hidden md:grid grid-cols-3 gap-4 mx-auto w-full max-w-[1200px]">
+<div class:list={['hidden md:grid gap-4 mx-auto w-full', banners.length === 2 ? 'grid-cols-2 max-w-[800px]' : 'grid-cols-3 max-w-[1200px]']}>
   {banners.slice(0, 3).map((banner) => {
     const BannerContent = banner.href ? 'a' : 'div';
     return (

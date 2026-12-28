@@ -35,6 +35,15 @@ export const events: EventItem[] = [
   //   image: '/events/bito-fes-2027/keyvisual.jpg',
   // },
   {
+    slug: 'gouka-tenka',
+    title: '業火点火',
+    date: '2026年12月28日（月）20:00',
+    end: '2026-12-28T23:59:00+09:00',
+    text: '輪廻タヲとガジガ・ジ・エンドによる年末のYouTubeライブ。',
+    href: '/news/gouka-tenka/',
+    image: '/news/gouka-tenka/keyvisual-20261227b.webp',
+  },
+  {
     slug: 'yaminabe-party-vol1',
     title: '闇鍋ぱーちぃ⭐︎ Vol.1',
     date: '2026年12月18日（金）21:00',
