@@ -48,7 +48,8 @@
         "name": "KUMA MUSIC",
         "x": "bearknuckle"
       }
-    ]
+    ],
+    "opening": "12:00"
   },
   {
     "id": "day1-2nd",
@@ -235,7 +236,8 @@
         "name": "BLACKSYNDROME",
         "x": "Dio94Jojo"
       }
-    ]
+    ],
+    "opening": "11:30"
   },
   {
     "id": "day2-2nd",
@@ -494,6 +496,7 @@
         "x": "furo_orchestra",
         "billing": "HEADLINER"
       }
-    ]
+    ],
+    "ending": "日の出 ENDING"
   }
 ]
