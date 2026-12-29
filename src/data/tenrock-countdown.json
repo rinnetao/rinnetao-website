@@ -1,0 +1,499 @@
+[
+  {
+    "id": "day1-1st",
+    "day": 1,
+    "name": "BMCA 1st STAGE",
+    "start": "12:00",
+    "youtubeStart": "11:57",
+    "date": "12/30（水）",
+    "video": "rK70axNomNg",
+    "acts": [
+      {
+        "time": "12:10",
+        "name": "LOVE CALL",
+        "x": "machdakun"
+      },
+      {
+        "time": "12:30",
+        "name": "コスモボーイズ",
+        "x": "M_CosmosBoys"
+      },
+      {
+        "time": "12:45",
+        "name": "Warped Bloom",
+        "x": "okubatar"
+      },
+      {
+        "time": "13:05",
+        "name": "heisuma3 with 甘茶2.0",
+        "x": "sumagogogo"
+      },
+      {
+        "time": "13:20",
+        "name": "DrilL",
+        "x": "drill_taka"
+      },
+      {
+        "time": "13:40",
+        "name": "yachi",
+        "x": "yachichi211"
+      },
+      {
+        "time": "13:55",
+        "name": "StudioJinDoe",
+        "x": "StudioJinDoe"
+      },
+      {
+        "time": "14:15",
+        "name": "KUMA MUSIC",
+        "x": "bearknuckle"
+      }
+    ]
+  },
+  {
+    "id": "day1-2nd",
+    "day": 1,
+    "name": "BMCA 2nd STAGE",
+    "start": "14:45",
+    "youtubeStart": "14:40",
+    "date": "12/30（水）",
+    "video": "UkEtYAZ-Rew",
+    "acts": [
+      {
+        "time": "14:45",
+        "name": "NIA & JAY",
+        "x": "NIA_JAY_Music"
+      },
+      {
+        "time": "15:00",
+        "name": "LAPIS LYNX",
+        "x": "kaworu_dr"
+      },
+      {
+        "time": "15:25",
+        "name": "NEESAN SPITS",
+        "x": "NEESANSPITS"
+      },
+      {
+        "time": "15:45",
+        "name": "変なお面屋さん with サクラチル",
+        "x": "Saku_ra_chiru"
+      },
+      {
+        "time": "16:05",
+        "name": "Dying Rose",
+        "x": "DyingRoseJpn"
+      },
+      {
+        "time": "16:25",
+        "name": "critical trip",
+        "x": "fmshingu864"
+      },
+      {
+        "time": "16:40",
+        "name": "神楽レイア",
+        "x": "kagurareiavv"
+      },
+      {
+        "time": "17:05",
+        "name": "LuneEverFall",
+        "x": "LuneEverFall"
+      },
+      {
+        "time": "17:25",
+        "name": "Ωdim⁷",
+        "x": "OMEGADiminished"
+      }
+    ]
+  },
+  {
+    "id": "day1-final",
+    "day": 1,
+    "name": "BMCA FINAL STAGE",
+    "start": "17:55",
+    "youtubeStart": "17:53",
+    "date": "12/30（水）",
+    "video": "ZPAG6gj9nR4",
+    "acts": [
+      {
+        "time": "17:55",
+        "name": "D",
+        "x": "daitenP"
+      },
+      {
+        "time": "18:20",
+        "name": "HappyTune -詠唱堂-",
+        "x": "AI_Show_Do"
+      },
+      {
+        "time": "18:40",
+        "name": "しゅか / Room no.38",
+        "x": "bardotbb"
+      },
+      {
+        "time": "19:05",
+        "name": "弐八",
+        "x": "Nihachi_music"
+      },
+      {
+        "time": "19:25",
+        "name": "炭素",
+        "x": "Carbon_Lym"
+      },
+      {
+        "time": "19:40",
+        "name": "浮遊",
+        "x": "sway202511992"
+      },
+      {
+        "time": "20:05",
+        "name": "FormerEM Jp.",
+        "x": "formeremjp"
+      },
+      {
+        "time": "20:25",
+        "name": "HOMME ROBBY",
+        "x": "negikuk"
+      },
+      {
+        "time": "20:50",
+        "name": "- Bottomless -",
+        "x": "bottomless12012",
+        "billing": "SUB HEADLINER"
+      },
+      {
+        "time": "21:15",
+        "name": "緋い魚",
+        "x": "yuzy_MV_SUNO_AI",
+        "billing": "SUB HEADLINER"
+      },
+      {
+        "time": "21:40",
+        "name": "のにのに",
+        "x": "noninoni_ochan",
+        "billing": "SUB HEADLINER"
+      },
+      {
+        "time": "22:00",
+        "name": "お餅90",
+        "x": "buffalo66903110",
+        "billing": "HEADLINER"
+      }
+    ]
+  },
+  {
+    "id": "day2-1st",
+    "day": 2,
+    "name": "BMCA 1st STAGE",
+    "start": "11:30",
+    "youtubeStart": "11:27",
+    "date": "12/31（木）",
+    "video": "95J4fNtb61g",
+    "acts": [
+      {
+        "time": "11:40",
+        "name": "NOX",
+        "x": "lyra_nox_"
+      },
+      {
+        "time": "12:00",
+        "name": "Baumkuchen-Man",
+        "x": "BaumkuchenM"
+      },
+      {
+        "time": "12:20",
+        "name": "Monotone Vivids",
+        "x": "MonotoneVivids"
+      },
+      {
+        "time": "12:40",
+        "name": "ユメヅクリ・グレン",
+        "x": "Guren202662"
+      },
+      {
+        "time": "13:00",
+        "name": "mickey*ch AI MUSIC",
+        "x": "musa_xyz"
+      },
+      {
+        "time": "13:20",
+        "name": "榊 彩音",
+        "x": "OshanIsNotOcean"
+      },
+      {
+        "time": "13:45",
+        "name": "Elemental Dolls",
+        "x": "RAx0ih0G1PtoqDu"
+      },
+      {
+        "time": "14:05",
+        "name": "Second Bear",
+        "x": "kumajiro103131"
+      },
+      {
+        "time": "14:25",
+        "name": "BLACKSYNDROME",
+        "x": "Dio94Jojo"
+      }
+    ]
+  },
+  {
+    "id": "day2-2nd",
+    "day": 2,
+    "name": "BMCA 2nd STAGE",
+    "start": "15:00",
+    "youtubeStart": "14:55",
+    "date": "12/31（木）",
+    "video": "eqqaSH_fRQ4",
+    "acts": [
+      {
+        "time": "15:00",
+        "name": "Reina Kisaragi",
+        "x": "ReinaKisaragi42"
+      },
+      {
+        "time": "15:15",
+        "name": "或る夜に散る",
+        "x": "SDAI1807097011"
+      },
+      {
+        "time": "15:40",
+        "name": "MYST",
+        "x": "miya_SUEMYST"
+      },
+      {
+        "time": "16:00",
+        "name": "rew",
+        "x": "re_20250801"
+      },
+      {
+        "time": "16:15",
+        "name": "奥州健一",
+        "x": "o_syukniti"
+      },
+      {
+        "time": "16:40",
+        "name": "ai honobono",
+        "x": "aihonobono2023"
+      },
+      {
+        "time": "16:55",
+        "name": "TOMAE",
+        "x": "daemon_aimusic"
+      },
+      {
+        "time": "17:15",
+        "name": "夜凪ミミ",
+        "x": "YonagiMimi"
+      },
+      {
+        "time": "17:40",
+        "name": "MOGU",
+        "x": "guri_maru_OSE"
+      },
+      {
+        "time": "18:00",
+        "name": "coco",
+        "x": "coco_singsing"
+      },
+      {
+        "time": "18:20",
+        "name": "NERA//LUA",
+        "x": "luarietakamiya"
+      },
+      {
+        "time": "18:40",
+        "name": "toMion",
+        "x": "toMion818"
+      }
+    ]
+  },
+  {
+    "id": "day2-countdown",
+    "day": 2,
+    "name": "BMCA COUNTDOWN STAGE",
+    "start": "19:10",
+    "youtubeStart": "19:06",
+    "date": "12/31（木）",
+    "video": "dg-c7YlvY5s",
+    "acts": [
+      {
+        "time": "19:10",
+        "name": "比良坂臓物",
+        "x": "DBigfield94183"
+      },
+      {
+        "time": "19:30",
+        "name": "THE MAD STEAMED PORK BUN FREAKS",
+        "x": "TMSPBFs"
+      },
+      {
+        "time": "19:50",
+        "name": "ralirapa // ラリラパ",
+        "x": "ralirapa"
+      },
+      {
+        "time": "20:15",
+        "name": "yasa-mallow×Neiro",
+        "x": "Yasamallow666"
+      },
+      {
+        "time": "20:35",
+        "name": "coordi feat. MIS-T",
+        "x": "821R"
+      },
+      {
+        "time": "20:50",
+        "name": "THE RIVERS",
+        "x": "pochi_rock"
+      },
+      {
+        "time": "21:10",
+        "name": "RAIЯA ライラ",
+        "x": "raira_metal_ai"
+      },
+      {
+        "time": "21:30",
+        "name": "微熱最中 / Binetsu Sanaka",
+        "x": "binetsusanaka"
+      },
+      {
+        "time": "21:50",
+        "name": "銀髪ちゃん",
+        "x": "ginpatsu_chan"
+      },
+      {
+        "time": "22:15",
+        "name": "イビルキックAI",
+        "x": "evilkewoai"
+      },
+      {
+        "time": "22:35",
+        "name": "RiriMio",
+        "x": "sarry821"
+      },
+      {
+        "time": "22:55",
+        "name": "ニンギョヒメ",
+        "x": "ningyohime_mo"
+      },
+      {
+        "time": "23:20",
+        "name": "衣雨",
+        "x": "IUIUIUIU2026"
+      },
+      {
+        "time": "23:45",
+        "name": "men's brief factory",
+        "x": "mens_brief",
+        "billing": "COUNTDOWN"
+      },
+      {
+        "time": "0:15",
+        "name": "Abnormal Brain Crisis Record(ABCR)",
+        "x": "montblanc5815"
+      },
+      {
+        "time": "0:35",
+        "name": "輪廻タヲ",
+        "x": "TaoRInne"
+      }
+    ]
+  },
+  {
+    "id": "day2-okan",
+    "day": 2,
+    "name": "深夜オカン食堂",
+    "start": "1:20",
+    "youtubeStart": "1:15",
+    "date": "1/1（金）",
+    "video": "tkwppRz33ko",
+    "acts": [
+      {
+        "time": "1:20",
+        "name": "下東 良雄",
+        "x": "shimohigashi440"
+      },
+      {
+        "time": "1:40",
+        "name": "Hiro.Hashimoto",
+        "x": "luo_shan6398"
+      },
+      {
+        "time": "1:55",
+        "name": "風間蓮司 & The Solera",
+        "x": "YB35769492"
+      },
+      {
+        "time": "2:15",
+        "name": "まだらき",
+        "x": "madaraki391"
+      },
+      {
+        "time": "2:35",
+        "name": "Bloom Tapes",
+        "x": "bloomtapes_jp"
+      },
+      {
+        "time": "2:55",
+        "name": "hP@",
+        "x": "DJ_ANZLY"
+      },
+      {
+        "time": "3:20",
+        "name": "VIREL",
+        "x": "VIREL_music"
+      },
+      {
+        "time": "3:35",
+        "name": "DJジニ郎",
+        "x": "ichijoji_m"
+      },
+      {
+        "time": "4:00",
+        "name": "RYU:GiN",
+        "x": "RYU_GiN_EDM"
+      },
+      {
+        "time": "4:25",
+        "name": "変数 -hensú-",
+        "x": "hensu_ai"
+      }
+    ]
+  },
+  {
+    "id": "day2-beach",
+    "day": 2,
+    "name": "THE BEACH",
+    "start": "4:50",
+    "youtubeStart": "4:49",
+    "date": "1/1（金）",
+    "video": "3ZTQHjK0s1c",
+    "acts": [
+      {
+        "time": "4:50",
+        "name": "ガジガ・ジ・エンド",
+        "x": "pero_AI_radio",
+        "billing": "SUB HEADLINER"
+      },
+      {
+        "time": "5:25",
+        "name": "HI-MONO (DJ Hizuru & VJ SHISHAMO)",
+        "x": "Hizuru_Saito",
+        "billing": "SUB HEADLINER"
+      },
+      {
+        "time": "5:55",
+        "name": "Kyururu",
+        "x": "ghostinthegrt",
+        "billing": "SUB HEADLINER"
+      },
+      {
+        "time": "6:25",
+        "name": "風呂オーケストラ",
+        "x": "furo_orchestra",
+        "billing": "HEADLINER"
+      }
+    ]
+  }
+]
