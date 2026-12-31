@@ -32,7 +32,7 @@ export const events: EventItem[] = [
   //   end: '2027-01-22T23:59:00+09:00',
   //   text: '前代未聞の新年会が、いま、はじまる。6組の羊たちによるYouTubeプレミア公開。',
   //   href: '/bito-fes-2027',
-  //   image: '/events/bito-fes-2027/keyvisual.jpg',
+  //   image: '/events/bito-fes-2027/keyvisual-20261223.jpg',
   // },
   {
     slug: 'gouka-tenka',
