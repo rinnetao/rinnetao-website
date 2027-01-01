@@ -3,7 +3,22 @@
 
 // イラストのポートフォリオは縦長シリーズ（「RINNE TAO／シリーズ名」入り）だけに統一する（2026-12-21本人決定）。
 // 新しいシリーズを先頭に足す。cover は一覧の表紙にする番号（省略時は1枚目）。画像は public/gallery/series/<id>_<n>.webp（一覧用は -376.webp）。
+// from＝公開日時。Xの予約投稿と同じ日時を入れると、その時刻から一覧・トップに自動で出る（閲覧時に判定するので、再公開は不要）。
+// Xの予約を動かしたら、ここの from も同じ日時に直す（2027-01-01本人：ポストとサイト掲載を連動）。
 export const illustSeries = [
+  { id: 'madoromi', title: 'MADOROMI', date: '2027.01', count: 6, cover: 1, from: '2027-01-27T18:00:00+09:00' },
+  { id: 'zankou', title: 'ZANKOU', date: '2027.01', count: 6, cover: 2, from: '2027-01-25T18:00:00+09:00' },
+  { id: 'koke', title: 'KOKE', date: '2027.01', count: 6, cover: 3, from: '2027-01-23T18:00:00+09:00' },
+  { id: 'kobore', title: 'KOBORE', date: '2027.01', count: 6, cover: 5, from: '2027-01-19T18:00:00+09:00' },
+  { id: 'makugire', title: 'MAKUGIRE', date: '2027.01', count: 6, cover: 1, from: '2027-01-17T18:00:00+09:00' },
+  { id: 'mankai', title: 'MANKAI', date: '2027.01', count: 6, cover: 1, from: '2027-01-16T18:00:00+09:00' },
+  { id: 'hibi', title: 'HIBI', date: '2027.01', count: 6, cover: 4, from: '2027-01-13T18:00:00+09:00' },
+  { id: 'kusumi', title: 'KUSUMI', date: '2027.01', count: 6, cover: 3, from: '2027-01-11T18:00:00+09:00' },
+  { id: 'konzatsu', title: 'KONZATSU', date: '2027.01', count: 6, cover: 1, from: '2027-01-10T18:00:00+09:00' },
+  { id: 'shiore', title: 'SHIORE', date: '2027.01', count: 6, cover: 2, from: '2027-01-09T18:00:00+09:00' },
+  { id: 'hagure', title: 'HAGURE', date: '2027.01', count: 6, cover: 3, from: '2027-01-06T18:00:00+09:00' },
+  { id: 'torichigae', title: 'TORICHIGAE', date: '2027.01', count: 6, cover: 1, from: '2027-01-05T18:00:00+09:00' },
+  { id: 'kurui', title: 'KURUI', date: '2027.01', count: 4, cover: 1, from: '2027-01-01T18:00:00+09:00' },
   { id: 'jinko',    title: 'JINKO',    date: '2026.12', count: 5, cover: 1 },
   { id: 'kaika',    title: 'KAIKA',    date: '2026.12', count: 6, cover: 3 },
   { id: 'manako',   title: 'MANAKO',   date: '2026.12', count: 5, cover: 2 },
@@ -18,6 +33,7 @@ export const illustSeries = [
     file: `${s.title}_${i + 1}`,
     cat: 'series',
     series: s.id,
+    from: (s as { from?: string }).from,
     poster: `/gallery/series/${s.id}_${i + 1}.webp`,
     thumb: `/gallery/series/${s.id}_${i + 1}-376.webp`,
     isCover: i + 1 === ((s as { cover?: number }).cover ?? 1),

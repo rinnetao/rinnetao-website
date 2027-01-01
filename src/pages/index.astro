@@ -719,7 +719,7 @@ const jsonLd = {
   const featureWorks = galleryWorks.filter(w => w.cat === 'cinema');
   document.getElementById('feature-trailer-btn')?.addEventListener('click', () => openGalleryLightbox(featureWorks, 0));
   // 縦長シリーズの表紙だけを1シリーズ1枚で並べる（順はランダム）。タップでそのシリーズからストーリーズへ
-  const illustWorks = shuffleGallery(galleryWorks.filter(w => illustCatGroup.includes(w.cat) && w.isCover));
+  const illustWorks = shuffleGallery(galleryWorks.filter(w => illustCatGroup.includes(w.cat) && w.isCover && (!w.from || Date.now() >= Date.parse(w.from))));
 
   // スマホの全画面表示：トップに並ぶ順で、各シリーズの全部の絵を続けて見せる（代表の絵から始める）
   const illustSeriesList = illustWorks.flatMap(c => c.series ? galleryWorks.filter(x => x.series === c.series) : [c]);

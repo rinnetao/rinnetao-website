@@ -2,8 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import { illustSeries } from '../data/gallery-works';
 
-const totalWorks = illustSeries.reduce((n, s) => n + s.images.length, 0);
-const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.images.map(i => i.poster) }));
+// 公開日時（from）がまだ来ていないシリーズは、閲覧時に判定して出さない。ここでの件数は、ビルド時点で公開済みの分（画面では閲覧時に数え直す）
+const fromOf = (s: unknown) => (s as { from?: string }).from;
+const released = illustSeries.filter(s => !fromOf(s) || Date.now() >= Date.parse(fromOf(s)!));
+const totalWorks = released.reduce((n, s) => n + s.images.length, 0);
+const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, from: fromOf(s), images: s.images.map(i => i.poster) }));
 ---
 
 <Layout title="ILLUSTRATION | 輪廻タヲ" description="輪廻タヲのイラスト作品。縦長のシリーズが、ストーリーズのように流れていきます。一覧から作風を見渡すこともできます。" ogImage="/gallery-og-20261221.jpg">
@@ -13,7 +16,7 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
     上の線は枚数分＝シリーズのまとまりを示す。長押し・スペースで一時停止。シリーズの並びは訪れるたびにランダム。
     ?s=<シリーズid>-<番号> でその絵から始まる。?view=index で一覧から開く（依頼ページからの導線用）。
   -->
-  <h1 class="sr-only">Illustration（{illustSeries.length} series ／ {totalWorks} works）</h1>
+  <h1 class="sr-only">Illustration（{released.length} series ／ {totalWorks} works）</h1>
 
   <div id="story" class="fixed inset-0 z-[55] md:z-40 bg-[#0a0d0b] overflow-hidden select-none touch-none" aria-label="イラストのストーリーズ">
     <div class="absolute inset-x-0 top-0 md:top-[calc(4rem+env(safe-area-inset-top))] bottom-0 flex items-center justify-center overflow-hidden">
@@ -54,7 +57,7 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
       <div class="flex items-end justify-between py-8 mb-6">
         <div>
           <p class="font-mincho text-text-primary text-3xl font-light tracking-[0.3em]">Illustration</p>
-          <p class="text-text-faint text-[11px] tracking-[0.15em] font-light mt-4">{illustSeries.length} series ／ {totalWorks} works</p>
+          <p id="series-total" class="text-text-faint text-[11px] tracking-[0.15em] font-light mt-4">{released.length} series ／ {totalWorks} works</p>
         </div>
         <button id="close-index" class="text-text-primary text-[11px] tracking-[0.3em] font-light border border-white/40 hover:border-white rounded-sm px-3 py-1.5">PLAY</button>
       </div>
@@ -63,7 +66,7 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
           const start = (s.cover ?? 1) - 1;
           const picks = [0, 1, 2].map(k => s.images[(start + k) % s.images.length]);
           return (
-            <button class="index-card group block text-left w-full" data-series={s.id} aria-label={`${s.title}を再生`}>
+            <button class:list={["index-card group text-left w-full", fromOf(s) ? "hidden" : "block"]} data-series={s.id} aria-label={`${s.title}を再生`}>
               <div class="grid grid-cols-3 gap-1 overflow-hidden rounded-sm">
                 {picks.map(img => (
                   <div class="overflow-hidden bg-[#1e1c18]">
@@ -98,7 +101,13 @@ const reelData = illustSeries.map(s => ({ id: s.id, title: s.title, images: s.im
   const TITLE_MS = 1100;      // シリーズ題字の表示時間（ms）
   const PANS = ['pan-up', 'pan-left', 'pan-down', 'pan-right'];
 
-  const series = reelData.slice();
+  // 公開日時が来たシリーズだけを使う（Xの予約投稿と同じ時刻に出る）
+  const series = reelData.filter(s => !s.from || Date.now() >= Date.parse(s.from));
+  document.querySelectorAll('.index-card').forEach(c => {
+    const open = series.some(s => s.id === c.dataset.series);
+    c.classList.toggle('hidden', !open); c.classList.toggle('block', open);
+  });
+  document.getElementById('series-total').textContent = `${series.length} series ／ ${series.reduce((n, s) => n + s.images.length, 0)} works`;
   for (let i = series.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [series[i], series[j]] = [series[j], series[i]];
