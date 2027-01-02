@@ -8,6 +8,9 @@ import EventArchive from '../components/EventArchive.astro';
 const prelaunch = true;
 const title = 'ビト祭2027 - 羊たちの新年会 -｜2027年1月22日（金）20:30 start | 輪廻タヲ';
 const description = 'AI音楽イベント「ビト祭2027 - 羊たちの新年会 -」は2027年1月22日（金）20:30 start、輪廻タヲのYouTubeチャンネルでプレミア公開（アーカイブあり）。出演：BITO、ガジガ・ジ・エンド、輪廻タヲ、テケテン、お餅90、uru0i。主催：ビト祭・実行委員会。';
+// ティザー（YouTube）。公開は2027-01-03 18:00の予約なので、それまでは枠ごと隠しておき、時刻を過ぎたら出す。
+const teaserId = '2vRPMQtMRPQ';
+const teaserFrom = '2027-01-03T18:01:00+09:00';
 const channelUrl = 'https://www.youtube.com/@TaoRInne';
 // 名前・紹介文は出演者向け企画書v3（各アーティストのXのプロフィールをもとに作成）に合わせる。
 const cast = [
@@ -28,6 +31,10 @@ const cast = [
 
     <p class="catch"><span class="hot">前代未聞の</span><span>新年会が、</span><span>いま、はじまる。</span></p>
     <p class="lead">年の始まりは、羊たちの新年会。<br />「なんだこれ」と笑いながら聴き始めて、<br class="sp" />気づいたら圧倒されている。<br />そんな夜を、6組の羊たちで。</p>
+
+    <section class="teaser" aria-label="ティザー" data-teaser={teaserId} data-from={teaserFrom} hidden>
+      <div class="yt"></div>
+    </section>
 
     <section class="info" aria-labelledby="info-title">
       <h2 id="info-title"><span>開催概要</span></h2>
@@ -67,6 +74,25 @@ const cast = [
   </main>
 </Layout>
 
+<script>
+  const box = document.querySelector<HTMLElement>('[data-teaser]');
+  if (box) {
+    const show = () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.teaser}?playsinline=1&rel=0`;
+      f.title = 'ビト祭2027 - 羊たちの新年会 - ティザー';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      box.querySelector('.yt')!.append(f);
+      box.hidden = false;
+    };
+    const wait = Date.parse(box.dataset.from!) - Date.now();
+    if (wait <= 0) show();
+    else if (wait < 864e5) setTimeout(show, wait);
+  }
+</script>
+
 <style>
   :global(body:has(main.bito)){background:#1a120b;color:#f1e7d6}
   :global(body:has(main.bito) > footer){background:#1a120b;color:#a8957b}
@@ -81,6 +107,10 @@ const cast = [
   .catch .hot{color:var(--gold)}
   .lead{max-width:40rem;margin:1.2rem auto 0;padding:0 1rem;text-align:center;font-size:clamp(.98rem,2.4vw,1.08rem);line-height:2.1;color:#e8dcc7}
   @media (max-width:640px){.catch > span{display:block}.sp{display:inline}}
+  .teaser{max-width:56rem;margin:clamp(2rem,5vw,3rem) auto 0}
+  .teaser[hidden]{display:none}
+  .yt{position:relative;aspect-ratio:16/9;border:1px solid var(--line);background:#000}
+  .yt :global(iframe){position:absolute;inset:0;width:100%;height:100%;border:0}
   .arc{display:inline-block;margin-left:.7em;padding:0 .5em;border:1px solid var(--gold);color:#f6e2b8;font-size:.85em;font-weight:400}
   .info{max-width:46rem;margin:clamp(2rem,5vw,3rem) auto 0;padding:clamp(1.2rem,3vw,2rem);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:4px;background:#221810}
   h2{margin:0 0 1rem;font-size:1.05rem;font-weight:400;letter-spacing:.2em;text-align:center}
